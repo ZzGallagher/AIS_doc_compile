@@ -1,0 +1,7 @@
+# Local Codex/agent workspace metadata
+.agents/
+.codex/
+.codex_qa_wps_final/
+
+# Microsoft Office lock files
+~$*
