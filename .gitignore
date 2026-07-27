@@ -1,7 +1,12 @@
 # Local Codex/agent workspace metadata
 .agents/
 .codex/
-.codex_qa_wps_final/
+.qa/
+qa/
 
 # Microsoft Office lock files
 ~$*
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]

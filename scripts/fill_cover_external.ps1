@@ -1,12 +1,34 @@
 param(
-    [string]$TemplatePath = (Join-Path $PSScriptRoot "cover.docx"),
-    [string]$JsonPath = (Join-Path $PSScriptRoot "cover_data.json"),
-    [string]$OutputPath = (Join-Path $PSScriptRoot "cover_filled.docx"),
+    [string]$TemplatePath = "",
+    [string]$JsonPath = "",
+    [string]$OutputPath = "",
     [switch]$Visible
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
+
+$projectRoot = Split-Path -Parent $PSScriptRoot
+
+if ([string]::IsNullOrWhiteSpace($TemplatePath)) {
+    $coverCopyName = -join @(
+        [char]0x5C01,
+        [char]0x9762,
+        " - ",
+        [char]0x526F,
+        [char]0x672C,
+        ".docx"
+    )
+    $TemplatePath = Join-Path (Join-Path $projectRoot "input") $coverCopyName
+}
+
+if ([string]::IsNullOrWhiteSpace($JsonPath)) {
+    $JsonPath = Join-Path (Join-Path $projectRoot "config") "cover_data.json"
+}
+
+if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+    $OutputPath = Join-Path (Join-Path $projectRoot "output") "cover_filled.docx"
+}
 
 function Get-FullPath {
     param([Parameter(Mandatory = $true)][string]$Path)

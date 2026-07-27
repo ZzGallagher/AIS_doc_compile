@@ -6,10 +6,11 @@
  *   blocks ADODB.Stream. Running this file with cscript.exe keeps the code in
  *   JavaScript, but lets it read UTF-8 JSON and automate WPS through COM.
  *
- * Default files (in the same directory as this script):
- *   template: cover copy.docx (Chinese file name, written below with escapes)
- *   data:     cover_data.json
- *   output:   cover copy_filled result.docx
+ * Default project layout:
+ *   input/   cover copy.docx (Chinese file name, written below with escapes)
+ *   config/  cover_data.json
+ *   output/  cover copy_filled result.docx
+ *   scripts/ this file
  *
  * Run with defaults:
  *   cscript.exe //nologo //E:JScript wps_fill_cover_from_json.js
@@ -334,21 +335,25 @@ function createUniqueOutputPath(fileSystem, requestedPath)
 function getPaths(fileSystem)
 {
     var scriptFolder = fileSystem.GetParentFolderName(WScript.ScriptFullName);
+    var projectFolder = fileSystem.GetParentFolderName(scriptFolder);
+    var inputFolder = fileSystem.BuildPath(projectFolder, "input");
+    var configFolder = fileSystem.BuildPath(projectFolder, "config");
+    var outputFolder = fileSystem.BuildPath(projectFolder, "output");
     var templateName = "\u5c01\u9762 - \u526f\u672c.docx";
     var outputName = "\u5c01\u9762 - \u526f\u672c_\u586b\u5145\u7ed3\u679c.docx";
     var arguments = WScript.Arguments.Unnamed;
 
     var templatePath = arguments.length > 0 ?
         arguments.Item(0) :
-        fileSystem.BuildPath(scriptFolder, templateName);
+        fileSystem.BuildPath(inputFolder, templateName);
 
     var jsonPath = arguments.length > 1 ?
         arguments.Item(1) :
-        fileSystem.BuildPath(scriptFolder, "cover_data.json");
+        fileSystem.BuildPath(configFolder, "cover_data.json");
 
     var outputPath = arguments.length > 2 ?
         arguments.Item(2) :
-        fileSystem.BuildPath(scriptFolder, outputName);
+        fileSystem.BuildPath(outputFolder, outputName);
 
     return {
         templatePath: fileSystem.GetAbsolutePathName(templatePath),
