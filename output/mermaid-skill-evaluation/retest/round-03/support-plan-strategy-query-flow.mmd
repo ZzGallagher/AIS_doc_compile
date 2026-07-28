@@ -1,0 +1,20 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":30,"rankSpacing":36},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["终端输入检索指令与场景标签"]
+    N02["应用层下发本地检索引擎请求"]
+    N03[("移动端本地加密沙箱数据库")]
+    N04["提取匹配预案文本与策略模型"]
+    N05["驱动平板UI组件执行本地渲染"]
+    N06["输出全屏展示的预案与策略详情"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N04,N05,N06 process;
+    class N03 database;

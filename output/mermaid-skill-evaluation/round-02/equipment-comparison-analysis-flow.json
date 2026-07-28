@@ -1,0 +1,86 @@
+{
+  "name": "equipment-comparison-analysis-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "遴选我方与外方装备\n并设定对比维度",
+      "shape": "process"
+    },
+    {
+      "id": "N02",
+      "label": "应用层转译\n本地查询指令",
+      "shape": "process"
+    },
+    {
+      "id": "N03",
+      "label": "移动端本地加密\n沙箱数据库",
+      "shape": "database"
+    },
+    {
+      "id": "N04",
+      "label": "返回目标装备\n原始战技数据",
+      "shape": "process"
+    },
+    {
+      "id": "N05",
+      "label": "清洗引擎去噪\n并执行量纲归一",
+      "shape": "process"
+    },
+    {
+      "id": "N06",
+      "label": "核心算法计算\n差值与相对比率",
+      "shape": "process"
+    },
+    {
+      "id": "N07",
+      "label": "封装效能比对结果集",
+      "shape": "process"
+    },
+    {
+      "id": "N08",
+      "label": "图表引擎解析\n并执行渲染",
+      "shape": "process"
+    },
+    {
+      "id": "N09",
+      "label": "屏幕呈现多维比对图表\n与高亮差异网格",
+      "shape": "process"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N02"
+    },
+    {
+      "from": "N02",
+      "to": "N03"
+    },
+    {
+      "from": "N03",
+      "to": "N04"
+    },
+    {
+      "from": "N04",
+      "to": "N05"
+    },
+    {
+      "from": "N05",
+      "to": "N06"
+    },
+    {
+      "from": "N06",
+      "to": "N07"
+    },
+    {
+      "from": "N07",
+      "to": "N08"
+    },
+    {
+      "from": "N08",
+      "to": "N09"
+    }
+  ]
+}

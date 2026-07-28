@@ -1,0 +1,126 @@
+{
+  "name": "vessel-situation-dataflow",
+  "type": "dataflow",
+  "direction": "TB",
+  "groups": [
+    {
+      "id": "G01",
+      "label": "岸基数据源",
+      "order": 1
+    },
+    {
+      "id": "G02",
+      "label": "态势处理",
+      "order": 2
+    },
+    {
+      "id": "G03",
+      "label": "态势输出",
+      "order": 3
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "船舶动态\n数据",
+      "shape": "process",
+      "group": "G01"
+    },
+    {
+      "id": "N02",
+      "label": "航道数据",
+      "shape": "process",
+      "group": "G01"
+    },
+    {
+      "id": "N03",
+      "label": "气象数据",
+      "shape": "process",
+      "group": "G01"
+    },
+    {
+      "id": "N04",
+      "label": "数据接收",
+      "shape": "process",
+      "group": "G02"
+    },
+    {
+      "id": "N05",
+      "label": "数据清洗",
+      "shape": "process",
+      "group": "G02"
+    },
+    {
+      "id": "N06",
+      "label": "时空关联",
+      "shape": "process",
+      "group": "G02"
+    },
+    {
+      "id": "N07",
+      "label": "风险计算",
+      "shape": "process",
+      "group": "G02"
+    },
+    {
+      "id": "N08",
+      "label": "综合态势",
+      "shape": "process",
+      "group": "G03"
+    },
+    {
+      "id": "N09",
+      "label": "风险告警",
+      "shape": "process",
+      "group": "G03"
+    },
+    {
+      "id": "N10",
+      "label": "值班人员",
+      "shape": "terminal",
+      "group": "G03"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N04"
+    },
+    {
+      "from": "N02",
+      "to": "N04"
+    },
+    {
+      "from": "N03",
+      "to": "N04"
+    },
+    {
+      "from": "N04",
+      "to": "N05"
+    },
+    {
+      "from": "N05",
+      "to": "N06"
+    },
+    {
+      "from": "N06",
+      "to": "N07"
+    },
+    {
+      "from": "N07",
+      "to": "N08"
+    },
+    {
+      "from": "N07",
+      "to": "N09"
+    },
+    {
+      "from": "N08",
+      "to": "N10"
+    },
+    {
+      "from": "N09",
+      "to": "N10"
+    }
+  ]
+}

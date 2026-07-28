@@ -1,0 +1,35 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["桌面端：数据生产与封包"]
+        direction TB
+        N01[("业务数据库")]
+        N02[("媒体资产库")]
+        N03["数据提取与关联"]
+        N04["序列化与加密封包"]
+    end
+    subgraph G02["传输介质"]
+        direction TB
+        N05["离线数据包"]
+    end
+    subgraph G03["移动端：解包与装载"]
+        direction TB
+        N06["完整性与签名校验"]
+        N07["解包解析与映射"]
+        N08[("本地加密数据库")]
+        N09["刷新业务界面"]
+    end
+    N01 --> N03
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    N06 --> N07
+    N07 --> N08
+    N08 --> N09
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N08 database;
+    class N03,N04,N05,N06,N07,N09 process;

@@ -1,0 +1,24 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["用户登录并访问<br/>需求态势面板"]
+    N02["应用网关解析<br/>角色与组织机构"]
+    N03["应用层发起<br/>角色化聚合查询"]
+    N04[("金仓需求数据库")]
+    N05["执行行级权限过滤<br/>与多维聚合"]
+    N06["回传轻量级<br/>统计结果集"]
+    N07["前端分发并渲染<br/>公告与统计图表"]
+    N08["呈现角色化<br/>需求总体态势"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    N06 --> N07
+    N07 --> N08
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03,N05,N06,N07,N08 process;
+    class N04 database;

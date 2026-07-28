@@ -1,0 +1,45 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["用户与接入层"]
+        direction LR
+        N01("审核人员")
+        N02("材料导入")
+    end
+    subgraph G02["数据与规则层"]
+        direction LR
+        N08[("标准规则库")]
+        N09[("项目材料库")]
+    end
+    subgraph G03["审核业务层"]
+        direction LR
+        N04["流程调度"]
+        N05["格式校验"]
+        N06["规则审核"]
+        N07["报告生成"]
+    end
+    subgraph G04["基础支撑与呈现层"]
+        direction LR
+        N03("结果查看")
+        N10[("审核结果库")]
+        N11["权限认证"]
+        N12["日志审计"]
+        N13["配置管理"]
+    end
+    N01 --> N04
+    N02 --> N05
+    N04 --> N06
+    N05 --> N06
+    N06 --> N07
+    N08 --> N06
+    N09 --> N05
+    N07 --> N10
+    N07 --> N03
+    N06 --> N12
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03 rounded;
+    class N04,N05,N06,N07,N11,N12,N13 process;
+    class N08,N09,N10 database;

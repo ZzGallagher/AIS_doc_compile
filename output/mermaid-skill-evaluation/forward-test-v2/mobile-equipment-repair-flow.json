@@ -1,0 +1,68 @@
+{
+  "name": "mobile-equipment-repair-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "现场人员扫描装备二维码",
+      "shape": "process"
+    },
+    {
+      "id": "N02",
+      "label": "移动应用解析编号并查询资料",
+      "shape": "process"
+    },
+    {
+      "id": "N03",
+      "label": "本地加密装备资料库\n手册与近期故障记录",
+      "shape": "database"
+    },
+    {
+      "id": "N04",
+      "label": "现场人员输入故障现象",
+      "shape": "process"
+    },
+    {
+      "id": "N05",
+      "label": "端侧规则引擎匹配可能原因",
+      "shape": "process"
+    },
+    {
+      "id": "N06",
+      "label": "引擎生成有序检查处置步骤\n关联注意事项与所需工具",
+      "shape": "process"
+    },
+    {
+      "id": "N07",
+      "label": "前端渲染离线指导页面",
+      "shape": "process"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N02"
+    },
+    {
+      "from": "N02",
+      "to": "N03"
+    },
+    {
+      "from": "N03",
+      "to": "N04"
+    },
+    {
+      "from": "N04",
+      "to": "N05"
+    },
+    {
+      "from": "N05",
+      "to": "N06"
+    },
+    {
+      "from": "N06",
+      "to": "N07"
+    }
+  ]
+}

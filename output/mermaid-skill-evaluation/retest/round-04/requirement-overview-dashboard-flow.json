@@ -1,0 +1,20 @@
+{
+  "name": "requirement-overview-dashboard-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    { "id": "N01", "label": "终端用户发起态势面板访问请求", "shape": "process" },
+    { "id": "N02", "label": "应用网关解析用户凭证与特定角色", "shape": "process" },
+    { "id": "N03", "label": "构建带角色上下文的权限过滤查询", "shape": "process" },
+    { "id": "N04", "label": "金仓数据库提取受控数据子集", "shape": "database" },
+    { "id": "N05", "label": "执行类型、时间、完成率多维聚合计算", "shape": "process" },
+    { "id": "N06", "label": "前端接收结果集并驱动对应图表渲染", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05" },
+    { "from": "N05", "to": "N06" }
+  ]
+}

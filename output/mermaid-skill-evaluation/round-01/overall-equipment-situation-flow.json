@@ -1,0 +1,85 @@
+{
+  "name": "overall-equipment-situation-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "打开总体概览",
+      "shape": "terminal"
+    },
+    {
+      "id": "N02",
+      "label": "加载本地装备数据",
+      "shape": "process"
+    },
+    {
+      "id": "N03",
+      "label": "执行多维聚合",
+      "shape": "process"
+    },
+    {
+      "id": "N04",
+      "label": "底数与占比统计",
+      "shape": "process"
+    },
+    {
+      "id": "N05",
+      "label": "部署热力分析",
+      "shape": "process"
+    },
+    {
+      "id": "N06",
+      "label": "战备指标对照",
+      "shape": "process"
+    },
+    {
+      "id": "N07",
+      "label": "组合态势看板",
+      "shape": "process"
+    },
+    {
+      "id": "N08",
+      "label": "开展研判与调度",
+      "shape": "terminal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N02"
+    },
+    {
+      "from": "N02",
+      "to": "N03"
+    },
+    {
+      "from": "N03",
+      "to": "N04"
+    },
+    {
+      "from": "N03",
+      "to": "N05"
+    },
+    {
+      "from": "N03",
+      "to": "N06"
+    },
+    {
+      "from": "N04",
+      "to": "N07"
+    },
+    {
+      "from": "N05",
+      "to": "N07"
+    },
+    {
+      "from": "N06",
+      "to": "N07"
+    },
+    {
+      "from": "N07",
+      "to": "N08"
+    }
+  ]
+}

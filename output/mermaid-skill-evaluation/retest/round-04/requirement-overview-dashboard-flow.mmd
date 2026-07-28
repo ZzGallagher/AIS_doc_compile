@@ -1,0 +1,20 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":30,"rankSpacing":36},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["终端用户发起态势面板访问请求"]
+    N02["应用网关解析用户凭证与特定角色"]
+    N03["构建带角色上下文的权限过滤查询"]
+    N04[("金仓数据库提取受控数据子集")]
+    N05["执行类型、时间、完成率多维聚合计算"]
+    N06["前端接收结果集并驱动对应图表渲染"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03,N05,N06 process;
+    class N04 database;

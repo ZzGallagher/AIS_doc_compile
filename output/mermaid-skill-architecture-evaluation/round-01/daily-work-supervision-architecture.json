@@ -1,0 +1,47 @@
+{
+  "name": "daily-work-supervision-architecture",
+  "type": "architecture",
+  "direction": "TB",
+  "groups": [
+    { "id": "G01", "label": "前端层", "order": 1 },
+    { "id": "G02", "label": "核心业务层", "order": 2 },
+    { "id": "G03", "label": "数据层", "order": 3 },
+    { "id": "G04", "label": "网关层", "order": 4 },
+    { "id": "G05", "label": "基础设施层", "order": 5 }
+  ],
+  "nodes": [
+    { "id": "N01", "label": "通用组件", "shape": "rounded", "group": "G01", "rank": 0 },
+    { "id": "N02", "label": "业务列表页面", "shape": "rounded", "group": "G01", "rank": 0 },
+    { "id": "N03", "label": "状态交互与多端适配", "shape": "rounded", "group": "G01", "rank": 0 },
+
+    { "id": "N04", "label": "业务对象与状态管理", "shape": "process", "group": "G02", "rank": 0 },
+    { "id": "N05", "label": "列表数据服务", "shape": "process", "group": "G02", "rank": 0 },
+    { "id": "N06", "label": "流程审批与自动化", "shape": "process", "group": "G02", "rank": 0 },
+
+    { "id": "N07", "label": "数据访问服务", "shape": "process", "group": "G03", "rank": 0 },
+    { "id": "N08", "label": "业务数据库与缓存", "shape": "database", "group": "G03", "rank": 0 },
+    { "id": "N09", "label": "数据同步与导入导出", "shape": "process", "group": "G03", "rank": 0 },
+
+    { "id": "N10", "label": "API网关与权限校验", "shape": "process", "group": "G04", "rank": 0 },
+    { "id": "N11", "label": "流量控制", "shape": "process", "group": "G04", "rank": 0 },
+    { "id": "N12", "label": "日志监控", "shape": "process", "group": "G04", "rank": 0 },
+
+    { "id": "N13", "label": "认证授权与配置中心", "shape": "process", "group": "G05", "rank": 0 },
+    { "id": "N14", "label": "监控告警与日志存储", "shape": "process", "group": "G05", "rank": 0 },
+    { "id": "N15", "label": "第三方集成", "shape": "process", "group": "G05", "rank": 0 }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N04" },
+    { "from": "N02", "to": "N05" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N07" },
+    { "from": "N05", "to": "N07" },
+    { "from": "N06", "to": "N09" },
+    { "from": "N07", "to": "N10" },
+    { "from": "N08", "to": "N10" },
+    { "from": "N09", "to": "N15" },
+    { "from": "N10", "to": "N13" },
+    { "from": "N11", "to": "N14" },
+    { "from": "N12", "to": "N14" }
+  ]
+}

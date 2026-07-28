@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":30,"rankSpacing":36},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["现场人员扫描装备二维码"]
+    N02["移动应用解析编号并查询资料"]
+    N03[("本地加密装备资料库<br/>手册与近期故障记录")]
+    N04["现场人员输入故障现象"]
+    N05["端侧规则引擎匹配可能原因"]
+    N06["引擎生成有序检查处置步骤<br/>关联注意事项与所需工具"]
+    N07["前端渲染离线指导页面"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    N06 --> N07
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N04,N05,N06,N07 process;
+    class N03 database;

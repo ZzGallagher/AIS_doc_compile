@@ -1,0 +1,25 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["外部设备"]
+        direction LR
+        N02("AIS天线<br/>（射频接口/天线馈线）")
+        N01("外部直流电源<br/>（DC 18V～36V）")
+        N03("上位机<br/>（10/100M以太网）")
+    end
+    subgraph G02["AIS机箱（结构件与内部线缆）"]
+        direction LR
+        N04["电源板<br/>（DC 12V供两块板卡）"]
+        N05["AIS核心板<br/>（业务处理与射频收发）"]
+        N06["串口转接板<br/>（TTL/以太网转换）"]
+    end
+    N01 --> N04
+    N02 <--> N05
+    N03 <--> N06
+    N05 <--> N06
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N02,N01,N03 rounded;
+    class N04,N05,N06 process;

@@ -1,0 +1,186 @@
+{
+  "name": "hardware-software-architecture-validation",
+  "type": "hardware-software-architecture",
+  "direction": "FREE",
+  "canvas": { "width": 1080, "height": 820 },
+  "groups": [
+    {
+      "id": "G01",
+      "label": "AIS船舶自动识别系统",
+      "layout": "freeform",
+      "x": 40,
+      "y": 40,
+      "width": 650,
+      "height": 620,
+      "order": 1
+    },
+    {
+      "id": "G02",
+      "label": "AIS功能单元",
+      "parent": "G01",
+      "layout": "freeform",
+      "x": 170,
+      "y": 90,
+      "width": 420,
+      "height": 510,
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "AIS核心板",
+      "details": "AIS信号处理／收发控制",
+      "group": "G02",
+      "x": 270,
+      "y": 150,
+      "width": 220,
+      "height": 100,
+      "ports": [
+        { "id": "power", "side": "left", "offset": 0.72 },
+        { "id": "ttl", "side": "bottom", "offset": 0.5 },
+        { "id": "rf", "side": "right", "offset": 0.5 }
+      ]
+    },
+    {
+      "id": "N02",
+      "label": "串口转接板",
+      "details": "TTL／以太网转换",
+      "group": "G02",
+      "x": 270,
+      "y": 330,
+      "width": 220,
+      "height": 90,
+      "ports": [
+        { "id": "power", "side": "left", "offset": 0.72 },
+        { "id": "ttl", "side": "top", "offset": 0.5 },
+        { "id": "ethernet", "side": "right", "offset": 0.5 }
+      ]
+    },
+    {
+      "id": "N03",
+      "label": "电源板",
+      "details": "DC 18～36 V → DC 12 V",
+      "group": "G02",
+      "x": 220,
+      "y": 480,
+      "width": 320,
+      "height": 90,
+      "ports": [
+        { "id": "input", "side": "bottom", "offset": 0.5 },
+        { "id": "core", "side": "left", "offset": 0.35 },
+        { "id": "serial", "side": "left", "offset": 0.72 }
+      ]
+    },
+    {
+      "id": "N04",
+      "label": "AIS天线",
+      "details": "射频收发",
+      "x": 790,
+      "y": 165,
+      "width": 180,
+      "height": 80,
+      "ports": [
+        { "id": "rf", "side": "left", "offset": 0.5 }
+      ]
+    },
+    {
+      "id": "N05",
+      "label": "上位机",
+      "details": "通信／控制／导航数据",
+      "x": 790,
+      "y": 335,
+      "width": 180,
+      "height": 90,
+      "ports": [
+        { "id": "ethernet", "side": "left", "offset": 0.5 }
+      ]
+    },
+    {
+      "id": "N06",
+      "label": "外部电源",
+      "details": "DC 18～36 V",
+      "x": 290,
+      "y": 700,
+      "width": 180,
+      "height": 80,
+      "ports": [
+        { "id": "output", "side": "top", "offset": 0.5 }
+      ]
+    },
+    {
+      "id": "N07",
+      "label": "维护接口",
+      "details": "装调与故障定位",
+      "inferred": true,
+      "x": 790,
+      "y": 520,
+      "width": 180,
+      "height": 90,
+      "ports": [
+        { "id": "service", "side": "left", "offset": 0.5 }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "N06.output",
+      "to": "N03.input",
+      "label": "DC 18～36 V",
+      "relation": "power"
+    },
+    {
+      "from": "N03.core",
+      "to": "N01.power",
+      "label": "DC 12 V供电",
+      "relation": "power",
+      "points": [
+        { "x": 130, "y": 512 },
+        { "x": 130, "y": 222 }
+      ]
+    },
+    {
+      "from": "N03.serial",
+      "to": "N02.power",
+      "label": "DC 12 V供电",
+      "relation": "power",
+      "points": [
+        { "x": 165, "y": 545 },
+        { "x": 165, "y": 395 }
+      ]
+    },
+    {
+      "from": "N01.ttl",
+      "to": "N02.ttl",
+      "label": "TTL通信",
+      "kind": "bidirectional",
+      "relation": "communication"
+    },
+    {
+      "from": "N01.rf",
+      "to": "N04.rf",
+      "label": "射频接收／发射",
+      "kind": "bidirectional",
+      "relation": "rf"
+    },
+    {
+      "from": "N02.ethernet",
+      "to": "N05.ethernet",
+      "label": "以太网通信／控制",
+      "kind": "bidirectional",
+      "relation": "communication"
+    },
+    {
+      "from": "N02.ethernet",
+      "to": "N07.service",
+      "label": "可选维护链路",
+      "kind": "bidirectional",
+      "style": "dashed",
+      "relation": "communication",
+      "points": [
+        { "x": 690, "y": 375 },
+        { "x": 690, "y": 565 }
+      ]
+    }
+  ]
+}

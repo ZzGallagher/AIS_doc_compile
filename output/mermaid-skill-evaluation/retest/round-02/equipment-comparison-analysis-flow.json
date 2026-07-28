@@ -1,0 +1,22 @@
+{
+  "name": "equipment-comparison-analysis-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    { "id": "N01", "label": "用户遴选目标装备与对比维度", "shape": "process" },
+    { "id": "N02", "label": "向本地沙箱数据库发起检索请求", "shape": "process" },
+    { "id": "N03", "label": "移动端本地加密数据库", "shape": "database" },
+    { "id": "N04", "label": "提取目标战技指标并返回内存区", "shape": "process" },
+    { "id": "N05", "label": "执行端侧量纲归一化与差值计算", "shape": "process" },
+    { "id": "N06", "label": "驱动移动端轻量级图表组件渲染", "shape": "process" },
+    { "id": "N07", "label": "输出效能比对雷达图与差异矩阵", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05" },
+    { "from": "N05", "to": "N06" },
+    { "from": "N06", "to": "N07" }
+  ]
+}

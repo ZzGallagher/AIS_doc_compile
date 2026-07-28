@@ -1,0 +1,26 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["遴选我方与外方装备<br/>并设定对比维度"]
+    N02["应用层转译<br/>本地查询指令"]
+    N03[("移动端本地加密<br/>沙箱数据库")]
+    N04["返回目标装备<br/>原始战技数据"]
+    N05["清洗引擎去噪<br/>并执行量纲归一"]
+    N06["核心算法计算<br/>差值与相对比率"]
+    N07["封装效能比对结果集"]
+    N08["图表引擎解析<br/>并执行渲染"]
+    N09["屏幕呈现多维比对图表<br/>与高亮差异网格"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    N06 --> N07
+    N07 --> N08
+    N08 --> N09
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N04,N05,N06,N07,N08,N09 process;
+    class N03 database;

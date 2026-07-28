@@ -1,0 +1,43 @@
+{
+  "background": "#FFFFFF",
+  "group_fill": "#F1F1F1",
+  "group_border": "#929292",
+  "node_fill": "#F7F7F7",
+  "node_border": "#969696",
+  "text": "#111111",
+  "line": "#111111",
+  "edge_label_fill": "#FFFFFF",
+  "font_family": "Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif",
+  "font_candidates": [
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/simsun.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"
+  ],
+  "font_size": 22,
+  "group_font_size": 22,
+  "border_width": 2,
+  "arrow_width": 2,
+  "node_width": 260,
+  "node_min_height": 88,
+  "horizontal_gap": 48,
+  "vertical_gap": 66,
+  "group_padding_x": 44,
+  "group_padding_y": 38,
+  "group_title_height": 58,
+  "group_gap": 72,
+  "canvas_margin": 40,
+  "max_columns": 5,
+  "mermaid_node_spacing": 42,
+  "mermaid_rank_spacing": 60,
+  "compact_flow": {
+    "node_width": 460,
+    "node_min_height": 64,
+    "vertical_gap": 32,
+    "canvas_margin": 24,
+    "mermaid_node_spacing": 30,
+    "mermaid_rank_spacing": 36
+  }
+}

@@ -6,6 +6,7 @@
 - `output/`：脚本生成的文档结果。
 - `scripts/`：WPS 外部 JavaScript、PowerShell 等操作脚本。
 - `config/`：项目 JSON 数据、引用标准表等可复用配置资源。
+- `process/`：LLM 生成的结构化 Markdown、技术图源文件及各处理步骤的中间产物。
 - `docs_spec/`：每个需要撰写的技术文档单独的说明文件。
 - `455海图/`：原有业务子目录，保持不变。
 - `.qa/`：打印渲染和版式检查产生的内部文件，已加入 Git 忽略。
@@ -24,4 +25,31 @@ cscript.exe //nologo //E:JScript ".\scripts\wps_fill_cover_from_json.js"
 cscript.exe //nologo //E:JScript ".\scripts\insert_reference_standards.js"
 ```
 
-脚本会自动从 `input/` 和 `config/` 读取文件，并将结果写入 `output/`。如果同名输出已经存在，脚本会自动追加时间戳，不会覆盖已有文件。
+将 Markdown 填入富文本内容控件（统一入口）：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  ".\output\输入文档.docx" `
+  ".\input\章节内容.md" `
+  ".\output\填充结果.docx" `
+  --profile generic `
+  --target-tag architecture_composition
+```
+
+原来的 `tools/fill_markdown_content_control.py` 和
+`tools/insert_requirements_into_docx.py` 已保留为兼容入口，现有调用命令无需立即修改。
+新功能统一在 `tools/word_template_inserter/` 内扩展。
+
+受控 Markdown 默认映射：
+
+- `## 标题` → Word `Heading 2`。
+- `### 标题` → Word `Heading 3`。
+- 普通段落 → Word `Normal`。
+- `![](相对路径或 file:///绝对路径)` → Word 行内图片。
+- `((图: 系统架构图))` → Word `标题_图`；兼容原写法 `((系统架构图))`。
+- `[[表: 设备组成表]]` → Word `标题_表`；兼容原写法 `[[设备组成表]]`。
+
+图题应放在图片之后，表题应放在表格之前。如果内容控件前已经存在与
+Markdown 首个二级标题完全相同的 `Heading 2`，脚本会复用该标题，避免重复。
+
+默认不覆盖已有输出；需要明确覆盖时，在统一入口追加 `--overwrite`。

@@ -1,0 +1,24 @@
+{
+  "name": "ais-hardware-architecture",
+  "type": "architecture",
+  "direction": "TB",
+  "groups": [
+    { "id": "G01", "label": "外部设备", "order": 1 },
+    { "id": "G02", "label": "AIS机箱（结构件与内部线缆）", "order": 2 }
+  ],
+  "nodes": [
+    { "id": "N02", "label": "AIS天线\n（射频接口/天线馈线）", "shape": "rounded", "group": "G01", "rank": 0 },
+    { "id": "N01", "label": "外部直流电源\n（DC 18V～36V）", "shape": "rounded", "group": "G01", "rank": 0 },
+    { "id": "N03", "label": "上位机\n（10/100M以太网）", "shape": "rounded", "group": "G01", "rank": 0 },
+
+    { "id": "N04", "label": "电源板\n（DC 12V供两块板卡）", "shape": "process", "group": "G02", "rank": 0 },
+    { "id": "N05", "label": "AIS核心板\n（业务处理与射频收发）", "shape": "process", "group": "G02", "rank": 1 },
+    { "id": "N06", "label": "串口转接板\n（TTL/以太网转换）", "shape": "process", "group": "G02", "rank": 1 }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N04" },
+    { "from": "N02", "to": "N05", "kind": "bidirectional" },
+    { "from": "N03", "to": "N06", "kind": "bidirectional" },
+    { "from": "N05", "to": "N06", "kind": "bidirectional" }
+  ]
+}

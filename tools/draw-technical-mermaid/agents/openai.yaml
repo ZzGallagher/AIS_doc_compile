@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术 Mermaid 绘图"
+  short_description: "生成软件分层、软硬件拓扑及简明流程技术图"
+  default_prompt: "使用 $draw-technical-mermaid 根据项目描述生成规范的纯软件架构图、软硬件拓扑图或简明流程图。"

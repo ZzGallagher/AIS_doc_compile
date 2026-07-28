@@ -1,0 +1,20 @@
+{
+  "name": "data-transfer-flow",
+  "type": "dataflow",
+  "direction": "TB",
+  "nodes": [
+    { "id": "N01", "label": "桌面端导出业务数据包", "shape": "process" },
+    { "id": "N02", "label": "执行数据加密与签名", "shape": "process" },
+    { "id": "N03", "label": "离线介质传递数据包", "shape": "process" },
+    { "id": "N04", "label": "移动端校验并解析数据包", "shape": "process" },
+    { "id": "N05", "label": "导入移动端本地数据库", "shape": "database" },
+    { "id": "N06", "label": "应用读取并展示业务数据", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05" },
+    { "from": "N05", "to": "N06" }
+  ]
+}

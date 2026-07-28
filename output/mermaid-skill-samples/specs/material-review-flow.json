@@ -1,0 +1,24 @@
+{
+  "name": "material-review-flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    { "id": "N01", "label": "接收项目材料", "shape": "process", "rank": 0 },
+    { "id": "N02", "label": "检查材料完整性", "shape": "decision", "rank": 1 },
+    { "id": "N03", "label": "执行格式校验", "shape": "process", "rank": 2 },
+    { "id": "N04", "label": "提示补充材料", "shape": "process", "rank": 2 },
+    { "id": "N05", "label": "匹配标准规则", "shape": "process", "rank": 3 },
+    { "id": "N06", "label": "生成人工复核项", "shape": "process", "rank": 4 },
+    { "id": "N07", "label": "形成审核结论", "shape": "process", "rank": 5 },
+    { "id": "N08", "label": "归档审核结果", "shape": "process", "rank": 6 }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03", "label": "完整" },
+    { "from": "N02", "to": "N04", "label": "缺失" },
+    { "from": "N03", "to": "N05" },
+    { "from": "N05", "to": "N06" },
+    { "from": "N06", "to": "N07" },
+    { "from": "N07", "to": "N08" }
+  ]
+}
