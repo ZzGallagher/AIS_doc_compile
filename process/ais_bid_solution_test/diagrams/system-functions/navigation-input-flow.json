@@ -1,0 +1,21 @@
+{
+  "name": "navigation-input-flow",
+  "type": "dataflow",
+  "nodes": [
+    { "id": "N01", "label": "上位机下发位置\n航向等导航数据", "shape": "process" },
+    { "id": "N02", "label": "以太网接口接收\nNMEA-0183数据", "shape": "process" },
+    { "id": "N03", "label": "串口转接板转换为\n内部TTL数据", "shape": "process" },
+    { "id": "N04", "label": "AIS核心板检查\n输入数据有效性", "shape": "decision" },
+    { "id": "N05", "label": "更新本船发射所用\n基础导航信息", "shape": "process" },
+    { "id": "N06", "label": "供AIS信号发射处理", "shape": "process" },
+    { "id": "N07", "label": "拒绝异常输入数据", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05", "label": "有效" },
+    { "from": "N05", "to": "N06" },
+    { "from": "N04", "to": "N07", "label": "异常" }
+  ]
+}

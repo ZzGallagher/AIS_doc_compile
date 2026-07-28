@@ -1,0 +1,19 @@
+{
+  "name": "ais-transmit-flow",
+  "type": "flow",
+  "nodes": [
+    { "id": "N01", "label": "AIS核心板取得有效\n外部导航数据", "shape": "process" },
+    { "id": "N02", "label": "组合本船基础信息\n完成AIS发射处理", "shape": "process" },
+    { "id": "N03", "label": "发射通道已开启？", "shape": "decision" },
+    { "id": "N04", "label": "AIS核心板输出\n甚高频射频信号", "shape": "process" },
+    { "id": "N05", "label": "馈线与AIS天线\n向外广播信号", "shape": "process" },
+    { "id": "N06", "label": "禁止射频发射并\n保持接收工作", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04", "label": "开启" },
+    { "from": "N04", "to": "N05" },
+    { "from": "N03", "to": "N06", "label": "关闭" }
+  ]
+}

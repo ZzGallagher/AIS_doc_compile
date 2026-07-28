@@ -44,6 +44,8 @@ python -m tools.word_template_inserter fill `
 
 - `## 标题` → Word `Heading 2`。
 - `### 标题` → Word `Heading 3`。
+- `#### 标题` → Word `Heading 4`。
+- `##### 标题` → Word `Heading 5`。
 - 普通段落 → Word `Normal`。
 - `![](相对路径或 file:///绝对路径)` → Word 行内图片。
 - `((图: 系统架构图))` → Word `标题_图`；兼容原写法 `((系统架构图))`。
@@ -51,5 +53,8 @@ python -m tools.word_template_inserter fill `
 
 图题应放在图片之后，表题应放在表格之前。如果内容控件前已经存在与
 Markdown 首个二级标题完全相同的 `Heading 2`，脚本会复用该标题，避免重复。
+二至五级标题不得跳级，也不得在 Markdown 标题文字中手写章节编号。内容控件
+位于已经物化显示编号的父标题之后时，工具会从父标题解析编号，并为其下的
+三级、四级、五级标题建立同一套局部真实多级编号。
 
 默认不覆盖已有输出；需要明确覆盖时，在统一入口追加 `--overwrite`。

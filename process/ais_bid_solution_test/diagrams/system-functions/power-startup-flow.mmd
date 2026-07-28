@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["外部输入直流电源<br/>额定27 V"]
+    N02{"输入处于<br/>18 V～36 V？"}
+    N03["电源板调理并转换<br/>输出DC 12 V"]
+    N04["核心板与转接板<br/>获得工作电源"]
+    N05["板载Flash软件<br/>自动加载启动"]
+    N06["执行上电自检并<br/>进入工作状态"]
+    N07["不进入正常工作状态"]
+    N01 --> N02
+    N02 -->|"符合"| N03
+    N03 --> N04
+    N04 --> N05
+    N05 --> N06
+    N02 -->|"不符合"| N07
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N03,N04,N05,N06,N07 process;
+    class N02 decision;

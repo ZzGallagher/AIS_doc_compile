@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import importlib.util
 import re
-from copy import deepcopy
 from pathlib import Path
 
 from docx import Document
@@ -19,6 +18,10 @@ from ..controls import (
 )
 from ..markdown import clean_markdown_text
 from ..models import Block, FillSummary
+from ..numbering import (
+    add_scoped_heading_numbering,
+    set_paragraph_numbering,
+)
 from ..package_io import save_targeted_package
 from ..rendering import add_inline_code_text
 
@@ -178,95 +181,6 @@ def _add_numbering_instance(numbering, abstract_num_id: int) -> int:
     return num_id
 
 
-def _add_plain_numbering_instance(
-    numbering,
-    abstract_num_id: int,
-    *,
-    restart_level: int | None = None,
-) -> int:
-    num_id = _next_id(numbering.findall(qn("w:num")), "w:numId")
-    num = OxmlElement("w:num")
-    num.set(qn("w:numId"), str(num_id))
-    abstract_ref = OxmlElement("w:abstractNumId")
-    abstract_ref.set(qn("w:val"), str(abstract_num_id))
-    num.append(abstract_ref)
-    if restart_level is not None:
-        level_override = OxmlElement("w:lvlOverride")
-        level_override.set(qn("w:ilvl"), str(restart_level))
-        start_override = OxmlElement("w:startOverride")
-        start_override.set(qn("w:val"), "1")
-        level_override.append(start_override)
-        num.append(level_override)
-    numbering.append(num)
-    return num_id
-
-
-def _add_heading_group_numbering(
-    numbering,
-    parent_number: str,
-    heading_style_id: str,
-) -> int:
-    """Clone the template's Heading 3 numbering instead of assuming a fixed ID."""
-    template = None
-    for abstract in numbering.findall(qn("w:abstractNum")):
-        for level in abstract.findall(qn("w:lvl")):
-            if level.get(qn("w:ilvl")) != "2":
-                continue
-            paragraph_style = level.find(qn("w:pStyle"))
-            if (
-                paragraph_style is not None
-                and paragraph_style.get(qn("w:val")) == heading_style_id
-            ):
-                template = abstract
-                break
-        if template is not None:
-            break
-    if template is None:
-        raise RuntimeError(
-            "未找到与 Heading 3 样式关联的三级标题编号定义。"
-        )
-
-    abstract = deepcopy(template)
-    abstract_id = _next_id(
-        numbering.findall(qn("w:abstractNum")),
-        "w:abstractNumId",
-    )
-    abstract.set(qn("w:abstractNumId"), str(abstract_id))
-    nsid = abstract.find(qn("w:nsid"))
-    if nsid is not None:
-        nsid.set(qn("w:val"), f"A15{abstract_id:05X}")
-    template_id = abstract.find(qn("w:tmpl"))
-    if template_id is not None:
-        template_id.set(qn("w:val"), f"A16{abstract_id:05X}")
-    for level in abstract.findall(qn("w:lvl")):
-        if level.get(qn("w:ilvl")) != "2":
-            continue
-        start = level.find(qn("w:start"))
-        if start is not None:
-            start.set(qn("w:val"), "1")
-        level_text = level.find(qn("w:lvlText"))
-        if level_text is not None:
-            level_text.set(qn("w:val"), f"{parent_number}.%3")
-        restart = level.find(qn("w:lvlRestart"))
-        if restart is not None:
-            level.remove(restart)
-
-    first_num_index = next(
-        (
-            index
-            for index, child in enumerate(numbering)
-            if child.tag == qn("w:num")
-        ),
-        len(numbering),
-    )
-    numbering.insert(first_num_index, abstract)
-    return _add_plain_numbering_instance(
-        numbering,
-        abstract_id,
-        restart_level=2,
-    )
-
-
 def _add_bullet_abstract(numbering) -> int:
     abstract_id = _next_id(
         numbering.findall(qn("w:abstractNum")),
@@ -306,7 +220,7 @@ def _add_bullet_abstract(numbering) -> int:
     return abstract_id
 
 
-def _set_paragraph_numbering(paragraph, num_id: int) -> None:
+def _set_list_paragraph_numbering(paragraph, num_id: int) -> None:
     paragraph_properties = paragraph._p.get_or_add_pPr()
     numbering_properties = paragraph_properties.find(qn("w:numPr"))
     if numbering_properties is None:
@@ -442,31 +356,37 @@ def make_blocks(document: Document, blocks: list[Block], geometry) -> list:
     numbering = document.part.numbering_part.element
     bullet_abstract_id = _add_bullet_abstract(numbering)
     decimal_abstract_id = 2
-    heading_group_num_ids: dict[str, int] = {}
-    heading_3_style_id = document.styles["Heading 3"].style_id
+    heading_group_num_ids: dict[tuple[int, str], int] = {}
+    heading_style_ids = {
+        level: document.styles[f"Heading {level}"].style_id
+        for level in range(2, 6)
+    }
     usable_width = geometry.section_content_width_dxa(document.sections[-1])
 
     for block in blocks:
         block_type = block["type"]
         if block_type == "heading":
-            level = min(block["level"], 4)
+            level = min(block["level"], 5)
             paragraph = document.add_paragraph(style=f"Heading {level}")
-            if level == 3 and block.get("source_number"):
+            if 2 <= level <= 5 and block.get("source_number"):
                 parent_number = block["source_number"].rsplit(".", 1)[0]
-                num_id = heading_group_num_ids.get(parent_number)
+                group_key = (level, parent_number)
+                num_id = heading_group_num_ids.get(group_key)
                 if num_id is None:
-                    num_id = _add_heading_group_numbering(
+                    num_id = add_scoped_heading_numbering(
                         numbering,
                         parent_number,
-                        heading_3_style_id,
+                        {level: heading_style_ids[level]},
+                        start_level=level,
+                        max_level=level,
+                        separator="",
                     )
-                    heading_group_num_ids[parent_number] = num_id
-                _set_paragraph_numbering(paragraph, num_id)
-                num_pr = paragraph._p.get_or_add_pPr().find(qn("w:numPr"))
-                if num_pr is not None:
-                    ilvl = num_pr.find(qn("w:ilvl"))
-                    if ilvl is not None:
-                        ilvl.set(qn("w:val"), "2")
+                    heading_group_num_ids[group_key] = num_id
+                set_paragraph_numbering(
+                    paragraph,
+                    num_id,
+                    level=level - 1,
+                )
                 paragraph.paragraph_format.left_indent = None
                 paragraph.paragraph_format.first_line_indent = None
                 paragraph.add_run(" ")
@@ -485,7 +405,7 @@ def make_blocks(document: Document, blocks: list[Block], geometry) -> list:
             num_id = _add_numbering_instance(numbering, abstract_id)
             for item in block["items"]:
                 paragraph = document.add_paragraph(style="Normal")
-                _set_paragraph_numbering(paragraph, num_id)
+                _set_list_paragraph_numbering(paragraph, num_id)
                 add_inline_code_text(paragraph, item)
                 created.append(paragraph._element)
         elif block_type == "table":

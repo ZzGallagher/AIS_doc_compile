@@ -7,7 +7,7 @@ from docx.document import Document as DocumentObject
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-from docx.shared import Emu
+from docx.shared import Emu, Inches
 from docx.table import Table
 
 from ..controls import (
@@ -20,6 +20,13 @@ from ..controls import (
 )
 from ..markdown import normalize_image_source, parse_generic_markdown
 from ..models import Block, FillSummary
+from ..numbering import (
+    add_scoped_heading_numbering,
+    drop_unused_scoped_heading_numbering,
+    find_materialized_parent_number,
+    set_paragraph_numbering,
+    validate_scoped_heading_numbering,
+)
 from ..package_io import (
     drop_replaced_image_relationships,
     embedded_image_relationship_ids,
@@ -57,6 +64,27 @@ def add_markdown_table(
     return table
 
 
+def fit_image_extent(
+    width: int,
+    height: int,
+    *,
+    max_width: int,
+    max_height: int | None,
+) -> tuple[int, int]:
+    """Fit an image inside both limits without enlarging or changing its ratio."""
+    if width <= 0 or height <= 0:
+        raise ValueError("图片尺寸必须大于 0")
+    if max_width <= 0:
+        raise ValueError("图片最大宽度必须大于 0")
+    if max_height is not None and max_height <= 0:
+        raise ValueError("图片最大高度必须大于 0")
+
+    scale = min(1.0, max_width / width)
+    if max_height is not None:
+        scale = min(scale, max_height / height)
+    return int(width * scale), int(height * scale)
+
+
 def make_blocks(
     document: DocumentObject,
     blocks: list[Block],
@@ -69,10 +97,18 @@ def make_blocks(
     table_cell_style: str | None,
     image_alignment: str,
     max_image_width_percent: int,
+    max_image_height_inches: float | None,
+    scoped_heading_num_id: int | None,
+    scoped_heading_start_level: int | None,
 ) -> tuple[list, dict[str, int]]:
     created = []
     usable_width = usable_document_width(document)
     max_image_width = usable_width * max_image_width_percent // 100
+    max_image_height = (
+        int(Inches(max_image_height_inches))
+        if max_image_height_inches is not None
+        else None
+    )
     alignment = {
         "left": WD_ALIGN_PARAGRAPH.LEFT,
         "center": WD_ALIGN_PARAGRAPH.CENTER,
@@ -80,11 +116,21 @@ def make_blocks(
     }[image_alignment]
     counts = {"images": 0, "figure_captions": 0, "table_captions": 0}
 
-    for block in blocks:
+    for block_index, block in enumerate(blocks):
         block_type = block["type"]
         if block_type == "heading":
             level = min(block["level"], 9)
             paragraph = document.add_paragraph(style=f"Heading {level}")
+            if (
+                scoped_heading_num_id is not None
+                and scoped_heading_start_level is not None
+                and level >= scoped_heading_start_level
+            ):
+                set_paragraph_numbering(
+                    paragraph,
+                    scoped_heading_num_id,
+                    level=level - 1,
+                )
             add_plain_text(paragraph, block["text"])
             created.append(paragraph._element)
         elif block_type == "paragraph":
@@ -95,12 +141,25 @@ def make_blocks(
             image_path = normalize_image_source(block["source"], markdown_path)
             paragraph = document.add_paragraph(style=normal_style)
             paragraph.alignment = alignment
+            if (
+                block_index + 1 < len(blocks)
+                and blocks[block_index + 1]["type"] == "figure_caption"
+            ):
+                paragraph.paragraph_format.keep_with_next = True
             run = paragraph.add_run()
             inline_shape = run.add_picture(str(image_path))
-            if inline_shape.width > max_image_width:
-                scale = max_image_width / inline_shape.width
-                inline_shape.width = Emu(int(inline_shape.width * scale))
-                inline_shape.height = Emu(int(inline_shape.height * scale))
+            fitted_width, fitted_height = fit_image_extent(
+                int(inline_shape.width),
+                int(inline_shape.height),
+                max_width=max_image_width,
+                max_height=max_image_height,
+            )
+            if (
+                fitted_width != int(inline_shape.width)
+                or fitted_height != int(inline_shape.height)
+            ):
+                inline_shape.width = Emu(fitted_width)
+                inline_shape.height = Emu(fitted_height)
             alt_text = block.get("alt") or block.get("caption") or image_path.stem
             set_inline_shape_alt_text(inline_shape, alt_text, image_path.name)
             created.append(paragraph._element)
@@ -138,8 +197,22 @@ def audit_output(
     figure_caption_style: str,
     table_caption_style: str,
     reused_heading_block: Block | None,
+    scoped_parent_number: str | None,
+    scoped_heading_start_level: int | None,
+    scoped_heading_max_level: int | None,
+    scoped_heading_num_id: int | None,
+    max_image_width_percent: int,
+    max_image_height_inches: float | None,
 ) -> None:
     document = Document(output_path)
+    max_image_width = (
+        usable_document_width(document) * max_image_width_percent // 100
+    )
+    max_image_height = (
+        int(Inches(max_image_height_inches))
+        if max_image_height_inches is not None
+        else None
+    )
     control = find_content_control_by_tag(document, target_tag)
     content = control.find(qn("w:sdtContent"))
     if content is None:
@@ -200,6 +273,18 @@ def audit_output(
             inline = list(actual.iter(qn("wp:inline")))
             if len(drawings) != 1 or len(inline) != 1:
                 raise RuntimeError("图片必须以一个行内 wp:inline 对象插入")
+            extent = inline[0].find(qn("wp:extent"))
+            if extent is None:
+                raise RuntimeError("图片缺少 wp:extent 尺寸")
+            actual_width = int(extent.get("cx"))
+            actual_height = int(extent.get("cy"))
+            if actual_width > max_image_width:
+                raise RuntimeError("图片宽度超过配置上限")
+            if (
+                max_image_height is not None
+                and actual_height > max_image_height
+            ):
+                raise RuntimeError("图片高度超过配置上限")
             blip = actual.find(".//" + qn("a:blip"))
             relationship_id = (
                 blip.get(qn("r:embed")) if blip is not None else None
@@ -213,6 +298,64 @@ def audit_output(
         raise RuntimeError(
             f"图片数量校验失败：期望 {expected_images}，实际 {image_count}"
         )
+
+    scoped_values = (
+        scoped_parent_number,
+        scoped_heading_start_level,
+        scoped_heading_max_level,
+        scoped_heading_num_id,
+    )
+    if any(value is not None for value in scoped_values):
+        if not all(value is not None for value in scoped_values):
+            raise RuntimeError("作用域标题编号审计参数不完整")
+        assert scoped_parent_number is not None
+        assert scoped_heading_start_level is not None
+        assert scoped_heading_max_level is not None
+        assert scoped_heading_num_id is not None
+        heading_style_ids = {
+            level: document.styles[f"Heading {level}"].style_id
+            for level in range(
+                scoped_heading_start_level,
+                scoped_heading_max_level + 1,
+            )
+        }
+        validate_scoped_heading_numbering(
+            document.part.numbering_part.element,
+            scoped_heading_num_id,
+            scoped_parent_number,
+            heading_style_ids,
+            start_level=scoped_heading_start_level,
+            max_level=scoped_heading_max_level,
+        )
+        for expected, actual in zip(blocks, direct_blocks):
+            if expected["type"] != "heading":
+                continue
+            level = min(expected["level"], 9)
+            if level < scoped_heading_start_level:
+                continue
+            number_properties = actual.find(
+                qn("w:pPr") + "/" + qn("w:numPr")
+            )
+            level_element = (
+                number_properties.find(qn("w:ilvl"))
+                if number_properties is not None
+                else None
+            )
+            number_id = (
+                number_properties.find(qn("w:numId"))
+                if number_properties is not None
+                else None
+            )
+            if (
+                level_element is None
+                or level_element.get(qn("w:val")) != str(level - 1)
+                or number_id is None
+                or number_id.get(qn("w:val"))
+                != str(scoped_heading_num_id)
+            ):
+                raise RuntimeError(
+                    f"Heading {level} 未绑定正确的作用域编号实例"
+                )
 
     if reused_heading_block is not None and not matching_preceding_heading(
         document,
@@ -236,11 +379,46 @@ def fill_generic(
     table_cell_style: str | None = "表格文字",
     image_alignment: str = "left",
     max_image_width_percent: int = 100,
+    max_image_height_inches: float | None = None,
     keep_leading_heading: bool = False,
 ) -> FillSummary:
     blocks = parse_generic_markdown(markdown_path)
     if not blocks:
         raise ValueError("Markdown 中没有可填充内容")
+    if not 10 <= max_image_width_percent <= 100:
+        raise ValueError("图片最大宽度百分比必须在 10 至 100 之间")
+    if (
+        max_image_height_inches is not None
+        and max_image_height_inches <= 0
+    ):
+        raise ValueError("图片最大高度必须大于 0")
+    heading_levels = [
+        block["level"]
+        for block in blocks
+        if block["type"] == "heading"
+    ]
+    invalid_heading_levels = sorted(
+        {level for level in heading_levels if not 2 <= level <= 5}
+    )
+    if invalid_heading_levels:
+        raise ValueError(
+            "generic profile 只支持二级至五级标题，"
+            f"实际发现：{invalid_heading_levels}"
+        )
+    if heading_levels:
+        first_heading_level = heading_levels[0]
+        current_level = first_heading_level - 1
+        for level in heading_levels:
+            if level < first_heading_level:
+                raise ValueError(
+                    "同一内容控件中的标题不得回到外部父标题级别或更高层级"
+                )
+            if level > current_level + 1:
+                raise ValueError(
+                    f"标题层级跳跃：Heading {current_level} "
+                    f"之后不能直接出现 Heading {level}"
+                )
+            current_level = level
 
     document = Document(input_docx)
     required_styles: list[str | None] = [
@@ -258,6 +436,36 @@ def fill_generic(
     ensure_styles(document, required_styles)
 
     content_control = find_content_control_by_tag(document, target_tag)
+    scoped_parent_number = None
+    scoped_heading_start_level = None
+    scoped_heading_max_level = None
+    scoped_heading_num_id = None
+    if heading_levels:
+        scoped_heading_start_level = heading_levels[0]
+        parent_level = scoped_heading_start_level - 1
+        scoped_parent_number = find_materialized_parent_number(
+            document,
+            content_control,
+            parent_level,
+        )
+        if scoped_parent_number is not None:
+            # Build the complete supported range up front. If H4/H5 are added
+            # in a later fill, the same scoped definition remains reusable.
+            scoped_heading_max_level = 5
+            heading_style_ids = {
+                level: document.styles[f"Heading {level}"].style_id
+                for level in range(
+                    scoped_heading_start_level,
+                    scoped_heading_max_level + 1,
+                )
+            }
+            scoped_heading_num_id = add_scoped_heading_numbering(
+                document.part.numbering_part.element,
+                scoped_parent_number,
+                heading_style_ids,
+                start_level=scoped_heading_start_level,
+                max_level=scoped_heading_max_level,
+            )
     old_image_relationship_ids = embedded_image_relationship_ids(content_control)
     reused_heading_block = None
     if (
@@ -285,8 +493,12 @@ def fill_generic(
         table_cell_style=table_cell_style,
         image_alignment=image_alignment,
         max_image_width_percent=max_image_width_percent,
+        max_image_height_inches=max_image_height_inches,
+        scoped_heading_num_id=scoped_heading_num_id,
+        scoped_heading_start_level=scoped_heading_start_level,
     )
     replace_content_control_contents(content_control, created)
+    drop_unused_scoped_heading_numbering(document)
     removed_image_parts = drop_replaced_image_relationships(
         document,
         old_image_relationship_ids,
@@ -298,6 +510,7 @@ def fill_generic(
         input_docx,
         output_docx,
         removed_image_parts=removed_image_parts,
+        include_numbering=scoped_heading_num_id is not None,
     )
     audit_output(
         output_docx,
@@ -307,6 +520,20 @@ def fill_generic(
         figure_caption_style=figure_caption_style,
         table_caption_style=table_caption_style,
         reused_heading_block=reused_heading_block,
+        scoped_parent_number=scoped_parent_number,
+        scoped_heading_start_level=(
+            scoped_heading_start_level
+            if scoped_heading_num_id is not None
+            else None
+        ),
+        scoped_heading_max_level=(
+            scoped_heading_max_level
+            if scoped_heading_num_id is not None
+            else None
+        ),
+        scoped_heading_num_id=scoped_heading_num_id,
+        max_image_width_percent=max_image_width_percent,
+        max_image_height_inches=max_image_height_inches,
     )
     return FillSummary(
         profile="generic",

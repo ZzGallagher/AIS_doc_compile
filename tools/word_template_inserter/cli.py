@@ -9,6 +9,13 @@ from .profiles.generic import fill_generic
 from .profiles.requirements import fill_requirements
 
 
+def _positive_float(value: str) -> float:
+    parsed = float(value)
+    if parsed <= 0:
+        raise argparse.ArgumentTypeError("必须大于 0")
+    return parsed
+
+
 def _add_common_paths(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("input_docx", type=Path)
     parser.add_argument("markdown", type=Path)
@@ -33,6 +40,11 @@ def _add_generic_options(parser: argparse.ArgumentParser) -> None:
         choices=range(10, 101),
         default=100,
         metavar="10..100",
+    )
+    parser.add_argument(
+        "--max-image-height-inches",
+        type=_positive_float,
+        help="图片最大高度（英寸）；省略时只限制最大宽度",
     )
     parser.add_argument(
         "--keep-leading-heading",
@@ -133,6 +145,7 @@ def _run_generic(args) -> dict:
         table_cell_style=args.table_cell_style or None,
         image_alignment=args.image_align,
         max_image_width_percent=args.max_image_width_percent,
+        max_image_height_inches=args.max_image_height_inches,
         keep_leading_heading=args.keep_leading_heading,
     )
     return summary.to_dict()
