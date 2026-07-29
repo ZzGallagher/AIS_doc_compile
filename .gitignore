@@ -10,3 +10,9 @@ qa/
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+# Local or intermediate documents misplaced under output
+output/temp/
+
+# Spreadsheet inspection caches
+*.inspect.ndjson

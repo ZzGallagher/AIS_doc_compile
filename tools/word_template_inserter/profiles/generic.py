@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from docx import Document
@@ -23,7 +24,7 @@ from ..models import Block, FillSummary
 from ..numbering import (
     add_scoped_heading_numbering,
     drop_unused_scoped_heading_numbering,
-    find_materialized_parent_number,
+    find_parent_heading_number,
     set_paragraph_numbering,
     validate_scoped_heading_numbering,
 )
@@ -36,6 +37,11 @@ from ..rendering import (
     add_plain_text,
     set_inline_shape_alt_text,
     usable_document_width,
+)
+
+
+MANUAL_HEADING_NUMBER_RE = re.compile(
+    r"^\s*\d+(?:\.\d+)+(?:\u3000|\s)+"
 )
 
 
@@ -98,8 +104,7 @@ def make_blocks(
     image_alignment: str,
     max_image_width_percent: int,
     max_image_height_inches: float | None,
-    scoped_heading_num_id: int | None,
-    scoped_heading_start_level: int | None,
+    heading_num_ids: dict[int, int],
 ) -> tuple[list, dict[str, int]]:
     created = []
     usable_width = usable_document_width(document)
@@ -121,14 +126,10 @@ def make_blocks(
         if block_type == "heading":
             level = min(block["level"], 9)
             paragraph = document.add_paragraph(style=f"Heading {level}")
-            if (
-                scoped_heading_num_id is not None
-                and scoped_heading_start_level is not None
-                and level >= scoped_heading_start_level
-            ):
+            if level in heading_num_ids:
                 set_paragraph_numbering(
                     paragraph,
-                    scoped_heading_num_id,
+                    heading_num_ids[level],
                     level=level - 1,
                 )
             add_plain_text(paragraph, block["text"])
@@ -201,6 +202,7 @@ def audit_output(
     scoped_heading_start_level: int | None,
     scoped_heading_max_level: int | None,
     scoped_heading_num_id: int | None,
+    heading_num_ids: dict[int, int],
     max_image_width_percent: int,
     max_image_height_inches: float | None,
 ) -> None:
@@ -244,6 +246,13 @@ def audit_output(
         if block_type != "image" and actual_text != expected["text"]:
             raise RuntimeError(
                 f"文本校验失败：期望 {expected['text']!r}，实际 {actual_text!r}"
+            )
+        if (
+            block_type == "heading"
+            and MANUAL_HEADING_NUMBER_RE.match(actual_text)
+        ):
+            raise RuntimeError(
+                f"Heading {expected['level']} 标题文本不得手写章节编号"
             )
 
         if block_type == "heading":
@@ -327,35 +336,44 @@ def audit_output(
             start_level=scoped_heading_start_level,
             max_level=scoped_heading_max_level,
         )
-        for expected, actual in zip(blocks, direct_blocks):
-            if expected["type"] != "heading":
-                continue
-            level = min(expected["level"], 9)
-            if level < scoped_heading_start_level:
-                continue
-            number_properties = actual.find(
-                qn("w:pPr") + "/" + qn("w:numPr")
-            )
-            level_element = (
-                number_properties.find(qn("w:ilvl"))
-                if number_properties is not None
-                else None
-            )
-            number_id = (
-                number_properties.find(qn("w:numId"))
-                if number_properties is not None
-                else None
-            )
-            if (
-                level_element is None
-                or level_element.get(qn("w:val")) != str(level - 1)
-                or number_id is None
-                or number_id.get(qn("w:val"))
-                != str(scoped_heading_num_id)
-            ):
+
+    for expected, actual in zip(blocks, direct_blocks):
+        if expected["type"] != "heading":
+            continue
+        level = min(expected["level"], 9)
+        expected_num_id = heading_num_ids.get(level)
+        number_properties = actual.find(
+            qn("w:pPr") + "/" + qn("w:numPr")
+        )
+        if expected_num_id is None:
+            if number_properties is not None:
                 raise RuntimeError(
-                    f"Heading {level} 未绑定正确的作用域编号实例"
+                    f"Heading {level} 不应包含段落级编号实例"
                 )
+            continue
+        level_element = (
+            number_properties.find(qn("w:ilvl"))
+            if number_properties is not None
+            else None
+        )
+        number_id = (
+            number_properties.find(qn("w:numId"))
+            if number_properties is not None
+            else None
+        )
+        if number_id is not None and number_id.get(qn("w:val")) == "0":
+            raise RuntimeError(
+                f"Heading {level} 不得使用 numId=0 禁用自动编号"
+            )
+        if (
+            level_element is None
+            or level_element.get(qn("w:val")) != str(level - 1)
+            or number_id is None
+            or number_id.get(qn("w:val")) != str(expected_num_id)
+        ):
+            raise RuntimeError(
+                f"Heading {level} 未绑定模板要求的编号实例"
+            )
 
     if reused_heading_block is not None and not matching_preceding_heading(
         document,
@@ -397,6 +415,19 @@ def fill_generic(
         for block in blocks
         if block["type"] == "heading"
     ]
+    manual_numbered_headings = [
+        block["text"]
+        for block in blocks
+        if (
+            block["type"] == "heading"
+            and MANUAL_HEADING_NUMBER_RE.match(block["text"])
+        )
+    ]
+    if manual_numbered_headings:
+        raise ValueError(
+            "generic profile 的标题文字不得手写章节编号："
+            f"{manual_numbered_headings}"
+        )
     invalid_heading_levels = sorted(
         {level for level in heading_levels if not 2 <= level <= 5}
     )
@@ -440,32 +471,41 @@ def fill_generic(
     scoped_heading_start_level = None
     scoped_heading_max_level = None
     scoped_heading_num_id = None
+    heading_num_ids: dict[int, int] = {}
     if heading_levels:
         scoped_heading_start_level = heading_levels[0]
         parent_level = scoped_heading_start_level - 1
-        scoped_parent_number = find_materialized_parent_number(
+        scoped_parent_number = find_parent_heading_number(
             document,
             content_control,
             parent_level,
         )
-        if scoped_parent_number is not None:
-            # Build the complete supported range up front. If H4/H5 are added
-            # in a later fill, the same scoped definition remains reusable.
-            scoped_heading_max_level = 5
-            heading_style_ids = {
-                level: document.styles[f"Heading {level}"].style_id
+        # Build the complete supported range up front. If H4/H5 are added
+        # in a later fill, the same scoped definition remains reusable.
+        scoped_heading_max_level = 5
+        heading_style_ids = {
+            level: document.styles[f"Heading {level}"].style_id
+            for level in range(
+                scoped_heading_start_level,
+                scoped_heading_max_level + 1,
+            )
+        }
+        scoped_heading_num_id = add_scoped_heading_numbering(
+            document.part.numbering_part.element,
+            scoped_parent_number,
+            heading_style_ids,
+            start_level=scoped_heading_start_level,
+            max_level=scoped_heading_max_level,
+        )
+        heading_num_ids.update(
+            {
+                level: scoped_heading_num_id
                 for level in range(
                     scoped_heading_start_level,
                     scoped_heading_max_level + 1,
                 )
             }
-            scoped_heading_num_id = add_scoped_heading_numbering(
-                document.part.numbering_part.element,
-                scoped_parent_number,
-                heading_style_ids,
-                start_level=scoped_heading_start_level,
-                max_level=scoped_heading_max_level,
-            )
+        )
     old_image_relationship_ids = embedded_image_relationship_ids(content_control)
     reused_heading_block = None
     if (
@@ -494,8 +534,7 @@ def fill_generic(
         image_alignment=image_alignment,
         max_image_width_percent=max_image_width_percent,
         max_image_height_inches=max_image_height_inches,
-        scoped_heading_num_id=scoped_heading_num_id,
-        scoped_heading_start_level=scoped_heading_start_level,
+        heading_num_ids=heading_num_ids,
     )
     replace_content_control_contents(content_control, created)
     drop_unused_scoped_heading_numbering(document)
@@ -532,6 +571,7 @@ def fill_generic(
             else None
         ),
         scoped_heading_num_id=scoped_heading_num_id,
+        heading_num_ids=heading_num_ids,
         max_image_width_percent=max_image_width_percent,
         max_image_height_inches=max_image_height_inches,
     )

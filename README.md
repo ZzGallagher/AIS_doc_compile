@@ -11,6 +11,47 @@
 - `455海图/`：原有业务子目录，保持不变。
 - `.qa/`：打印渲染和版式检查产生的内部文件，已加入 Git 忽略。
 
+## 全周期追踪库
+
+- `config/traceability/registry.jsonl`：需求、设计、研制、调试和测试追踪主数据。
+- `process/traceability/reports/AIS全周期追踪矩阵.xlsx`：从 JSONL 自动生成的只读评审视图。
+- `tools/traceability/`：上下文读取、校验、审计、增量提交和 XLSX 导出工具。
+
+后续 AI 生成任务必须先读取相关追踪上下文：
+
+```powershell
+python -m tools.traceability context `
+  --stage software-design `
+  --output "process/<任务>/intermediate/trace_context.json"
+```
+
+无稳定对象编号时默认读取完整阶段上下文；已有稳定编号时可用 `--id` 缩小范围，
+不以关键词过滤作为默认入口。生成和校验完成后，通过 `apply-delta` 提交追踪增量。
+内部对象编号不写入正式 Markdown 或 Word 正文。完整用法见
+`tools/traceability/README.md`。
+
+旧《文档依赖关系.xlsx》为独立人工维护文件，不属于本追踪工具范围。
+
+## 三要素设计文档生成入口
+
+后续设计类正文请求只需说明：
+
+1. 目标 DOCX；
+2. 目标章节 Tag；
+3. 需要生成的设计内容。
+
+AI 默认完成其余工作：确认目标文件与 Tag 唯一且适用，校验 JSONL 并提取当前
+阶段需求和已完成追踪项，读取相关 `docs_spec/` 与 `process/` 资料，生成受控
+Markdown 和独立追踪增量，完成 Markdown 预解析与事实检查，使用
+`word_template_inserter` 的 `generic` profile 写入新 DOCX，再执行结构审计、
+WPS 只读导出和新增页范围的增量渲染检查。全部通过后才提交追踪增量并更新派生
+XLSX。
+
+正常流程不读取 XLSX，也不重复通读整份技术要求；追踪上下文不足、来源失效、
+校验失败或资料冲突时，才按来源定位回查受控技术要求原文。默认生成独立输出，
+不覆盖目标文档。完整执行规则见 `AGENTS.md`，Markdown 输出合同见
+`docs_spec/LLM多段正文Markdown生成全局约束.md`。
+
 ## 默认运行方式
 
 填充封面：

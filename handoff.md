@@ -438,3 +438,44 @@ C:\Users\Zz\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\popp
 7. `scripts/wps_export_pdf.js`
 8. `process/ais_bid_solution_test/README.md`
 9. `process/ais_bid_solution_test/qa/validation_report.md`
+
+## 16. 2026-07-29 标题自动编号修复（待用户实测确认）
+
+本次已在项目通用工具 `tools/word_template_inserter/` 中确定标题编号处理规则，
+不得在后续修改中退回 AIS、固定章节号、固定 Tag、固定样式 ID、
+`abstractNumId` 或 `numId` 的业务特例。
+
+已确定的通用行为：
+
+1. 目标内容控件内已有可唯一解析的 Heading 分层编号实例时，
+   新标题复用对应层级的模板编号实例。
+2. 空内容控件或不存在可复用实例时，仅使用模板原有 Heading 样式，
+   不创建局部编号，也不写入无必要的段落级 `numPr`。
+3. 仅当父标题的编号已经物化为可见文字且自动编号关闭时，
+   才创建局部多级编号兼容定义。
+4. 局部定义的 `abstractNumId`、`numId`、`nsid` 和 `tmpl`
+   均根据当前 OOXML 包动态分配；`nsid/tmpl` 按不区分大小写的联合集合查重。
+5. 局部定义移除所有 `w:pStyle`，避免 WPS 将模板原始 Heading 样式
+   反向绑定到局部编号；标题仍使用模板原有 Heading 样式。
+6. 同一作用域重复填充复用既有定义，不累积 `abstractNum` 或 `num`；
+   层级跳跃、父编号层级不匹配或模板编号层级缺失时明确失败。
+7. `generic`、`requirements` 的公共入口和 Markdown 标题映射保持不变。
+
+已完成的自动化与文档回归：
+
+- 编号及插入器测试共 27 项通过。
+- AIS 最终版受控模板 SHA-256 保持
+  `2B4FC4F68F44C37E1D6B7800ED26833E1F815C1746731EC4F37DCA50D0E7685A`，
+  未被覆盖。
+- 验证输出为
+  `output/4.RSC1.AIS.FB_AIS船舶自动识别系统_投标技术方案_标题编号修复验证版.docx`。
+- WPS 只读渲染确认数据库设计标题为 `4.6.1`～`4.6.4`，
+  其四级标题为 `4.6.2.1`～`4.6.2.5`。
+- 通用“父标题编号物化”夹具确认 Heading 3～5 可按任意合法父编号连续编号。
+- 重复填充结果与首次填充结果二进制一致；追踪库校验通过，
+  正文未变化，因此未提交新的追踪增量。
+
+当前状态：代码、测试、工具说明和验证文档均已就绪，等待用户在实际模板与
+WPS/Word 环境中进一步测试。若实测发现差异，应优先保存问题文档副本并审计
+`word/numbering.xml`、`word/styles.xml`、目标内容控件内标题段落的 `w:numPr`
+及其渲染结果，不得先用业务专用样式或手写章节号绕过问题。

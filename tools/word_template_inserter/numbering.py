@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from copy import deepcopy
 
@@ -14,6 +15,7 @@ MATERIALIZED_NUMBER_RE = re.compile(
     r"^(?P<number>\d+(?:\.\d+)*)(?:\u3000|\s)+"
 )
 SCOPED_NUMBERING_NAME_PREFIX = "word_template_inserter.scoped"
+NUMBERING_IDENTITY_RE = re.compile(r"^[0-9A-F]{8}$")
 
 
 def _next_id(elements, attr_name: str) -> int:
@@ -50,6 +52,127 @@ def _level_text(
     return f"{parent_number}.{counters}{separator}"
 
 
+def _numbering_identity_values(
+    numbering,
+    *,
+    excluded_abstract=None,
+) -> set[str]:
+    values: set[str] = set()
+    for abstract in numbering.findall(qn("w:abstractNum")):
+        if abstract is excluded_abstract:
+            continue
+        for tag_name in ("w:nsid", "w:tmpl"):
+            identity = abstract.find(qn(tag_name))
+            value = identity.get(qn("w:val")) if identity is not None else None
+            if value:
+                values.add(value.upper())
+    return values
+
+
+def _allocate_numbering_identity(
+    marker: str,
+    identity_type: str,
+    reserved_values: set[str],
+) -> str:
+    attempt = 0
+    while True:
+        seed = f"{marker}:{identity_type}:{attempt}".encode("utf-8")
+        value = hashlib.sha256(seed).hexdigest()[:8].upper()
+        if value not in reserved_values:
+            reserved_values.add(value)
+            return value
+        attempt += 1
+
+
+def _set_abstract_property(abstract, tag_name: str, value: str) -> None:
+    property_element = abstract.find(qn(tag_name))
+    if property_element is None:
+        property_element = OxmlElement(tag_name)
+        if tag_name == "w:nsid":
+            insert_index = 0
+        else:
+            following_tags = {
+                qn("w:name"),
+                qn("w:styleLink"),
+                qn("w:numStyleLink"),
+                qn("w:lvl"),
+            }
+            insert_index = next(
+                (
+                    index
+                    for index, child in enumerate(abstract)
+                    if child.tag in following_tags
+                ),
+                len(abstract),
+            )
+        abstract.insert(insert_index, property_element)
+    property_element.set(qn("w:val"), value)
+
+
+def _assign_scoped_numbering_identities(
+    numbering,
+    abstract,
+    marker: str,
+) -> None:
+    reserved_values = _numbering_identity_values(
+        numbering,
+        excluded_abstract=abstract,
+    )
+    nsid = _allocate_numbering_identity(
+        marker,
+        "nsid",
+        reserved_values,
+    )
+    template_id = _allocate_numbering_identity(
+        marker,
+        "tmpl",
+        reserved_values,
+    )
+    _set_abstract_property(abstract, "w:nsid", nsid)
+    _set_abstract_property(abstract, "w:tmpl", template_id)
+
+
+def _validate_scoped_numbering_identities(numbering, abstract) -> None:
+    identities: dict[str, str] = {}
+    for tag_name in ("w:nsid", "w:tmpl"):
+        identity = abstract.find(qn(tag_name))
+        value = identity.get(qn("w:val")) if identity is not None else None
+        if value is None or not NUMBERING_IDENTITY_RE.fullmatch(value.upper()):
+            raise RuntimeError(
+                f"作用域编号的 {tag_name.removeprefix('w:')} "
+                "必须是 8 位十六进制值"
+            )
+        identities[tag_name] = value.upper()
+    if identities["w:nsid"] == identities["w:tmpl"]:
+        raise RuntimeError("作用域编号的 nsid 与 tmpl 不得相同")
+
+    occurrences: dict[str, int] = {}
+    for item in numbering.findall(qn("w:abstractNum")):
+        for tag_name in ("w:nsid", "w:tmpl"):
+            identity = item.find(qn(tag_name))
+            value = (
+                identity.get(qn("w:val"))
+                if identity is not None
+                else None
+            )
+            if value:
+                normalized = value.upper()
+                occurrences[normalized] = occurrences.get(normalized, 0) + 1
+    for tag_name, value in identities.items():
+        if occurrences.get(value) != 1:
+            raise RuntimeError(
+                f"作用域编号的 {tag_name.removeprefix('w:')} "
+                f"与现有编号身份冲突：{value}"
+            )
+
+
+def _drop_paragraph_style_links(abstract) -> None:
+    for level in abstract.findall(qn("w:lvl")):
+        paragraph_style = level.find(qn("w:pStyle"))
+        if paragraph_style is not None:
+            level.remove(paragraph_style)
+
+
 def _abstract_for_num_id(numbering, num_id: int):
     matching_nums = [
         num
@@ -78,7 +201,325 @@ def _abstract_for_num_id(numbering, num_id: int):
     return matching_abstracts[0]
 
 
+def _num_for_num_id(numbering, num_id: int):
+    matching_nums = [
+        num
+        for num in numbering.findall(qn("w:num"))
+        if num.get(qn("w:numId")) == str(num_id)
+    ]
+    if len(matching_nums) != 1:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 应当恰好有 1 个，"
+            f"实际找到 {len(matching_nums)} 个"
+        )
+    return matching_nums[0]
+
+
+def _level_for_num_id(numbering, num_id: int, level: int):
+    abstract = _abstract_for_num_id(numbering, num_id)
+    matching_levels = [
+        item
+        for item in abstract.findall(qn("w:lvl"))
+        if item.get(qn("w:ilvl")) == str(level)
+    ]
+    if len(matching_levels) != 1:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 缺少唯一的 ilvl={level} 定义"
+        )
+    return matching_levels[0]
+
+
+def _style_numbering(
+    document: DocumentObject,
+    style_id: str | None,
+) -> tuple[int, int] | None:
+    if not style_id:
+        return None
+    styles = document.styles.element
+    visited: set[str] = set()
+    current_style_id = style_id
+    while current_style_id:
+        if current_style_id in visited:
+            raise RuntimeError(f"样式继承存在循环：{current_style_id!r}")
+        visited.add(current_style_id)
+        matches = [
+            style
+            for style in styles.findall(qn("w:style"))
+            if style.get(qn("w:styleId")) == current_style_id
+        ]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"样式 ID {current_style_id!r} 应当恰好有 1 个定义，"
+                f"实际找到 {len(matches)} 个"
+            )
+        style = matches[0]
+        num_pr = style.find(qn("w:pPr") + "/" + qn("w:numPr"))
+        if num_pr is not None:
+            number_id = num_pr.find(qn("w:numId"))
+            level = num_pr.find(qn("w:ilvl"))
+            if number_id is None or level is None:
+                raise RuntimeError(
+                    f"样式 {current_style_id!r} 的编号属性不完整"
+                )
+            return (
+                int(number_id.get(qn("w:val"))),
+                int(level.get(qn("w:val"))),
+            )
+        based_on = style.find(qn("w:basedOn"))
+        current_style_id = (
+            based_on.get(qn("w:val"))
+            if based_on is not None
+            else None
+        )
+    return None
+
+
+def _effective_paragraph_numbering(
+    document: DocumentObject,
+    paragraph,
+) -> tuple[int, int] | None:
+    inherited = _style_numbering(
+        document,
+        paragraph_style_id(paragraph),
+    )
+    properties = paragraph.find(qn("w:pPr"))
+    direct = (
+        properties.find(qn("w:numPr"))
+        if properties is not None
+        else None
+    )
+    if direct is None:
+        return inherited
+
+    number_id = direct.find(qn("w:numId"))
+    level = direct.find(qn("w:ilvl"))
+    number_value = (
+        int(number_id.get(qn("w:val")))
+        if number_id is not None
+        else (inherited[0] if inherited is not None else None)
+    )
+    level_value = (
+        int(level.get(qn("w:val")))
+        if level is not None
+        else (inherited[1] if inherited is not None else None)
+    )
+    if number_value is None or level_value is None:
+        raise RuntimeError("段落级编号属性不完整，且无法从样式继承")
+    return number_value, level_value
+
+
+def _numbering_start_value(numbering, num_id: int, level: int) -> int:
+    num = _num_for_num_id(numbering, num_id)
+    overrides = [
+        override
+        for override in num.findall(qn("w:lvlOverride"))
+        if override.get(qn("w:ilvl")) == str(level)
+    ]
+    if len(overrides) > 1:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 的 ilvl={level} 起始覆盖重复"
+        )
+    if overrides:
+        start_override = overrides[0].find(qn("w:startOverride"))
+        if start_override is not None:
+            return int(start_override.get(qn("w:val")))
+
+    level_definition = _level_for_num_id(numbering, num_id, level)
+    start = level_definition.find(qn("w:start"))
+    return int(start.get(qn("w:val"))) if start is not None else 1
+
+
+def _restart_trigger(numbering, num_id: int, level: int) -> int | None:
+    if level == 0:
+        return None
+    definition = _level_for_num_id(numbering, num_id, level)
+    restart = definition.find(qn("w:lvlRestart"))
+    if restart is None:
+        return level - 1
+    value = int(restart.get(qn("w:val")))
+    if value == 0:
+        return None
+    trigger = value - 1
+    if not 0 <= trigger < level:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 的 ilvl={level} "
+            f"包含无效 lvlRestart={value}"
+        )
+    return trigger
+
+
+def _format_decimal_level_number(
+    numbering,
+    num_id: int,
+    level: int,
+    counters: dict[int, int],
+) -> str:
+    definition = _level_for_num_id(numbering, num_id, level)
+    level_text = definition.find(qn("w:lvlText"))
+    if level_text is None:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 的 ilvl={level} 缺少 lvlText"
+        )
+    template = level_text.get(qn("w:val"))
+    if not template:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 的 ilvl={level} 的 lvlText 为空"
+        )
+
+    referenced_levels = {
+        int(match.group(1)) - 1
+        for match in re.finditer(r"%([1-9])", template)
+    }
+    if not referenced_levels:
+        raise RuntimeError(
+            f"编号实例 numId={num_id} 的 ilvl={level} "
+            "不包含可解析的数字占位符"
+        )
+    for referenced_level in referenced_levels:
+        if referenced_level > level:
+            raise RuntimeError(
+                f"编号实例 numId={num_id} 的 ilvl={level} "
+                f"引用了更深层级 %{referenced_level + 1}"
+            )
+        definition_for_token = _level_for_num_id(
+            numbering,
+            num_id,
+            referenced_level,
+        )
+        number_format = definition_for_token.find(qn("w:numFmt"))
+        if (
+            number_format is None
+            or number_format.get(qn("w:val")) != "decimal"
+        ):
+            raise RuntimeError(
+                "自动父标题只支持十进制章节编号，"
+                f"numId={num_id}、ilvl={referenced_level} 不符合要求"
+            )
+        if referenced_level not in counters:
+            raise RuntimeError(
+                f"无法解析自动父标题：缺少第 {referenced_level + 1} 级计数"
+            )
+
+    rendered = re.sub(
+        r"%([1-9])",
+        lambda match: str(counters[int(match.group(1)) - 1]),
+        template,
+    ).strip()
+    if not re.fullmatch(r"\d+(?:\.\d+)*", rendered):
+        raise RuntimeError(
+            f"自动父标题编号解析结果不是十进制章节号：{rendered!r}"
+        )
+    return rendered
+
+
+def _preceding_parent_heading(
+    document: DocumentObject,
+    content_control,
+    parent_level: int,
+):
+    if not 1 <= parent_level <= 4:
+        raise ValueError(
+            f"父标题级别必须在 1 到 4 之间，实际为 {parent_level}"
+        )
+    expected_style_id = document.styles[
+        f"Heading {parent_level}"
+    ].style_id
+    previous = content_control.getprevious()
+    while previous is not None and previous.tag != qn("w:p"):
+        if previous.tag in {qn("w:tbl"), qn("w:sdt")}:
+            raise RuntimeError(
+                "目标内容控件之前存在表格或内容控件，"
+                f"无法唯一定位 Heading {parent_level} 父标题"
+            )
+        previous = previous.getprevious()
+    if previous is None:
+        raise RuntimeError(
+            f"目标内容控件之前没有 Heading {parent_level} 父标题"
+        )
+    if paragraph_style_id(previous) != expected_style_id:
+        raise RuntimeError(
+            f"目标内容控件未紧跟 Heading {parent_level} 父标题"
+        )
+    return previous
+
+
+def _resolve_automatic_parent_number(
+    document: DocumentObject,
+    parent,
+    parent_level: int,
+) -> str:
+    effective = _effective_paragraph_numbering(document, parent)
+    if effective is None:
+        raise RuntimeError(
+            f"Heading {parent_level} 父标题没有可解析的自动编号属性"
+        )
+    target_num_id, target_level = effective
+    if target_num_id == 0:
+        raise RuntimeError("自动父标题解析不能使用 numId=0")
+    if target_level != parent_level - 1:
+        raise RuntimeError(
+            f"Heading {parent_level} 父标题的编号层级应为 "
+            f"{parent_level - 1}，实际为 {target_level}"
+        )
+
+    numbering = document.part.numbering_part.element
+    counters: dict[int, int] = {}
+    found_parent = False
+    for paragraph in document._element.body.iter(qn("w:p")):
+        effective_paragraph = _effective_paragraph_numbering(
+            document,
+            paragraph,
+        )
+        if (
+            effective_paragraph is not None
+            and effective_paragraph[0] == target_num_id
+        ):
+            _, level = effective_paragraph
+            if not 0 <= level <= 8:
+                raise RuntimeError(
+                    f"编号实例 numId={target_num_id} 包含无效层级 {level}"
+                )
+            counters[level] = (
+                counters[level] + 1
+                if level in counters
+                else _numbering_start_value(
+                    numbering,
+                    target_num_id,
+                    level,
+                )
+            )
+            for deeper_level in list(counters):
+                if deeper_level <= level:
+                    continue
+                trigger = _restart_trigger(
+                    numbering,
+                    target_num_id,
+                    deeper_level,
+                )
+                if trigger is not None and level <= trigger:
+                    del counters[deeper_level]
+        if paragraph is parent:
+            found_parent = True
+            break
+    if not found_parent:
+        raise RuntimeError("自动父标题不在主文档正文范围内")
+
+    parent_number = _format_decimal_level_number(
+        numbering,
+        target_num_id,
+        target_level,
+        counters,
+    )
+    if len(parent_number.split(".")) != parent_level:
+        raise RuntimeError(
+            f"Heading {parent_level} 的自动编号层级不匹配："
+            f"{parent_number!r}"
+        )
+    return parent_number
+
+
 def _validate_scoped_abstract(
+    numbering,
     abstract,
     parent_number: str,
     heading_style_ids: dict[int, str],
@@ -87,6 +528,11 @@ def _validate_scoped_abstract(
     max_level: int,
     separator: str,
 ) -> None:
+    _validate_scoped_numbering_identities(numbering, abstract)
+    for level in abstract.findall(qn("w:lvl")):
+        if level.find(qn("w:pStyle")) is not None:
+            raise RuntimeError("作用域编号不得反向绑定段落样式")
+
     for level_number in range(start_level, max_level + 1):
         level_index = level_number - 1
         matching_levels = [
@@ -99,14 +545,14 @@ def _validate_scoped_abstract(
                 f"作用域编号缺少唯一的 Heading {level_number} 层级定义"
             )
         level = matching_levels[0]
-        paragraph_style = level.find(qn("w:pStyle"))
-        expected_style_id = heading_style_ids[level_number]
-        if (
-            paragraph_style is None
-            or paragraph_style.get(qn("w:val")) != expected_style_id
-        ):
+        if level_number not in heading_style_ids:
             raise RuntimeError(
-                f"作用域编号的 Heading {level_number} 样式关联不正确"
+                f"缺少 Heading {level_number} 的样式 ID"
+            )
+        start = level.find(qn("w:start"))
+        if start is None or start.get(qn("w:val")) != "1":
+            raise RuntimeError(
+                f"作用域编号的 Heading {level_number} 起始值不正确"
             )
         level_text = level.find(qn("w:lvlText"))
         expected_text = _level_text(
@@ -131,19 +577,11 @@ def find_materialized_parent_number(
     parent_level: int,
 ) -> str | None:
     """Resolve a visible parent number whose automatic numbering is suppressed."""
-    if not 1 <= parent_level <= 4:
-        raise ValueError(f"父标题级别必须在 1 到 4 之间，实际为 {parent_level}")
-
-    expected_style_id = document.styles[
-        f"Heading {parent_level}"
-    ].style_id
-    previous = content_control.getprevious()
-    while previous is not None and previous.tag != qn("w:p"):
-        if previous.tag in {qn("w:tbl"), qn("w:sdt")}:
-            return None
-        previous = previous.getprevious()
-    if previous is None or paragraph_style_id(previous) != expected_style_id:
-        return None
+    previous = _preceding_parent_heading(
+        document,
+        content_control,
+        parent_level,
+    )
 
     properties = previous.find(qn("w:pPr"))
     number_id = (
@@ -168,6 +606,34 @@ def find_materialized_parent_number(
             f"{parent_number!r}"
         )
     return parent_number
+
+
+def find_parent_heading_number(
+    document: DocumentObject,
+    content_control,
+    parent_level: int,
+) -> str:
+    """Resolve a materialized or automatic parent heading number."""
+    parent = _preceding_parent_heading(
+        document,
+        content_control,
+        parent_level,
+    )
+    effective = _effective_paragraph_numbering(document, parent)
+    if effective is not None and effective[0] == 0:
+        parent_number = find_materialized_parent_number(
+            document,
+            content_control,
+            parent_level,
+        )
+        if parent_number is None:
+            raise RuntimeError("已禁用自动编号的父标题缺少可见章节号")
+        return parent_number
+    return _resolve_automatic_parent_number(
+        document,
+        parent,
+        parent_level,
+    )
 
 
 def add_scoped_heading_numbering(
@@ -219,7 +685,10 @@ def add_scoped_heading_numbering(
         raise RuntimeError(f"作用域编号标记重复：{marker}")
     if existing_abstracts:
         abstract = existing_abstracts[0]
+        _drop_paragraph_style_links(abstract)
+        _assign_scoped_numbering_identities(numbering, abstract, marker)
         _validate_scoped_abstract(
+            numbering,
             abstract,
             parent_number,
             heading_style_ids,
@@ -269,12 +738,6 @@ def add_scoped_heading_numbering(
         "w:abstractNumId",
     )
     abstract.set(qn("w:abstractNumId"), str(abstract_id))
-    nsid = abstract.find(qn("w:nsid"))
-    if nsid is not None:
-        nsid.set(qn("w:val"), f"A15{abstract_id:05X}")
-    template_id = abstract.find(qn("w:tmpl"))
-    if template_id is not None:
-        template_id.set(qn("w:val"), f"A16{abstract_id:05X}")
 
     name = abstract.find(qn("w:name"))
     if name is None:
@@ -335,6 +798,9 @@ def add_scoped_heading_numbering(
             if restart is not None:
                 level.remove(restart)
 
+    _drop_paragraph_style_links(abstract)
+    _assign_scoped_numbering_identities(numbering, abstract, marker)
+
     first_num_index = next(
         (
             index
@@ -358,6 +824,15 @@ def add_scoped_heading_numbering(
     level_override.append(start_override)
     num.append(level_override)
     numbering.append(num)
+    _validate_scoped_abstract(
+        numbering,
+        abstract,
+        parent_number,
+        heading_style_ids,
+        start_level=start_level,
+        max_level=max_level,
+        separator=separator,
+    )
     return num_id
 
 
@@ -449,6 +924,7 @@ def validate_scoped_heading_numbering(
 ) -> None:
     abstract = _abstract_for_num_id(numbering, num_id)
     _validate_scoped_abstract(
+        numbering,
         abstract,
         parent_number,
         heading_style_ids,
@@ -456,3 +932,22 @@ def validate_scoped_heading_numbering(
         max_level=max_level,
         separator=separator,
     )
+
+
+def validate_numbering_instance_levels(
+    numbering,
+    num_id: int,
+    levels: set[int],
+) -> None:
+    """Validate that a numbering instance defines every requested zero-based level."""
+    abstract = _abstract_for_num_id(numbering, num_id)
+    for level in sorted(levels):
+        matching_levels = [
+            item
+            for item in abstract.findall(qn("w:lvl"))
+            if item.get(qn("w:ilvl")) == str(level)
+        ]
+        if len(matching_levels) != 1:
+            raise RuntimeError(
+                f"编号实例 numId={num_id} 缺少唯一的 ilvl={level} 定义"
+            )

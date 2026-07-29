@@ -1,0 +1,10 @@
+{
+  "target_kind": "word",
+  "validation": {
+    "content_validated": true,
+    "word_structure_audit": true,
+    "incremental_render_check": true
+  },
+  "objects": [],
+  "relations": []
+}

@@ -1,0 +1,3057 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-29T06:34:09+00:00",
+  "filters": {
+    "ids": [],
+    "object_types": [
+      "FUN",
+      "IF",
+      "PER",
+      "REQ",
+      "SW-CMP",
+      "SW-UNIT"
+    ],
+    "document_code": null,
+    "source_path": null,
+    "query": null,
+    "stage": "software-design",
+    "depth": 1
+  },
+  "objects": [
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-001",
+      "object_type": "FUN",
+      "category": null,
+      "name": "电源供给与上电启动功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/电源供给与上电启动功能",
+        "text": "### 电源供给与上电启动功能",
+        "sha256": "9277befeddc7010a82cc833b73e6e5113c6b1d6ac0a49c8acac52f8d9328942b"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-002",
+      "object_type": "FUN",
+      "category": null,
+      "name": "上位机通信与接口转换功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/上位机通信与接口转换功能",
+        "text": "### 上位机通信与接口转换功能",
+        "sha256": "8dc2062ddfc9e6e215c6251f3aad7b84a752a34ed05df6f2c01c70cdd6f1fd6d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-003",
+      "object_type": "FUN",
+      "category": null,
+      "name": "AIS 信息接收与上报功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/AIS 信息接收与上报功能",
+        "text": "### AIS 信息接收与上报功能",
+        "sha256": "a4ef6b6df157ea0fc8460fff32abe965fed3d90125608a724cfe3cd44a7a4640"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-004",
+      "object_type": "FUN",
+      "category": null,
+      "name": "外部导航信息接收功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/外部导航信息接收功能",
+        "text": "### 外部导航信息接收功能",
+        "sha256": "92b61561fc50a897216af6dfdd7b44251f4c21ad73db20de2c6103893117607e"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-005",
+      "object_type": "FUN",
+      "category": null,
+      "name": "AIS 信息发射功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/AIS 信息发射功能",
+        "text": "### AIS 信息发射功能",
+        "sha256": "dc082557491d1b67aea7bb007e744eae15e08de3348de0850a4e938cd1aa02c6"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-006",
+      "object_type": "FUN",
+      "category": null,
+      "name": "AIS 发射远程控制功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/AIS 发射远程控制功能",
+        "text": "### AIS 发射远程控制功能",
+        "sha256": "2e4405ad100c350af32749eb9b2d39dc2ef400cb14f82b787ff40ba2db8214b9"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-007",
+      "object_type": "FUN",
+      "category": null,
+      "name": "设备参数配置功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/设备参数配置功能",
+        "text": "### 设备参数配置功能",
+        "sha256": "442068985dba882fc08de603825d203ea3062cb9d68a69b0ea19f63101f73fb4"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "FUN-008",
+      "object_type": "FUN",
+      "category": null,
+      "name": "自检、状态上报与异常恢复功能",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_bid_solution_test/markdown/system_function_design.md",
+        "locator": "系统功能设计/自检、状态上报与异常恢复功能",
+        "text": "### 自检、状态上报与异常恢复功能",
+        "sha256": "713a9fd0ae4a3300bcf9d8708de2017f3baf04a50ebc07da07673604ae14546f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-001",
+      "object_type": "IF",
+      "category": null,
+      "name": "外部直流电源接口",
+      "description": "连接外部开关电源与系统电源输入端，并将输入电源引至电源板。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/外部硬件接口设计/外部直流电源接口",
+        "text": "#### 外部直流电源接口",
+        "sha256": "ef3b85076d9a64e567d79d1f31c3322f7906ee460625b19ffc6009f4a4551c9a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-002",
+      "object_type": "IF",
+      "category": null,
+      "name": "上位机以太网通信接口",
+      "description": "连接上位机与串口转接板，双向承载导航数据、控制指令、配置数据、AIVDM 数据和自检结果。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/外部硬件接口设计/上位机以太网通信接口",
+        "text": "#### 上位机以太网通信接口",
+        "sha256": "79145af48c975829a238dfa1bce3c4624a941b640c606020e24d263db8ea5c66"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-003",
+      "object_type": "IF",
+      "category": null,
+      "name": "射频及天线接口",
+      "description": "连接 AIS 核心板与 AIS 天线，双向承担 AIS 射频信号接收和发射。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/外部硬件接口设计/射频及天线接口",
+        "text": "#### 射频及天线接口",
+        "sha256": "07566e476c8a4cab0169973a21473bb688d345f34db8627e6e64381acd58ced1"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-004",
+      "object_type": "IF",
+      "category": null,
+      "name": "内部供电接口",
+      "description": "连接电源板与 AIS 核心板、串口转接板，传递 DC 12 V 工作电源。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/内部硬件接口设计/内部供电接口",
+        "text": "#### 内部供电接口",
+        "sha256": "efd0add3ee57c0ae95f0ca9ab780e646ff06196bdf63f548a744b9e79ec439a9"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-005",
+      "object_type": "IF",
+      "category": null,
+      "name": "内部通信与接口转换接口",
+      "description": "连接串口转接板与 AIS 核心板，通过双向 TTL 通信承接以太网转换后的业务数据和系统输出数据。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/内部硬件接口设计/内部通信与接口转换接口",
+        "text": "#### 内部通信与接口转换接口",
+        "sha256": "649edbb899ef5838a703c4d7ee6f7000aa02519d8ebe456717c200d06e91448c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-006",
+      "object_type": "IF",
+      "category": null,
+      "name": "核心板射频处理接口",
+      "description": "在 AIS 核心板业务处理与射频收发部分之间传递接收信息、发射处理结果和发射通道启停控制结果。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/内部硬件接口设计/核心板射频处理接口",
+        "text": "#### 核心板射频处理接口",
+        "sha256": "5b04e0475c1a330d0974193189d88ff9b117fb9b6c55f5baad6e186f07e7ab65"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "IF-007",
+      "object_type": "IF",
+      "category": null,
+      "name": "软件模块交互接口",
+      "description": "在板载软件逻辑模块之间按既有职责传递业务数据、控制结果和自检状态。",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_interface_design_20260729/markdown/interface_design.md",
+        "locator": "接口设计/软件接口设计",
+        "text": "### 软件接口设计",
+        "sha256": "2a4d0e89295f4f8bb45bac1dde6a301ec0f86d4febde078bdbf75748dec216df"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-001",
+      "object_type": "PER",
+      "category": null,
+      "name": "可靠性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/可靠性设计",
+        "text": "### 可靠性设计",
+        "sha256": "ce0484a9990ebea1a034381e2bdc647cf7ae81a52bf80f1bc0bb1cbebd0b8dde"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-002",
+      "object_type": "PER",
+      "category": null,
+      "name": "维修性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/维修性设计",
+        "text": "### 维修性设计",
+        "sha256": "774ced0f64b7c84052cd1820ebc43046dda4369d914182d668cdf47d2fd2e50c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-003",
+      "object_type": "PER",
+      "category": null,
+      "name": "保障性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/保障性设计",
+        "text": "### 保障性设计",
+        "sha256": "4599cb290fa020177639c42b82a7133a21b7cb26dd0f381d8643df39a39411a7"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-004",
+      "object_type": "PER",
+      "category": null,
+      "name": "测试性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/测试性设计",
+        "text": "### 测试性设计",
+        "sha256": "0840ab6eff086c5132e1ab4f2858c3d824331c4f2de0ae2666b144c8955e7b99"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-005",
+      "object_type": "PER",
+      "category": null,
+      "name": "安全性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/安全性设计",
+        "text": "### 安全性设计",
+        "sha256": "c01117012d264f57bdf1c320de8652280d71add3ef9953406b3eb56d16bd47e3"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "PER-006",
+      "object_type": "PER",
+      "category": null,
+      "name": "环境适应性设计",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_six_dimension_design_20260729/markdown/six_dimension_design.md",
+        "locator": "六性设计/环境适应性设计",
+        "text": "### 环境适应性设计",
+        "sha256": "d39241a08a6b413a0fb913a54ed2f4b467f639395e1c5b9dfccbf693cd10ba38"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-ACC-001",
+      "object_type": "REQ",
+      "category": "ACC",
+      "name": "依据双方确认的验收大纲进行验收，所有验收项目完全合格后完成验收。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.1/paragraph-001",
+        "text": "依据双方确认的验收大纲进行验收，所有验收项目完全合格后完成验收。",
+        "sha256": "8e80a73a51b9146ebeba6ef08364519d5b2a647802a6d77eec5f32139d9670c1"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-001",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "AIS 船舶自动识别设备样机一 1 套，含 AIS 天线、天线馈线。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-001",
+        "text": "- AIS 船舶自动识别设备样机一 1 套，含 AIS 天线、天线馈线。",
+        "sha256": "92fb1b27b1870057517e4ee9347ec9cc7902292f33c77e58f037af3e8750e2bb"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-002",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "AIS 船舶自动识别设备样机二 1 套，含 AIS 天线、天线馈线。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-002",
+        "text": "- AIS 船舶自动识别设备样机二 1 套，含 AIS 天线、天线馈线。",
+        "sha256": "7734858fa533e5d25350def405daaad916e6694f5b3ed475d0b4d06811e9fcff"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-003",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "配置软件 1 套。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-003",
+        "text": "- 配置软件 1 套。",
+        "sha256": "84497149fdda243cc9fe0573e5181f7dbdcce07a5a01f19a52bd192bfb2d82dc"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-004",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "出厂检验报告 1 份。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-004",
+        "text": "- 出厂检验报告 1 份。",
+        "sha256": "46d97c5340573067af91b6edf92613e0856d8630920b2bb2c986eb5a4713ae91"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-005",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "产品合格证 1 份。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-005",
+        "text": "- 产品合格证 1 份。",
+        "sha256": "d0fe7376d44030e95e56ef2d04b2fa0909d2a7ea6aff7388e82ae8bb38526950"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-006",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "随机文件 1 份，包括技术说明书、使用说明书和维修说明书。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.2/list-006",
+        "text": "- 随机文件 1 份，包括技术说明书、使用说明书和维修说明书。",
+        "sha256": "4774ee32216aefc6d78c4fdae2c9af14ae29fcb2c165809e2b022d71e4dc7838"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-DEL-007",
+      "object_type": "REQ",
+      "category": "DEL",
+      "name": "乙方按要求完成产品包装，并发运至甲方指定地点。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "5.3/paragraph-001",
+        "text": "乙方按要求完成产品包装，并发运至甲方指定地点。",
+        "sha256": "fe4275ca8b92d416d71a3e6c682e5e95c1500b78dc2c1b3bf35bd26a928ac651"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-ENV-001",
+      "object_type": "REQ",
+      "category": "ENV",
+      "name": "设备应满足规定的工作温度和贮存温度要求，并在规定环境条件下保持功能正常。样机二应能够配合完成环境应力筛选及高低温摸…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/paragraph-001",
+        "text": "设备应满足规定的工作温度和贮存温度要求，并在规定环境条件下保持功能正常。样机二应能够配合完成环境应力筛选及高低温摸底试验，试验过程中及试验后不应出现影响正常使用的结构损伤和功能故障。",
+        "sha256": "ef93810ba13a55c288263905f2d1cd9dd063a4ab8ea31aa0d1e477b6de3ab8ff"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-ENV-002",
+      "object_type": "REQ",
+      "category": "ENV",
+      "name": "工作温度",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-001",
+        "text": "| 工作温度   | -5 ℃～+50 ℃                                        |",
+        "sha256": "b92347433da2f46b74511ff6a864cf43f897edbaac203ad3fe4bc32208f641f5"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-ENV-003",
+      "object_type": "REQ",
+      "category": "ENV",
+      "name": "贮存温度",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-002",
+        "text": "| 贮存温度   | -30 ℃～+70 ℃                                       |",
+        "sha256": "9b29fe76007bafcd685c6e4ae0aea3a14c34fb91fb2886d42bdc7553373a3267"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-ENV-004",
+      "object_type": "REQ",
+      "category": "ENV",
+      "name": "样机二试验",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-003",
+        "text": "| 样机二试验 | 应能通过甲方开展的环境应力筛选试验和高低温摸底试验 |",
+        "sha256": "dffd0378df97904b2de22ee5a0bf7e71b38e729a6ce01013cbe5a22a6f8dbe87"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-FUN-001",
+      "object_type": "REQ",
+      "category": "FUN",
+      "name": "接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-001",
+        "text": "1.  接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+        "sha256": "04c75d8080f891094ddd84c2da4292aed31fa0247e3ca8b1e0cc0aaaf616c8fb"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-FUN-002",
+      "object_type": "REQ",
+      "category": "FUN",
+      "name": "具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-002",
+        "text": "2.  具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+        "sha256": "56b665748a88ea329341e202c38b44636c73aa9aef5bcae674a97e8ec224c874"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-FUN-003",
+      "object_type": "REQ",
+      "category": "FUN",
+      "name": "兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-FUN-004",
+      "object_type": "REQ",
+      "category": "FUN",
+      "name": "工作过程中无需外接 GNSS 定位天线，不接收、不依赖 PPS 秒脉冲同步信号，全程依托外部输入的导航数据独立运行。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-004",
+        "text": "4.  工作过程中无需外接 GNSS 定位天线，不接收、不依赖 PPS 秒脉冲同步信号，全程依托外部输入的导航数据独立运行。",
+        "sha256": "8df19bb1547f50d7aa63f0fccacc5e07881664d295b3d5d1cfb130acd4d67f19"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-GEN-001",
+      "object_type": "REQ",
+      "category": "GEN",
+      "name": "AIS 船舶自动识别设备通过甚高频（VHF）频道广播船名、呼号等信息，使附近船舶和岸台能够识别、追踪目标；同时自动…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.1/paragraph-001",
+        "text": "AIS 船舶自动识别设备通过甚高频（VHF）频道广播船名、呼号等信息，使附近船舶和岸台能够识别、追踪目标；同时自动发送和接收船位、航速、航向等动态信息，避免碰撞事故的发生。",
+        "sha256": "cea0922dcbf03650a0e034bcd8b4a384cd72e02b73dc462a3d7d8802fd4324cb"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-GEN-002",
+      "object_type": "REQ",
+      "category": "GEN",
+      "name": "设备由 AIS 机箱、AIS 主板、AIS 天线和天线馈线等组成。本项目要求提供 2 套样机：",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.1/paragraph-002",
+        "text": "设备由 AIS 机箱、AIS 主板、AIS 天线和天线馈线等组成。本项目要求提供 2 套样机：",
+        "sha256": "d188ed7b44179bb6d1245b2734f4f72016bb9e062f4cab6b12226a7da7d51128"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-GEN-003",
+      "object_type": "REQ",
+      "category": "GEN",
+      "name": "样机一",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.1/table-001/row-001",
+        "text": "| 样机一 | 1 套 | AIS 主板、AIS 天线、天线馈线；无国产化要求，仅进行功能验证 |",
+        "sha256": "ec7e3071109fc67e1d6acbbbe3c3832264e67537e91801b614d90498222e358a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-GEN-004",
+      "object_type": "REQ",
+      "category": "GEN",
+      "name": "样机二",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.1/table-001/row-002",
+        "text": "| 样机二 | 1 套 | AIS 机箱、AIS 主板、AIS 天线、天线馈线；无国产化要求，仅进行功能验证，并配合甲方完成环境应力筛选试验和高低温摸底试验 |",
+        "sha256": "bd5d86c1c6bb2c3062dd3950955d96067ac8241e5d369dec43fc1fcc5d12511a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-GEN-005",
+      "object_type": "REQ",
+      "category": "GEN",
+      "name": "其他未尽事宜，由双方友好协商解决。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "7/paragraph-001",
+        "text": "其他未尽事宜，由双方友好协商解决。",
+        "sha256": "c12acca212e1505322cc845ee42794a4b28e2396a7c48ef12e6185f12e080d7c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-001",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "电源接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-001",
+        "text": "| 电源接口 | 焊盘 | `Vin`：DC +27 V；GND：GND | DC 27 V 电源输入 | 开关电源 | 电源线 |",
+        "sha256": "a9f023180a2f3df81cd613b27211aa81d7a84afe294a25a29bc7fd6692146433"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-002",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "以太网接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-002",
+        "text": "| 以太网接口 | RJ45 座 | 标准 T568B定义 | 与上位机通信 | 上位机 | 网线 |",
+        "sha256": "a04ee3f6b0f3fb04cf7a374885dccedec761b9f7fdd767084d3a85ca44f8c7d6"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-003",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "射频接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-003",
+        "text": "| 射频接口 | SMA 母座 | 内导体：RF_OUT；外导体：GND | 连接天线，接收与发射 AIS 信号 | AIS 天线 | 天线馈线 |",
+        "sha256": "1cf64ef34017f2e88a1d4b56b4b4deca9cbd9315e6181d327e8858f46547a726"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-004",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "样机一天线馈线由乙方提供，长度 ≤ 0.5 m。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/list-001",
+        "text": "- 样机一天线馈线由乙方提供，长度 ≤ 0.5 m。",
+        "sha256": "d220849342b5feb3a2732d09dc1c6f7e2c52b170e817adb5213acf818e3fed2d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-005",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "电源接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-001",
+        "text": "| 电源接口 | JY27496E11F02PN-H 插座 | A：DC +27 V；B：GND | DC 27 V 电源输入 | 开关电源 | 电源线 |",
+        "sha256": "de3d1d32fe8d03dcc9c8eaa53865b514fd426904fad32804fe48a1a66502d5f7"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-006",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "以太网接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-002",
+        "text": "| 以太网接口 | JY27496E11F98SN-H 插座 | A：TXD+；B：TXD-；C：RXD+；D：RXD- | 与上位机通信 | 端盖 | 网线 |",
+        "sha256": "05b4eeb87a6f4aa8cce4a81a9bfc403e45851e74f5662094b4257dd4295bb6e3"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-007",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "射频接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-003",
+        "text": "| 射频接口 | SMA 母座 | 内导体：RF_OUT；外导体：GND | 连接端盖，端盖连接天线，用于 AIS 信号接收与发射 | 端盖 | 天线馈线 |",
+        "sha256": "bfecf3d572517ad7ba11158044e945797a43f0a8a7fb2aabde0cca6918bd1ea6"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-008",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "样机二可以理解为样机一与机箱结构件、接口连接线的组合。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-001",
+        "text": "- 样机二可以理解为样机一与机箱结构件、接口连接线的组合。",
+        "sha256": "20dd7e08bfd58a386677a31eaf86df6f08dcc9aadb77e1147fd15c2f704de774"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-009",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "样机二的电源接口航空连接器插座、以太网接口航空连接器插座由甲方提供。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-002",
+        "text": "- 样机二的电源接口航空连接器插座、以太网接口航空连接器插座由甲方提供。",
+        "sha256": "8983b479a0d8933d08cbe7e27199b50dc39d3b9dc14305a6ced6832b687111a4"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-010",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "样机二天线馈线由乙方提供，长度 ≤ 0.5 m。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-003",
+        "text": "- 样机二天线馈线由乙方提供，长度 ≤ 0.5 m。",
+        "sha256": "e764cf23de1039b6280ddb05c4196f2d9c21ca4c63cfe36bd80aa46aeae45fca"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-IF-011",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "所有样机配备同型号天线；天线采用 SMA 母座，内导体为 `RF_OUT`、外导体为 `GND`，用于 AIS 信…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-004",
+        "text": "- 所有样机配备同型号天线；天线采用 SMA 母座，内导体为 `RF_OUT`、外导体为 `GND`，用于 AIS 信号接收与发射。",
+        "sha256": "f1cf8ff95d08b78e19feb9a0653772ea0a796cd9febefa310fdbc626a83def10"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PER-001",
+      "object_type": "REQ",
+      "category": "PER",
+      "name": "AIS 信号监听范围",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-001",
+        "text": "| AIS 信号监听范围 | 可稳定监听并捕获半径 5 km 范围内的船舶 AIS 信号 |",
+        "sha256": "7088fc46798f875e608fd548e58751b8e0bd8cac4b099f8c07f32b62e2555b83"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PER-002",
+      "object_type": "REQ",
+      "category": "PER",
+      "name": "供电",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-002",
+        "text": "| 供电             | DC 27 V，允许范围 18 V～36 V                    |",
+        "sha256": "26962cca849c9d53b8d7502eec6dae85f43f592646662d9086f87f2b4491912f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PER-003",
+      "object_type": "REQ",
+      "category": "PER",
+      "name": "额定功耗",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-003",
+        "text": "| 额定功耗         | ≤ 50 W                                          |",
+        "sha256": "2f233d9125ac31a657c8d6bf0df993644c3424409dffb65da2de91eea15740e0"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PER-004",
+      "object_type": "REQ",
+      "category": "PER",
+      "name": "网络接口",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-004",
+        "text": "| 网络接口         | 1 个 10/100 Mbps 自适应以太网通信接口           |",
+        "sha256": "fcf5fe2b7bcdf250db6f328a2862859c9a5559990acd4c1fabe612e356ae54f4"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PHY-001",
+      "object_type": "REQ",
+      "category": "PHY",
+      "name": "样机一（AIS 主板）",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.5/table-001/row-001",
+        "text": "| 样机一（AIS 主板） | ≤ 190 mm（长）× 100 mm（宽）× 70 mm（高） | ≤ 3 kg | 安装尺寸 180 mm × 90 mm；孔径 3.5 mm |",
+        "sha256": "8d728d05292d104376caf81deb9fa6e3641accffa50a80c8e1c369de758c8ff0"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PHY-002",
+      "object_type": "REQ",
+      "category": "PHY",
+      "name": "样机二（带机箱整机）",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.5/table-001/row-002",
+        "text": "| 样机二（带机箱整机） | 240 mm（长）× 180 mm（宽）× 70 mm（高） | ≤ 6 kg | 安装孔距 208 mm × 160 mm；孔径 5.5 mm 通孔 |",
+        "sha256": "15c76b692f08a32b0f23206d988b75d4bc12bcaf20f8b160fa827617216a4af3"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-PHY-003",
+      "object_type": "REQ",
+      "category": "PHY",
+      "name": "AIS 天线",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.5/table-001/row-003",
+        "text": "| AIS 天线 | 长度 ≤ 200 mm；直径 ≤ 20 mm | ≤ 1 kg | \\- |",
+        "sha256": "6b058eb13c95217fc0d448180cb8ae473b19522e309d2840f9f6b0f58dc6467d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-QUAL-001",
+      "object_type": "REQ",
+      "category": "QUAL",
+      "name": "设备应能够在规定的供电、温度及通信条件下稳定运行；AIS 信号收发、以太网通信及外部导航数据接收应连续可靠。通信接…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.1/paragraph-001",
+        "text": "设备应能够在规定的供电、温度及通信条件下稳定运行；AIS 信号收发、以太网通信及外部导航数据接收应连续可靠。通信接口应具备必要的数据校验、异常处理和通信恢复机制，设备异常掉电或重新上电后应能够正常恢复运行。",
+        "sha256": "ab4047185fa58ab137a1ed77572ff6fba82f7ae71358ce31d3eeb19d2459deae"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-QUAL-002",
+      "object_type": "REQ",
+      "category": "QUAL",
+      "name": "设备设计应充分考虑电气安全、接口防护及运行安全，避免因电源异常、接口误接、通信异常等导致设备损坏或功能失效。软件应…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.2/paragraph-001",
+        "text": "设备设计应充分考虑电气安全、接口防护及运行安全，避免因电源异常、接口误接、通信异常等导致设备损坏或功能失效。软件应对外部输入数据和控制指令进行有效性检查，防止异常数据影响设备正常运行。",
+        "sha256": "d4507e46e2b4ff53ef259d8b66b4cd78c1be468c3deb412cb4f958ea5c825cdd"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-QUAL-003",
+      "object_type": "REQ",
+      "category": "QUAL",
+      "name": "设备应配套提供技术说明书、使用说明书和维修说明书等资料，并保证产品、软件及相关技术文件状态一致、可追溯。设备应便于…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.3/paragraph-001",
+        "text": "设备应配套提供技术说明书、使用说明书和维修说明书等资料，并保证产品、软件及相关技术文件状态一致、可追溯。设备应便于现场安装、配置、使用和维护，并能够为联试、试验及后续使用提供必要的技术支持。",
+        "sha256": "dadc04414ea03d3592d373960cc82d3890d6bdeed5198e18239c9171753cc982"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-QUAL-004",
+      "object_type": "REQ",
+      "category": "QUAL",
+      "name": "设备结构及软硬件设计应便于故障检查、拆装和维修。AIS 主板、电源、通信接口、射频接口等主要功能部分应边界清晰，接…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.4/paragraph-001",
+        "text": "设备结构及软硬件设计应便于故障检查、拆装和维修。AIS 主板、电源、通信接口、射频接口等主要功能部分应边界清晰，接口定义明确；发生故障时应能够通过自检信息、通信状态及必要的检测手段快速定位故障。",
+        "sha256": "5c7185ae7bb1a387056b7778ebe16f0d2b643a3f9f63d2200d636974a7f797fc"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-QUAL-005",
+      "object_type": "REQ",
+      "category": "QUAL",
+      "name": "设备设计应充分考虑功能、性能和接口的可测试性。应能够对 AIS 信号接收与发射、以太网通信、外部导航数据输入、远程…",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.5/paragraph-001",
+        "text": "设备设计应充分考虑功能、性能和接口的可测试性。应能够对 AIS 信号接收与发射、以太网通信、外部导航数据输入、远程发射控制、自检及配置等功能进行独立测试，并支持环境试验前后的功能和性能检查。",
+        "sha256": "0d4e04ddc0c722ca3c02ec6a6843b697532a559b66183408104b635938886784"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SCH-001",
+      "object_type": "REQ",
+      "category": "SCH",
+      "name": "应于 **2026 年 6 月 25 日前**提供样机一、样机二各 1 套。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "4/paragraph-001",
+        "text": "应于 **2026 年 6 月 25 日前**提供样机一、样机二各 1 套。",
+        "sha256": "5ce927e69f5b0cede4d81748701f88c79236028797a4ecfc3819b409c670c82a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SVC-001",
+      "object_type": "REQ",
+      "category": "SVC",
+      "name": "以项目验收完成之日为质量保证期起点，质量保证期为 12 个月。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "6.1/list-001",
+        "text": "- 以项目验收完成之日为质量保证期起点，质量保证期为 12 个月。",
+        "sha256": "18ff24f748f89f8781eb8c08f7fafbce1fa53d1d86f68bab5be44d45bd604b18"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SVC-002",
+      "object_type": "REQ",
+      "category": "SVC",
+      "name": "质保期内，因产品质量导致的缺陷，乙方应免费提供保修服务。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "6.1/list-002",
+        "text": "- 质保期内，因产品质量导致的缺陷，乙方应免费提供保修服务。",
+        "sha256": "a7e88951dad3851fc73dba6a4e8e87174690559aa064e941f8592bab5b7eda69"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SVC-003",
+      "object_type": "REQ",
+      "category": "SVC",
+      "name": "质保期满后，乙方仍负有技术责任，并应继续提供有偿技术服务。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "6.1/list-003",
+        "text": "- 质保期满后，乙方仍负有技术责任，并应继续提供有偿技术服务。",
+        "sha256": "487722acc1c6c7cbb046168d9ea8e1be1f34adeec8a38b67605f6565480992f0"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SVC-004",
+      "object_type": "REQ",
+      "category": "SVC",
+      "name": "乙方应建立售后技术服务制度和技术服务保障机构，在甲方需要时及时提供免费售后服务。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "6.2/list-001",
+        "text": "1.  乙方应建立售后技术服务制度和技术服务保障机构，在甲方需要时及时提供免费售后服务。",
+        "sha256": "34c348a9435b5e21c915d4f89820d15ec3df28bfa345089e77fecad4bd634707"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SVC-005",
+      "object_type": "REQ",
+      "category": "SVC",
+      "name": "乙方应制定全寿命周期维护保养计划，并在甲方需要时赴试验现场开展技术状态检查、评估与分析，排除安全隐患、降低试验风险。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "6.2/list-002",
+        "text": "2.  乙方应制定全寿命周期维护保养计划，并在甲方需要时赴试验现场开展技术状态检查、评估与分析，排除安全隐患、降低试验风险。",
+        "sha256": "c582fb6ba46278b8aa6d9dbef0cc277824196bda8561d25bf3303141ea875a15"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-001",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "软件出厂时固化到板上 Flash，上电后自动加载启动。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-001",
+        "text": "1.  软件出厂时固化到板上 Flash，上电后自动加载启动。",
+        "sha256": "77abf983dc0d20c8614ce683d3be43125f75cf37c37485dd1ce424375d836edd"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-002",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "可对设备进行配置，包括 IP 地址、名称等。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-002",
+        "text": "2.  可对设备进行配置，包括 IP 地址、名称等。",
+        "sha256": "cb9714b27dc38cb49f8c5316ed6e16e338033393ff3d1e360751f83840f896c8"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-003",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "具备自检功能，并可将自检结果通知上位机。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-003",
+        "text": "3.  具备自检功能，并可将自检结果通知上位机。",
+        "sha256": "e59de1b4e6920d31d35c03548f9a661c1829d984dea06443cff1a4b4c3c9462e"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-004",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "与上位机的软件接口以双方确认的软件接口协议为准。",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-004",
+        "text": "4.  与上位机的软件接口以双方确认的软件接口协议为准。",
+        "sha256": "9cc633d196638c9486d21bf1fb4eccaddf4aa15242e4427b8d7479cba865226e"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-001",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "启动与自检处理模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/启动与自检处理模块",
+        "text": "#### 启动与自检处理模块",
+        "sha256": "8fe7aaeaf0545e40f701ff834bcabdb2ad9dd0ef7a5aec437e810078d5be63f6"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-002",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "通信数据接入与分发模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/通信数据接入与分发模块",
+        "text": "#### 通信数据接入与分发模块",
+        "sha256": "1d38cf97fd4234ae6e4d36bdc632a146eaa6279516d257ba36385942c4fdd502"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-003",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "AIS 接收处理模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/AIS 接收处理模块",
+        "text": "#### AIS 接收处理模块",
+        "sha256": "8034e3870d24b14c2890c3a088a13a8b65413a95d6378d95ca88da9f1e6d3f41"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-004",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "导航数据与 AIS 发射处理模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/导航数据与 AIS 发射处理模块",
+        "text": "#### 导航数据与 AIS 发射处理模块",
+        "sha256": "bf0fe7d2a24376246591d563689f0fed166dc14ff41f8f2f61a0510339fde4b4"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-005",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "发射控制处理模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/发射控制处理模块",
+        "text": "#### 发射控制处理模块",
+        "sha256": "8d284d04c01f8680ba99976435d145c81c201a2a1ca881afe90ab7417b3801bd"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "SW-CMP-006",
+      "object_type": "SW-CMP",
+      "category": null,
+      "name": "设备配置处理模块",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/设备配置处理模块",
+        "text": "#### 设备配置处理模块",
+        "sha256": "00feb0355b746d05446838fe49de6774af7a4865e4698d660d3f96e2ef9f1c8a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    }
+  ],
+  "relations": [
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0001",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-002",
+      "to_id": "FUN-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-002",
+        "text": "| 供电             | DC 27 V，允许范围 18 V～36 V                    |",
+        "sha256": "26962cca849c9d53b8d7502eec6dae85f43f592646662d9086f87f2b4491912f"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0002",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-003",
+      "to_id": "FUN-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-003",
+        "text": "| 额定功耗         | ≤ 50 W                                          |",
+        "sha256": "2f233d9125ac31a657c8d6bf0df993644c3424409dffb65da2de91eea15740e0"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0003",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-001",
+      "to_id": "FUN-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-001",
+        "text": "1.  软件出厂时固化到板上 Flash，上电后自动加载启动。",
+        "sha256": "77abf983dc0d20c8614ce683d3be43125f75cf37c37485dd1ce424375d836edd"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0004",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-004",
+      "to_id": "FUN-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-004",
+        "text": "| 网络接口         | 1 个 10/100 Mbps 自适应以太网通信接口           |",
+        "sha256": "fcf5fe2b7bcdf250db6f328a2862859c9a5559990acd4c1fabe612e356ae54f4"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0005",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "FUN-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-004",
+        "text": "4.  与上位机的软件接口以双方确认的软件接口协议为准。",
+        "sha256": "9cc633d196638c9486d21bf1fb4eccaddf4aa15242e4427b8d7479cba865226e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0006",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "FUN-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-001",
+        "text": "1.  接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+        "sha256": "04c75d8080f891094ddd84c2da4292aed31fa0247e3ca8b1e0cc0aaaf616c8fb"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0007",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-001",
+      "to_id": "FUN-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-001",
+        "text": "| AIS 信号监听范围 | 可稳定监听并捕获半径 5 km 范围内的船舶 AIS 信号 |",
+        "sha256": "7088fc46798f875e608fd548e58751b8e0bd8cac4b099f8c07f32b62e2555b83"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0008",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "FUN-004",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0009",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-004",
+      "to_id": "FUN-004",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-004",
+        "text": "4.  工作过程中无需外接 GNSS 定位天线，不接收、不依赖 PPS 秒脉冲同步信号，全程依托外部输入的导航数据独立运行。",
+        "sha256": "8df19bb1547f50d7aa63f0fccacc5e07881664d295b3d5d1cfb130acd4d67f19"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0010",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "FUN-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0011",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-004",
+      "to_id": "FUN-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-004",
+        "text": "4.  工作过程中无需外接 GNSS 定位天线，不接收、不依赖 PPS 秒脉冲同步信号，全程依托外部输入的导航数据独立运行。",
+        "sha256": "8df19bb1547f50d7aa63f0fccacc5e07881664d295b3d5d1cfb130acd4d67f19"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0012",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "FUN-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-002",
+        "text": "2.  具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+        "sha256": "56b665748a88ea329341e202c38b44636c73aa9aef5bcae674a97e8ec224c874"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0013",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-002",
+      "to_id": "FUN-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-002",
+        "text": "2.  可对设备进行配置，包括 IP 地址、名称等。",
+        "sha256": "cb9714b27dc38cb49f8c5316ed6e16e338033393ff3d1e360751f83840f896c8"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0014",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-003",
+      "to_id": "FUN-008",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-003",
+        "text": "3.  具备自检功能，并可将自检结果通知上位机。",
+        "sha256": "e59de1b4e6920d31d35c03548f9a661c1829d984dea06443cff1a4b4c3c9462e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0015",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-001",
+      "to_id": "FUN-008",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.1/paragraph-001",
+        "text": "设备应能够在规定的供电、温度及通信条件下稳定运行；AIS 信号收发、以太网通信及外部导航数据接收应连续可靠。通信接口应具备必要的数据校验、异常处理和通信恢复机制，设备异常掉电或重新上电后应能够正常恢复运行。",
+        "sha256": "ab4047185fa58ab137a1ed77572ff6fba82f7ae71358ce31d3eeb19d2459deae"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0016",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-002",
+      "to_id": "FUN-008",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.2/paragraph-001",
+        "text": "设备设计应充分考虑电气安全、接口防护及运行安全，避免因电源异常、接口误接、通信异常等导致设备损坏或功能失效。软件应对外部输入数据和控制指令进行有效性检查，防止异常数据影响设备正常运行。",
+        "sha256": "d4507e46e2b4ff53ef259d8b66b4cd78c1be468c3deb412cb4f958ea5c825cdd"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T00:00:00+08:00",
+      "updated_at": "2026-07-29T00:00:00+08:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0017",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-001",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-001",
+        "text": "| 启动与自检处理模块 | 电源供给与上电启动；自检、状态上报与异常恢复 |",
+        "sha256": "3123c61c7147722cc4fccd82c8d1e1ac0baf3820b1916c69d1c531bc08436f73"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0018",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-008",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-001",
+        "text": "| 启动与自检处理模块 | 电源供给与上电启动；自检、状态上报与异常恢复 |",
+        "sha256": "3123c61c7147722cc4fccd82c8d1e1ac0baf3820b1916c69d1c531bc08436f73"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0019",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-002",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-002",
+        "text": "| 通信数据接入与分发模块 | 上位机通信与接口转换 |",
+        "sha256": "4e0cdd853bf8aab364f70cece7c3794d2938d4f6314e50c0981d0228621c30de"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0020",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-003",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-003",
+        "text": "| AIS 接收处理模块 | AIS 信息接收与上报 |",
+        "sha256": "fbf7a0b7eef004542dd071e7a32653e5ff05a306988d5779a6d795bd57dc4e6e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0021",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-004",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-004",
+        "text": "| 导航数据与 AIS 发射处理模块 | 外部导航信息接收；AIS 信息发射 |",
+        "sha256": "bfd7ef7571411316b716313a575b9e171edfb27d7920379db3941893052342f5"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0022",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-005",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-004",
+        "text": "| 导航数据与 AIS 发射处理模块 | 外部导航信息接收；AIS 信息发射 |",
+        "sha256": "bfd7ef7571411316b716313a575b9e171edfb27d7920379db3941893052342f5"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0023",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-006",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-005",
+        "text": "| 发射控制处理模块 | AIS 发射远程控制 |",
+        "sha256": "7992be3a68fb6de3bcd2869ef6e7c5474eee2cf206268a4c0e77156f5910e59a"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0024",
+      "relation_type": "allocated_to",
+      "from_id": "FUN-007",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-006",
+        "text": "| 设备配置处理模块 | 设备参数配置 |",
+        "sha256": "801db44014eb653c1011013ffb767c28e3588b901f4b173a71822557d205e17b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T04:13:58+00:00",
+      "updated_at": "2026-07-29T04:13:58+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0025",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-001",
+      "to_id": "IF-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-001",
+        "text": "| 电源接口 | 焊盘 | `Vin`：DC +27 V；GND：GND | DC 27 V 电源输入 | 开关电源 | 电源线 |",
+        "sha256": "a9f023180a2f3df81cd613b27211aa81d7a84afe294a25a29bc7fd6692146433"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0026",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-005",
+      "to_id": "IF-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-001",
+        "text": "| 电源接口 | JY27496E11F02PN-H 插座 | A：DC +27 V；B：GND | DC 27 V 电源输入 | 开关电源 | 电源线 |",
+        "sha256": "de3d1d32fe8d03dcc9c8eaa53865b514fd426904fad32804fe48a1a66502d5f7"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0027",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-008",
+      "to_id": "IF-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-001",
+        "text": "- 样机二可以理解为样机一与机箱结构件、接口连接线的组合。",
+        "sha256": "20dd7e08bfd58a386677a31eaf86df6f08dcc9aadb77e1147fd15c2f704de774"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0028",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-009",
+      "to_id": "IF-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-002",
+        "text": "- 样机二的电源接口航空连接器插座、以太网接口航空连接器插座由甲方提供。",
+        "sha256": "8983b479a0d8933d08cbe7e27199b50dc39d3b9dc14305a6ced6832b687111a4"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0029",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-002",
+      "to_id": "IF-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-002",
+        "text": "| 供电             | DC 27 V，允许范围 18 V～36 V                    |",
+        "sha256": "26962cca849c9d53b8d7502eec6dae85f43f592646662d9086f87f2b4491912f"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0030",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-002",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-002",
+        "text": "| 以太网接口 | RJ45 座 | 标准 T568B定义 | 与上位机通信 | 上位机 | 网线 |",
+        "sha256": "a04ee3f6b0f3fb04cf7a374885dccedec761b9f7fdd767084d3a85ca44f8c7d6"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0031",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-006",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-002",
+        "text": "| 以太网接口 | JY27496E11F98SN-H 插座 | A：TXD+；B：TXD-；C：RXD+；D：RXD- | 与上位机通信 | 端盖 | 网线 |",
+        "sha256": "05b4eeb87a6f4aa8cce4a81a9bfc403e45851e74f5662094b4257dd4295bb6e3"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0032",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-008",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-001",
+        "text": "- 样机二可以理解为样机一与机箱结构件、接口连接线的组合。",
+        "sha256": "20dd7e08bfd58a386677a31eaf86df6f08dcc9aadb77e1147fd15c2f704de774"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0033",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-009",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-002",
+        "text": "- 样机二的电源接口航空连接器插座、以太网接口航空连接器插座由甲方提供。",
+        "sha256": "8983b479a0d8933d08cbe7e27199b50dc39d3b9dc14305a6ced6832b687111a4"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0034",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-004",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-004",
+        "text": "| 网络接口         | 1 个 10/100 Mbps 自适应以太网通信接口           |",
+        "sha256": "fcf5fe2b7bcdf250db6f328a2862859c9a5559990acd4c1fabe612e356ae54f4"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0035",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "IF-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-004",
+        "text": "4.  与上位机的软件接口以双方确认的软件接口协议为准。",
+        "sha256": "9cc633d196638c9486d21bf1fb4eccaddf4aa15242e4427b8d7479cba865226e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0036",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-003",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/table-001/row-003",
+        "text": "| 射频接口 | SMA 母座 | 内导体：RF_OUT；外导体：GND | 连接天线，接收与发射 AIS 信号 | AIS 天线 | 天线馈线 |",
+        "sha256": "1cf64ef34017f2e88a1d4b56b4b4deca9cbd9315e6181d327e8858f46547a726"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0037",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-004",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.1/list-001",
+        "text": "- 样机一天线馈线由乙方提供，长度 ≤ 0.5 m。",
+        "sha256": "d220849342b5feb3a2732d09dc1c6f7e2c52b170e817adb5213acf818e3fed2d"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0038",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-007",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/table-001/row-003",
+        "text": "| 射频接口 | SMA 母座 | 内导体：RF_OUT；外导体：GND | 连接端盖，端盖连接天线，用于 AIS 信号接收与发射 | 端盖 | 天线馈线 |",
+        "sha256": "bfecf3d572517ad7ba11158044e945797a43f0a8a7fb2aabde0cca6918bd1ea6"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0039",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-008",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-001",
+        "text": "- 样机二可以理解为样机一与机箱结构件、接口连接线的组合。",
+        "sha256": "20dd7e08bfd58a386677a31eaf86df6f08dcc9aadb77e1147fd15c2f704de774"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0040",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-010",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-003",
+        "text": "- 样机二天线馈线由乙方提供，长度 ≤ 0.5 m。",
+        "sha256": "e764cf23de1039b6280ddb05c4196f2d9c21ca4c63cfe36bd80aa46aeae45fca"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0041",
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-011",
+      "to_id": "IF-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.4.2/list-004",
+        "text": "- 所有样机配备同型号天线；天线采用 SMA 母座，内导体为 `RF_OUT`、外导体为 `GND`，用于 AIS 信号接收与发射。",
+        "sha256": "f1cf8ff95d08b78e19feb9a0653772ea0a796cd9febefa310fdbc626a83def10"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0042",
+      "relation_type": "realized_by",
+      "from_id": "REQ-PER-002",
+      "to_id": "IF-004",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.3/table-001/row-002",
+        "text": "| 供电             | DC 27 V，允许范围 18 V～36 V                    |",
+        "sha256": "26962cca849c9d53b8d7502eec6dae85f43f592646662d9086f87f2b4491912f"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0043",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-001",
+      "to_id": "IF-004",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-001",
+        "text": "1.  软件出厂时固化到板上 Flash，上电后自动加载启动。",
+        "sha256": "77abf983dc0d20c8614ce683d3be43125f75cf37c37485dd1ce424375d836edd"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0044",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "IF-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-001",
+        "text": "1.  接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+        "sha256": "04c75d8080f891094ddd84c2da4292aed31fa0247e3ca8b1e0cc0aaaf616c8fb"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0045",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "IF-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-002",
+        "text": "2.  具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+        "sha256": "56b665748a88ea329341e202c38b44636c73aa9aef5bcae674a97e8ec224c874"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0046",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "IF-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0047",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-003",
+      "to_id": "IF-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-003",
+        "text": "3.  具备自检功能，并可将自检结果通知上位机。",
+        "sha256": "e59de1b4e6920d31d35c03548f9a661c1829d984dea06443cff1a4b4c3c9462e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0048",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "IF-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-004",
+        "text": "4.  与上位机的软件接口以双方确认的软件接口协议为准。",
+        "sha256": "9cc633d196638c9486d21bf1fb4eccaddf4aa15242e4427b8d7479cba865226e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0049",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "IF-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-001",
+        "text": "1.  接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+        "sha256": "04c75d8080f891094ddd84c2da4292aed31fa0247e3ca8b1e0cc0aaaf616c8fb"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0050",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "IF-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-002",
+        "text": "2.  具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+        "sha256": "56b665748a88ea329341e202c38b44636c73aa9aef5bcae674a97e8ec224c874"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0051",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "IF-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0052",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-004",
+      "to_id": "IF-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-004",
+        "text": "4.  工作过程中无需外接 GNSS 定位天线，不接收、不依赖 PPS 秒脉冲同步信号，全程依托外部输入的导航数据独立运行。",
+        "sha256": "8df19bb1547f50d7aa63f0fccacc5e07881664d295b3d5d1cfb130acd4d67f19"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0053",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-001",
+        "text": "1.  接收其他船只的 AIS 信号，解析后按标准 AIVDM数据格式传递给上位机。",
+        "sha256": "04c75d8080f891094ddd84c2da4292aed31fa0247e3ca8b1e0cc0aaaf616c8fb"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0054",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-002",
+        "text": "2.  具备控制发射功能，支持上位机通过通信指令远程开启、关闭 AIS 信号发射通道；接收功能不受启停操作影响。",
+        "sha256": "56b665748a88ea329341e202c38b44636c73aa9aef5bcae674a97e8ec224c874"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0055",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.2/list-003",
+        "text": "3.  兼容 NMEA-0183 通信协议，可接收外部上位机下发的位置、航向等数据，并以此作为本机船舶基础信息完成 AIS 信号发射。",
+        "sha256": "36e013a9e7518ac05477e44aa7e86c03709663b5859b5ca0de5638c90cad600b"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0056",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-002",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-002",
+        "text": "2.  可对设备进行配置，包括 IP 地址、名称等。",
+        "sha256": "cb9714b27dc38cb49f8c5316ed6e16e338033393ff3d1e360751f83840f896c8"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0057",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-003",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-003",
+        "text": "3.  具备自检功能，并可将自检结果通知上位机。",
+        "sha256": "e59de1b4e6920d31d35c03548f9a661c1829d984dea06443cff1a4b4c3c9462e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0058",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.6/list-004",
+        "text": "4.  与上位机的软件接口以双方确认的软件接口协议为准。",
+        "sha256": "9cc633d196638c9486d21bf1fb4eccaddf4aa15242e4427b8d7479cba865226e"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0059",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-002",
+      "to_id": "IF-007",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.2/paragraph-001",
+        "text": "设备设计应充分考虑电气安全、接口防护及运行安全，避免因电源异常、接口误接、通信异常等导致设备损坏或功能失效。软件应对外部输入数据和控制指令进行有效性检查，防止异常数据影响设备正常运行。",
+        "sha256": "d4507e46e2b4ff53ef259d8b66b4cd78c1be468c3deb412cb4f958ea5c825cdd"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:46:02+00:00",
+      "updated_at": "2026-07-29T05:46:02+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0060",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/AIS 接收与 AIVDM 上报数据",
+        "text": "#### AIS 接收与 AIVDM 上报数据",
+        "sha256": "909a27a0a55938f5168a8fbc55ef3ee0c04a9e14fdce9fc2a12a479d47f5d9ab"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0061",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/外部导航与 AIS 发射处理数据",
+        "text": "#### 外部导航与 AIS 发射处理数据",
+        "sha256": "53bc0aec98f7644d812bad554748f4a4902cb669926a5713e90ada3cf71b6ef1"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0062",
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/发射控制指令与通道状态",
+        "text": "#### 发射控制指令与通道状态",
+        "sha256": "456e9ffd570d3bbbbf39c1b25fe9e6a17dcf0a8b6602bc4e13cf481eded42fe3"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0063",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-002",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/设备配置数据",
+        "text": "#### 设备配置数据",
+        "sha256": "59171d37ae154020092dda67b4636dbd14e02b84912b39b3691f90028b5adbf3"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0064",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-003",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/自检与运行状态数据",
+        "text": "#### 自检与运行状态数据",
+        "sha256": "471d226f4a3c9d01e8461d49b367e81bb25c9380a968efc079fc249e5f92a29d"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0065",
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/数据访问设计",
+        "text": "### 数据访问设计",
+        "sha256": "f689a181b8e210e80b88d9bf55556ff8f83ecaa9d6026a740bbd4257e7b6954d"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:49:48+00:00",
+      "updated_at": "2026-07-29T05:49:48+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0066",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-001",
+      "to_id": "PER-001",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.1/paragraph-001",
+        "text": "设备应能够在规定的供电、温度及通信条件下稳定运行；AIS 信号收发、以太网通信及外部导航数据接收应连续可靠。通信接口应具备必要的数据校验、异常处理和通信恢复机制，设备异常掉电或重新上电后应能够正常恢复运行。",
+        "sha256": "ab4047185fa58ab137a1ed77572ff6fba82f7ae71358ce31d3eeb19d2459deae"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0067",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-004",
+      "to_id": "PER-002",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.4/paragraph-001",
+        "text": "设备结构及软硬件设计应便于故障检查、拆装和维修。AIS 主板、电源、通信接口、射频接口等主要功能部分应边界清晰，接口定义明确；发生故障时应能够通过自检信息、通信状态及必要的检测手段快速定位故障。",
+        "sha256": "5c7185ae7bb1a387056b7778ebe16f0d2b643a3f9f63d2200d636974a7f797fc"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0068",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-003",
+      "to_id": "PER-003",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.3/paragraph-001",
+        "text": "设备应配套提供技术说明书、使用说明书和维修说明书等资料，并保证产品、软件及相关技术文件状态一致、可追溯。设备应便于现场安装、配置、使用和维护，并能够为联试、试验及后续使用提供必要的技术支持。",
+        "sha256": "dadc04414ea03d3592d373960cc82d3890d6bdeed5198e18239c9171753cc982"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0069",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-005",
+      "to_id": "PER-004",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.5/paragraph-001",
+        "text": "设备设计应充分考虑功能、性能和接口的可测试性。应能够对 AIS 信号接收与发射、以太网通信、外部导航数据输入、远程发射控制、自检及配置等功能进行独立测试，并支持环境试验前后的功能和性能检查。",
+        "sha256": "0d4e04ddc0c722ca3c02ec6a6843b697532a559b66183408104b635938886784"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0070",
+      "relation_type": "realized_by",
+      "from_id": "REQ-QUAL-002",
+      "to_id": "PER-005",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.2/paragraph-001",
+        "text": "设备设计应充分考虑电气安全、接口防护及运行安全，避免因电源异常、接口误接、通信异常等导致设备损坏或功能失效。软件应对外部输入数据和控制指令进行有效性检查，防止异常数据影响设备正常运行。",
+        "sha256": "d4507e46e2b4ff53ef259d8b66b4cd78c1be468c3deb412cb4f958ea5c825cdd"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0071",
+      "relation_type": "realized_by",
+      "from_id": "REQ-ENV-001",
+      "to_id": "PER-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/paragraph-001",
+        "text": "设备应满足规定的工作温度和贮存温度要求，并在规定环境条件下保持功能正常。样机二应能够配合完成环境应力筛选及高低温摸底试验，试验过程中及试验后不应出现影响正常使用的结构损伤和功能故障。",
+        "sha256": "ef93810ba13a55c288263905f2d1cd9dd063a4ab8ea31aa0d1e477b6de3ab8ff"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0072",
+      "relation_type": "realized_by",
+      "from_id": "REQ-ENV-002",
+      "to_id": "PER-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-001",
+        "text": "| 工作温度   | -5 ℃～+50 ℃                                        |",
+        "sha256": "b92347433da2f46b74511ff6a864cf43f897edbaac203ad3fe4bc32208f641f5"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0073",
+      "relation_type": "realized_by",
+      "from_id": "REQ-ENV-003",
+      "to_id": "PER-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-002",
+        "text": "| 贮存温度   | -30 ℃～+70 ℃                                       |",
+        "sha256": "9b29fe76007bafcd685c6e4ae0aea3a14c34fb91fb2886d42bdc7553373a3267"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0074",
+      "relation_type": "realized_by",
+      "from_id": "REQ-ENV-004",
+      "to_id": "PER-006",
+      "source": {
+        "document_code": "RSC1.AIS.JY",
+        "path": "config/AIS船舶自动识别系统技术要求.md",
+        "locator": "3.7.6/table-001/row-003",
+        "text": "| 样机二试验 | 应能通过甲方开展的环境应力筛选试验和高低温摸底试验 |",
+        "sha256": "dffd0378df97904b2de22ee5a0bf7e71b38e729a6ce01013cbe5a22a6f8dbe87"
+      },
+      "status": "active",
+      "created_at": "2026-07-29T05:52:57+00:00",
+      "updated_at": "2026-07-29T05:52:57+00:00"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "target_kind": "word",
+  "validation": {
+    "content_validated": true,
+    "word_structure_audit": true,
+    "incremental_render_check": true
+  },
+  "objects": [],
+  "relations": [
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-001",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/AIS 接收与 AIVDM 上报数据",
+        "text": "#### AIS 接收与 AIVDM 上报数据",
+        "sha256": "909a27a0a55938f5168a8fbc55ef3ee0c04a9e14fdce9fc2a12a479d47f5d9ab"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-003",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/外部导航与 AIS 发射处理数据",
+        "text": "#### 外部导航与 AIS 发射处理数据",
+        "sha256": "53bc0aec98f7644d812bad554748f4a4902cb669926a5713e90ada3cf71b6ef1"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-FUN-002",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/发射控制指令与通道状态",
+        "text": "#### 发射控制指令与通道状态",
+        "sha256": "456e9ffd570d3bbbbf39c1b25fe9e6a17dcf0a8b6602bc4e13cf481eded42fe3"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-002",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/设备配置数据",
+        "text": "#### 设备配置数据",
+        "sha256": "59171d37ae154020092dda67b4636dbd14e02b84912b39b3691f90028b5adbf3"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-003",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/主要数据及其流转/自检与运行状态数据",
+        "text": "#### 自检与运行状态数据",
+        "sha256": "471d226f4a3c9d01e8461d49b367e81bb25c9380a968efc079fc249e5f92a29d"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-SW-004",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_database_design/markdown/database_design.md",
+        "locator": "数据库设计/数据访问设计",
+        "text": "### 数据访问设计",
+        "sha256": "f689a181b8e210e80b88d9bf55556ff8f83ecaa9d6026a740bbd4257e7b6954d"
+      }
+    }
+  ]
+}
