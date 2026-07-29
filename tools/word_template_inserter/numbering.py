@@ -28,7 +28,7 @@ def _next_id(elements, attr_name: str) -> int:
 
 
 def _numbering_marker(
-    parent_number: str,
+    parent_number: str | None,
     start_level: int,
     max_level: int,
     separator: str,
@@ -36,12 +36,13 @@ def _numbering_marker(
     separator_code = separator.encode("unicode_escape").decode("ascii")
     return (
         f"{SCOPED_NUMBERING_NAME_PREFIX}:"
-        f"{parent_number}:{start_level}-{max_level}:{separator_code}"
+        f"{parent_number if parent_number is not None else '<root>'}:"
+        f"{start_level}-{max_level}:{separator_code}"
     )
 
 
 def _level_text(
-    parent_number: str,
+    parent_number: str | None,
     start_level: int,
     current_level: int,
     separator: str,
@@ -49,7 +50,8 @@ def _level_text(
     counters = ".".join(
         f"%{level}" for level in range(start_level, current_level + 1)
     )
-    return f"{parent_number}.{counters}{separator}"
+    prefix = f"{parent_number}." if parent_number is not None else ""
+    return f"{prefix}{counters}{separator}"
 
 
 def _numbering_identity_values(
@@ -308,6 +310,68 @@ def _effective_paragraph_numbering(
     return number_value, level_value
 
 
+def find_template_heading_numbering(
+    document: DocumentObject,
+    *,
+    start_level: int = 1,
+    max_level: int = 5,
+) -> dict[int, int]:
+    """Resolve the template's shared Heading numbering instance.
+
+    The generic Markdown profile uses this path when the material starts at
+    Heading 1.  Reusing the numbering instance bound to the template styles
+    lets inserted headings continue the document's existing outline instead
+    of restarting at 1 inside the content control.
+    """
+    if not 1 <= start_level <= max_level <= 5:
+        raise ValueError(
+            f"模板标题编号范围必须在 1 到 5 之间：{start_level}-{max_level}"
+        )
+
+    style_numbering: dict[int, tuple[int, int]] = {}
+    for level in range(start_level, max_level + 1):
+        style_id = document.styles[f"Heading {level}"].style_id
+        resolved = _style_numbering(document, style_id)
+        if resolved is None:
+            raise ValueError(
+                f"模板缺少 Heading {level} 的共享多级编号定义"
+            )
+        num_id, ilvl = resolved
+        if num_id == 0:
+            raise ValueError(
+                f"模板 Heading {level} 使用 numId=0，无法接续自动编号"
+            )
+        expected_level = level - 1
+        if ilvl != expected_level:
+            raise ValueError(
+                f"模板 Heading {level} 的编号层级应为 {expected_level}，"
+                f"实际为 {ilvl}"
+            )
+        style_numbering[level] = resolved
+
+    num_ids = {num_id for num_id, _ in style_numbering.values()}
+    if len(num_ids) != 1:
+        details = ", ".join(
+            f"Heading {level}=numId {num_id}"
+            for level, (num_id, _) in style_numbering.items()
+        )
+        raise ValueError(
+            "模板 Heading 1 至 Heading 5 未共享同一个多级编号实例："
+            f"{details}"
+        )
+
+    num_id = next(iter(num_ids))
+    numbering = document.part.numbering_part.element
+    for level in range(start_level, max_level + 1):
+        try:
+            _level_for_num_id(numbering, num_id, level - 1)
+        except RuntimeError as exc:
+            raise ValueError(
+                f"模板共享编号 numId={num_id} 缺少 Heading {level} 的层级定义"
+            ) from exc
+    return {level: num_id for level in range(start_level, max_level + 1)}
+
+
 def _numbering_start_value(numbering, num_id: int, level: int) -> int:
     num = _num_for_num_id(numbering, num_id)
     overrides = [
@@ -521,7 +585,7 @@ def _resolve_automatic_parent_number(
 def _validate_scoped_abstract(
     numbering,
     abstract,
-    parent_number: str,
+    parent_number: str | None,
     heading_style_ids: dict[int, str],
     *,
     start_level: int,
@@ -638,27 +702,31 @@ def find_parent_heading_number(
 
 def add_scoped_heading_numbering(
     numbering,
-    parent_number: str,
+    parent_number: str | None,
     heading_style_ids: dict[int, str],
     *,
     start_level: int,
     max_level: int,
     separator: str = "\u3000",
 ) -> int:
-    """Create or reuse a real H2-H5 numbering instance under a visible parent."""
-    if not 2 <= start_level <= 5:
-        raise ValueError(f"起始标题级别必须在 2 到 5 之间：{start_level}")
+    """Create or reuse a real H1-H5 numbering instance."""
+    if not 1 <= start_level <= 5:
+        raise ValueError(f"起始标题级别必须在 1 到 5 之间：{start_level}")
     if not start_level <= max_level <= 5:
         raise ValueError(
             f"最大标题级别必须在 {start_level} 到 5 之间：{max_level}"
         )
-    if not re.fullmatch(r"\d+(?:\.\d+)*", parent_number):
-        raise ValueError(f"父编号格式无效：{parent_number!r}")
-    if len(parent_number.split(".")) != start_level - 1:
-        raise ValueError(
-            f"父编号 {parent_number!r} 与 Heading {start_level} "
-            "的层级不匹配"
-        )
+    if parent_number is None:
+        if start_level != 1:
+            raise ValueError("只有 Heading 1 可以没有外部父编号")
+    else:
+        if not re.fullmatch(r"\d+(?:\.\d+)*", parent_number):
+            raise ValueError(f"父编号格式无效：{parent_number!r}")
+        if len(parent_number.split(".")) != start_level - 1:
+            raise ValueError(
+                f"父编号 {parent_number!r} 与 Heading {start_level} "
+                "的层级不匹配"
+            )
     missing_styles = [
         level
         for level in range(start_level, max_level + 1)
@@ -915,7 +983,7 @@ def drop_unused_scoped_heading_numbering(document: DocumentObject) -> int:
 def validate_scoped_heading_numbering(
     numbering,
     num_id: int,
-    parent_number: str,
+    parent_number: str | None,
     heading_style_ids: dict[int, str],
     *,
     start_level: int,

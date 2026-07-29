@@ -14,6 +14,7 @@ from tools.word_template_inserter.numbering import (
     add_scoped_heading_numbering,
     find_materialized_parent_number,
     find_parent_heading_number,
+    find_template_heading_numbering,
     set_paragraph_numbering,
     validate_scoped_heading_numbering,
 )
@@ -204,6 +205,151 @@ class DummyGeometry:
 
 
 class ScopedHeadingNumberingTests(unittest.TestCase):
+    def test_h1_markdown_reuses_template_numbering_sequence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory)
+            input_docx = workdir / "input.docx"
+            markdown = workdir / "content.md"
+            output_docx = workdir / "output.docx"
+            document = Document()
+            install_heading_numbering(document)
+            document.add_paragraph("Existing chapter", style="Heading 1")
+            append_content_control(document, "body_slot")
+            document.add_paragraph("Following chapter", style="Heading 1")
+            document.save(input_docx)
+            markdown.write_text(
+                "# Root topic\n\n## Child topic\n\n"
+                "# Second root topic\n\nBody.\n",
+                encoding="utf-8",
+            )
+
+            fill_generic(
+                input_docx,
+                markdown,
+                output_docx,
+                target_tag="body_slot",
+                normal_style="Normal",
+                figure_caption_style="Normal",
+                table_caption_style="Normal",
+                table_style="Table Grid",
+                table_cell_style="Normal",
+            )
+
+            result = Document(output_docx)
+            self.assertEqual(
+                {1: 1, 2: 1, 3: 1, 4: 1, 5: 1},
+                find_template_heading_numbering(result),
+            )
+            control = next(
+                item
+                for item in result._element.iter(qn("w:sdt"))
+                if item.find(qn("w:sdtPr") + "/" + qn("w:tag")).get(
+                    qn("w:val")
+                )
+                == "body_slot"
+            )
+            heading_paragraphs = [
+                paragraph
+                for paragraph in control.iter(qn("w:p"))
+                if (
+                    paragraph.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+                    is not None
+                    and paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:pStyle")
+                    ).get(qn("w:val"))
+                    in {
+                        result.styles[f"Heading {level}"].style_id
+                        for level in range(1, 6)
+                    }
+                )
+            ]
+            self.assertEqual(
+                ["0", "1", "0"],
+                [
+                    paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:ilvl")
+                    ).get(qn("w:val"))
+                    for paragraph in heading_paragraphs
+                ],
+            )
+            self.assertEqual(
+                {"1"},
+                {
+                    paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:numId")
+                    ).get(qn("w:val"))
+                    for paragraph in heading_paragraphs
+                },
+            )
+            scoped_abstracts = [
+                abstract
+                for abstract in result.part.numbering_part.element.findall(
+                    qn("w:abstractNum")
+                )
+                if (
+                    (name := abstract.find(qn("w:name"))) is not None
+                    and (name.get(qn("w:val")) or "").startswith(
+                        "word_template_inserter.scoped:"
+                    )
+                )
+            ]
+            self.assertFalse(scoped_abstracts)
+
+    def test_h1_markdown_maps_to_heading_1_and_supports_child_heading(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory)
+            input_docx = workdir / "input.docx"
+            markdown = workdir / "content.md"
+            output_docx = workdir / "output.docx"
+            document = Document()
+            install_heading_numbering(document)
+            append_content_control(document, "body_slot")
+            document.save(input_docx)
+            markdown.write_text(
+                "# Root topic\n\n## Child topic\n\nBody.\n",
+                encoding="utf-8",
+            )
+
+            fill_generic(
+                input_docx,
+                markdown,
+                output_docx,
+                target_tag="body_slot",
+                normal_style="Normal",
+                figure_caption_style="Normal",
+                table_caption_style="Normal",
+                table_style="Table Grid",
+                table_cell_style="Normal",
+            )
+
+            result = Document(output_docx)
+            control = next(
+                item
+                for item in result._element.iter(qn("w:sdt"))
+                if item.find(qn("w:sdtPr") + "/" + qn("w:tag")).get(
+                    qn("w:val")
+                ) == "body_slot"
+            )
+            heading_blocks = [
+                paragraph
+                for paragraph in control.iter(qn("w:p"))
+                if paragraph.find(qn("w:pPr") + "/" + qn("w:pStyle")) is not None
+            ]
+            self.assertEqual(
+                ["Root topic", "Child topic"],
+                [
+                    "".join(node.text or "" for node in paragraph.iter(qn("w:t")))
+                    for paragraph in heading_blocks[:2]
+                ],
+            )
+            self.assertEqual(
+                ["0", "1"],
+                [
+                    paragraph.find(qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:ilvl")).get(qn("w:val"))
+                    for paragraph in heading_blocks[:2]
+                ],
+            )
+
     def test_h3_to_h5_share_one_id_and_reuse_definition(self):
         style_ids = {3: "Topic3", 4: "Topic4", 5: "Topic5"}
         numbering = make_numbering_template(

@@ -1,4 +1,4 @@
-"""Backward-compatible entry point for the requirements insertion profile."""
+"""Deprecated entry point; requirements Markdown insertion is disabled."""
 
 from word_template_inserter.cli import requirements_legacy_main
 

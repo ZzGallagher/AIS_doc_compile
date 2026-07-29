@@ -1,7 +1,7 @@
-"""Insert structured Markdown content into tagged Word template controls."""
+"""Fill tagged Word template controls from Word or controlled Markdown."""
 
 from .profiles.generic import fill_generic
-from .profiles.requirements import fill_requirements
+from .word import fill_word
 
-__all__ = ["fill_generic", "fill_requirements"]
-__version__ = "0.1.0"
+__all__ = ["fill_generic", "fill_word"]
+__version__ = "0.2.0"

@@ -1,71 +1,127 @@
 # Word 模板内容插入工具
 
-本工具将 Markdown 解析为结构化内容块，再按所选配置档填入 Word 模板。
-公共内核只负责稳定能力，业务差异由配置档保留，便于后续增加公式、复杂表格、
-交叉引用、书签等功能。
+本工具只接受两类内容材料，并按材料扩展名自动选择处理路径：
+
+1. 人工 Word 材料（`.docx`）：纯文字或纯表格，直接复制到目标 Tag 控件。
+2. LLM Markdown 材料（`.md` / `.markdown`）：解析受控结构，映射为目标模板样式后写入目标 Tag 控件。
+
+两类材料都要求目标 Tag 恰好出现一次，并且属于可容纳块级内容的富文本区域控件。
+填充后保留内容控件、Tag 和 SDT 外壳。统一入口省略输出参数时，默认原地替换目标 DOCX；
+需要保留原文件时，请使用第三个输出路径或 `--output-dir`。目标被 Word/WPS 占用时会弹出重试/取消提示，
+关闭占用程序后点击“重试”即可继续覆盖。
 
 ## 目录职责
 
-- `markdown.py`：通用 Markdown 协议和图片路径解析。
-- `controls.py`：查找 Tag、替换控件内容、样式检查和前置标题复用。
-- `numbering.py`：按模板动态解析标题编号，为物化父标题下的二至五级标题建立局部真实多级编号。
+- `word.py`：校验并直接复制人工 Word 纯文字或纯表格材料。
+- `markdown.py`：受控 Markdown 协议和图片路径解析。
+- `controls.py`：查找 Tag、校验富文本控件、替换控件内容和前置标题复用。
+- `numbering.py`：根据模板动态解析标题编号，复用模板一级标题编号或建立局部真实多级编号。
 - `package_io.py`：仅写回发生变化的 Word 包部件，并清理被替换的旧图片关系。
-- `rendering.py`：共享的段落、行内代码、图片辅助函数。
-- `profiles/generic.py`：标题、正文、图片、图题、表题和基础表格。
-- `profiles/requirements.py`：既有“技术要求”章节范围、编号和专用表格版式。
-- `cli.py`：统一命令行入口及两个旧脚本的兼容入口。
+- `rendering.py`：共享的段落和图片辅助函数。
+- `profiles/generic.py`：Markdown 标题、正文、图片、图题、表题和基础表格的样式映射。
+- `cli.py`：统一命令行入口和旧 Markdown 脚本的兼容入口。
 
 ## 统一入口
 
-通用控件：
+默认情况下直接替换每个目标 DOCX。需要保留原文件时，请使用 `--output-dir` 或显式输出路径。
+目标文件被 Word/WPS 占用时会弹出重试/取消提示；关闭文件后点击“重试”即可继续覆盖。
+
+统一 `fill` 默认支持批量模式：每个目标文件都会依次填入全部内容文件。内容文件默认按“文件名（不含扩展名）= Tag”匹配，例如
+`reference_standards.docx` 填入 `reference_standards`。如果文件名不是 Tag，可以按材料顺序重复指定
+`--target-tag`。单目标、单材料仍可使用原来的位置参数。
+
+批量填充两个目标文件和两个 Tag 对应的材料：
 
 ```powershell
 python -m tools.word_template_inserter fill `
-  "输入.docx" "章节.md" "输出.docx" `
-  --profile generic `
+  --target-doc ".\模板A.docx" `
+  --target-doc ".\模板B.docx" `
+  --material-file ".\reference_standards.docx" `
+  --material-file ".\risk_management_team.docx"
+```
+
+显式指定 Tag 时，顺序与内容文件一一对应：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  --target-doc ".\模板A.docx" `
+  --material-file ".\内容甲.md" `
+  --material-file ".\内容乙.docx" `
+  --target-tag tag_a `
+  --target-tag tag_b
+```
+
+批量模式默认原地更新每个目标文件；需要生成独立文件时可用 `--output-dir` 指定目录。
+显式输出路径默认不覆盖已有文件，只有明确传入 `--overwrite` 才会覆盖。
+
+### 人工 Word 材料
+
+纯文字材料：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  "输入模板.docx" "人工正文.docx" `
+  --target-tag body_content
+```
+
+纯表格材料使用相同命令：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  "输入模板.docx" "人工表格.docx" `
+  --target-tag reference_table
+```
+
+例如输入模板为 `风险管理计划.docx` 且省略输出参数时，工具会直接更新该文件。
+
+如需指定其他输出位置，仍可把输出 DOCX 作为第三个路径参数：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  "输入模板.docx" "人工表格.docx" "自定义输出.docx" `
+  --target-tag reference_table
+```
+
+Word 材料规则：
+
+- 纯文字材料只能包含顶层段落，所有段落有且仅有一种正文段落样式。
+- 纯表格材料只能包含一个或多个顶层表格；空的顶层段落会忽略。
+- 同一材料中同时出现可见正文段落和表格时拒绝填充。
+- 段落、运行、表格、单元格、合并和直接格式按 OOXML 复制，不经过 Markdown 重建。
+- 材料引用的段落、字符和表格样式必须已存在于目标模板。
+- 普通 Word 自动编号会连同其 `abstractNum`、`num` 和层级定义迁移到目标文档，
+  并动态重映射 `abstractNumId`、`numId`、`nsid` 和 `tmpl`，不复用源文件固定 ID。
+- 书签是不可见导航元数据；为避免跨片段书签不完整或 ID 冲突，复制时移除
+  `bookmarkStart` / `bookmarkEnd`，不改变可见文字和表格内容。
+- 图片、超链接、图片项目符号、公式、脚注、批注、嵌套内容控件、OLE 等
+  其他带关系或跨部件依赖的对象仍会在写入前被拒绝。
+
+### LLM Markdown 材料
+
+```powershell
+python -m tools.word_template_inserter fill `
+  "输入模板.docx" "LLM章节.md" `
   --target-tag architecture_composition
 ```
 
-需要同时限制图片宽度和高度时：
+旧命令中的 `--profile generic` 仍可使用，但已不再需要。需要同时限制图片宽度和
+高度时：
 
 ```powershell
 python -m tools.word_template_inserter fill `
-  "输入.docx" "章节.md" "输出.docx" `
-  --profile generic `
+  "输入模板.docx" "LLM章节.md" `
   --target-tag function_design `
   --image-align center `
   --max-image-width-percent 65 `
   --max-image-height-inches 6.1
 ```
 
-图片始终保持原始长宽比，工具只缩小超过任一上限的图片，不放大较小图片。
-省略 `--max-image-height-inches` 时保持原有行为，只限制最大宽度。
-
-技术要求配置档：
-
-```powershell
-python -m tools.word_template_inserter fill `
-  "输入.docx" "技术要求.md" "输出.docx" `
-  --profile requirements `
-  --target-tag technical_requirements `
-  --skill-root "documents-skill目录"
-```
-
-`requirements` 配置档暂时继续使用既有的 `table_geometry.py`，因此需要
-`--skill-root`。不指定 `--target-tag` 时，它仍兼容旧版“需求分析”后占位控件流程。
-
-## 兼容入口
-
-以下脚本参数保持原用法：
-
-- `tools/fill_markdown_content_control.py`
-- `tools/insert_requirements_into_docx.py`
-
-它们不再包含重复实现，只转发到本工具。
+图片始终保持原始长宽比，只缩小超过任一上限的图片，不放大小图片。
 
 ## Markdown 协议
 
 - `## 标题` → `Heading 2`
+- `# 标题` → `Heading 1`
 - `### 标题` → `Heading 3`
 - `#### 标题` → `Heading 4`
 - `##### 标题` → `Heading 5`
@@ -75,30 +131,35 @@ python -m tools.word_template_inserter fill `
 - `[[表: 设备组成表]]` → `标题_表`
 - GFM 管道表格 → Word 表格
 
-仍兼容 `((系统架构图))` 和 `[[设备组成表]]`。建议新内容使用带 `图:` / `表:`
-前缀的写法，语义明确，也能更早发现 LLM 输出中的括号误用。
+仍兼容 `((系统架构图))` 和 `[[设备组成表]]`。新内容建议使用带
+`图:` / `表:` 前缀的写法。完整生成约束见
+`docs_spec/LLM多段正文Markdown生成全局约束.md`。
 
 ### 标题层级与编号
 
-- `generic` profile 只接受二至五级标题，标题不得跳级。
-- Markdown 标题文字不得手写章节编号。
-- 工具同时支持自动编号父标题和“自动编号已关闭、编号已经写入可见文字”的兼容父标题。自动编号父标题通过段落级或样式继承的 `numPr`、编号定义、起始值和重启规则解析实际章节号；兼容父标题从可见文字解析章节号。
-- 只要 Markdown 包含标题，工具就基于父标题实际章节号和模板现有标题编号定义创建或复用隔离的局部编号实例；空内容控件不得只依赖 Heading 样式隐式续排。
-- 同一内容控件中的三级、四级、五级标题共用该编号实例。例如父标题为 `4.2` 时，标题编号依次采用 `4.2.%3`、`4.2.%3.%4`、`4.2.%3.%4.%5`。
-- `generic` profile 首次生成时即建立至五级标题的完整作用域；以后在同一章节增加四级或五级标题仍复用原定义。替换内容后不再被段落引用的旧作用域编号会自动清理。
-- 编号定义和实例 ID 均从目标文档动态分配，不依赖固定 `abstractNumId` 或 `numId`；局部定义的 `nsid`、`tmpl` 也会根据当前文档已有身份动态分配并进行不区分大小写的联合查重。
-- 局部编号定义不会通过 `pStyle` 反向绑定模板 Heading 样式；标题段落继续使用模板原有样式，仅通过段落级 `numPr` 选择局部编号作用域。
-- 重复填充会复用同一作用域定义，并自动规范旧版本生成的身份或样式绑定，不累积重复编号。
-- 结构审计拒绝标题文本中的手写章节号、缺失的段落级编号、`numId=0`、错误层级或错误编号定义。
-- 父标题编号无法解析、不是十进制章节号、编号层级与标题层级不匹配或标题发生跳级时，工具拒绝生成，避免 WPS 错误续排或回退为 `1.1.1`。
+- Markdown 只接受一至五级标题，标题不得跳级或手写章节编号。
+- 工具支持自动编号父标题和“编号已经写入可见文字”的兼容父标题。
+- 当 Markdown 首个标题为一级标题时，工具复用模板现有 Heading 1 至 Heading 5
+  多级编号实例，使插入标题接续控件前后的模板标题。
+- 当 Markdown 首个标题为二级至五级标题时，工具根据父标题实际章节号创建或复用
+  隔离的局部编号实例。
+- 同一控件中的一级至五级标题共用当前选定的编号实例。
+- 内容控件的 alias 只是控件标识，不参与标题文字或章节编号解析。
+- 编号定义、实例 ID、`nsid` 和 `tmpl` 都从目标文档动态分配，不使用固定 ID。
+- 结构审计拒绝缺失段落级编号、`numId=0`、错误层级和错误编号定义。
 
-## 扩展约定
+## 已停用的旧入口
 
-新增业务规则时，优先增加一个 `profiles/<name>.py` 配置档，并复用公共内核；
-只有多种配置档都需要的行为才下沉到公共模块。配置档至少应完成：
+`tools/insert_requirements_into_docx.py` 及 `requirements` Markdown 配置档已停用。
+人工提供的技术要求、合同条款、引用标准表等确定性内容应先形成符合本说明的
+纯文字或纯表格 DOCX，再走 Word 材料直拷路径，不得转换成第三种 Markdown 方言。
 
-1. Markdown 内容块解析或预处理。
-2. Word 元素生成。
-3. 输出后的结构、文本、样式和关系校验。
+`tools/fill_markdown_content_control.py` 继续兼容既有 Markdown 命令。
 
-统一入口默认拒绝覆盖已有输出，只有显式提供 `--overwrite` 才会覆盖。
+## 扩展边界
+
+项目材料类型固定为 Word 与 Markdown 两种。扩展能力时：
+
+1. 人工内容的新增能力在 `word.py` 内扩展，并同时处理所有跨部件关系。
+2. LLM 结构的新增能力同步扩展 Markdown parser、renderer、输出审计和全局 Markdown 合同。
+3. 不新增第三种材料格式或业务专用 Markdown profile。

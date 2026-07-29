@@ -1,6 +1,5 @@
-"""Built-in insertion profiles."""
+"""Markdown insertion implementation."""
 
 from .generic import fill_generic
-from .requirements import fill_requirements
 
-__all__ = ["fill_generic", "fill_requirements"]
+__all__ = ["fill_generic"]

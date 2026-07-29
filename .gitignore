@@ -3,6 +3,7 @@
 .codex/
 .qa/
 qa/
+tmp/
 
 # Microsoft Office lock files
 ~$*

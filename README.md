@@ -43,7 +43,7 @@ python -m tools.traceability context `
 AI 默认完成其余工作：确认目标文件与 Tag 唯一且适用，校验 JSONL 并提取当前
 阶段需求和已完成追踪项，读取相关 `docs_spec/` 与 `process/` 资料，生成受控
 Markdown 和独立追踪增量，完成 Markdown 预解析与事实检查，使用
-`word_template_inserter` 的 `generic` profile 写入新 DOCX，再执行结构审计、
+`word_template_inserter` 的 Markdown 材料路径写入新 DOCX，再执行结构审计、
 WPS 只读导出和新增页范围的增量渲染检查。全部通过后才提交追踪增量并更新派生
 XLSX。
 
@@ -60,29 +60,58 @@ XLSX。
 cscript.exe //nologo //E:JScript ".\scripts\wps_fill_cover_from_json.js"
 ```
 
+通用 JSON → 纯文本 Tag 填充工具：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File ".\tools\tag_text_filler\fill_tag_text.ps1" `
+  -InputPath ".\input" `
+  -JsonPath ".\config\cover_data.json" `
+  -TargetTag "doc_no", "version" `
+  -OutputPath ".\output"
+```
+
+`-InputPath` 可指定一个文件、多个文件或一个目录；目录模式处理根层全部
+`.docx`，不递归子目录。也可以双击
+`tools\tag_text_filler\run_fill_tag_text.cmd`，使用文件多选窗口或按提示输入
+路径。`-TargetTag` 可限制本次只修改指定 Tag；省略时处理 JSON 中的全部
+Tag。JSON 属性名即内容控件 Tag，详细约束与可选参数见
+`tools/tag_text_filler/README.md`。
+
 插入引用标准表：
 
 ```powershell
 cscript.exe //nologo //E:JScript ".\scripts\insert_reference_standards.js"
 ```
 
-将 Markdown 填入富文本内容控件（统一入口）：
+将 LLM Markdown 填入富文本内容控件（统一入口）：
 
 ```powershell
 python -m tools.word_template_inserter fill `
   ".\output\输入文档.docx" `
   ".\input\章节内容.md" `
-  ".\output\填充结果.docx" `
-  --profile generic `
   --target-tag architecture_composition
 ```
 
-原来的 `tools/fill_markdown_content_control.py` 和
-`tools/insert_requirements_into_docx.py` 已保留为兼容入口，现有调用命令无需立即修改。
-新功能统一在 `tools/word_template_inserter/` 内扩展。
+将人工 Word 纯文字或纯表格材料直接填入富文本内容控件：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  ".\output\输入文档.docx" `
+  ".\input\人工内容.docx" `
+  --target-tag technical_requirements
+```
+
+工具只接受上述 Word 与 Markdown 两类材料。旧
+`tools/fill_markdown_content_control.py` 继续兼容 Markdown 命令；
+`tools/insert_requirements_into_docx.py` 和 `requirements` Markdown 配置档已停用。
+统一入口省略输出参数时，默认直接替换目标 DOCX；需要保留原文件时，可使用第三个路径参数或
+`--output-dir` 指定新输出位置。多个目标文件和多个内容文件可分别重复指定
+`--target-doc` 与 `--material-file`，材料文件名（不含扩展名）默认映射为 Tag。
 
 受控 Markdown 默认映射：
 
+- `# 标题` → Word `Heading 1`。
 - `## 标题` → Word `Heading 2`。
 - `### 标题` → Word `Heading 3`。
 - `#### 标题` → Word `Heading 4`。
@@ -93,9 +122,10 @@ python -m tools.word_template_inserter fill `
 - `[[表: 设备组成表]]` → Word `标题_表`；兼容原写法 `[[设备组成表]]`。
 
 图题应放在图片之后，表题应放在表格之前。如果内容控件前已经存在与
-Markdown 首个二级标题完全相同的 `Heading 2`，脚本会复用该标题，避免重复。
-二至五级标题不得跳级，也不得在 Markdown 标题文字中手写章节编号。内容控件
-位于已经物化显示编号的父标题之后时，工具会从父标题解析编号，并为其下的
-三级、四级、五级标题建立同一套局部真实多级编号。
+Markdown 首个标题完全相同的对应 Heading 样式，脚本会复用该标题，避免重复。
+一至五级标题不得跳级，也不得在 Markdown 标题文字中手写章节编号。首个标题为
+一级标题时，工具复用模板 Heading 1 至 Heading 5 的共享多级编号，使插入内容接续
+控件前后的模板标题；内容控件 alias 只是定位标识，不参与标题或编号解析。首个标题
+为二级至五级时，工具会从父标题解析编号，并为其下标题建立同一套局部真实多级编号。
 
-默认不覆盖已有输出；需要明确覆盖时，在统一入口追加 `--overwrite`。
+统一入口省略输出路径时默认原地替换目标文件；如需保留原文件，请显式指定输出路径或 `--output-dir`。

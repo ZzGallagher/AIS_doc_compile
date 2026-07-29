@@ -13,6 +13,7 @@ from docx.table import Table
 
 from ..controls import (
     ensure_styles,
+    ensure_rich_text_content_control,
     find_content_control_by_tag,
     matching_preceding_heading,
     paragraph_style_id,
@@ -24,6 +25,7 @@ from ..models import Block, FillSummary
 from ..numbering import (
     add_scoped_heading_numbering,
     drop_unused_scoped_heading_numbering,
+    find_template_heading_numbering,
     find_parent_heading_number,
     set_paragraph_numbering,
     validate_scoped_heading_numbering,
@@ -202,6 +204,7 @@ def audit_output(
     scoped_heading_start_level: int | None,
     scoped_heading_max_level: int | None,
     scoped_heading_num_id: int | None,
+    template_heading_num_ids: dict[int, int] | None,
     heading_num_ids: dict[int, int],
     max_image_width_percent: int,
     max_image_height_inches: float | None,
@@ -308,19 +311,9 @@ def audit_output(
             f"图片数量校验失败：期望 {expected_images}，实际 {image_count}"
         )
 
-    scoped_values = (
-        scoped_parent_number,
-        scoped_heading_start_level,
-        scoped_heading_max_level,
-        scoped_heading_num_id,
-    )
-    if any(value is not None for value in scoped_values):
-        if not all(value is not None for value in scoped_values):
+    if scoped_heading_num_id is not None:
+        if scoped_heading_start_level is None or scoped_heading_max_level is None:
             raise RuntimeError("作用域标题编号审计参数不完整")
-        assert scoped_parent_number is not None
-        assert scoped_heading_start_level is not None
-        assert scoped_heading_max_level is not None
-        assert scoped_heading_num_id is not None
         heading_style_ids = {
             level: document.styles[f"Heading {level}"].style_id
             for level in range(
@@ -336,6 +329,15 @@ def audit_output(
             start_level=scoped_heading_start_level,
             max_level=scoped_heading_max_level,
         )
+
+    if template_heading_num_ids is not None:
+        resolved_template_num_ids = find_template_heading_numbering(
+            document,
+            start_level=1,
+            max_level=5,
+        )
+        if resolved_template_num_ids != template_heading_num_ids:
+            raise RuntimeError("模板标题编号审计结果与填充时不一致")
 
     for expected, actual in zip(blocks, direct_blocks):
         if expected["type"] != "heading":
@@ -425,15 +427,15 @@ def fill_generic(
     ]
     if manual_numbered_headings:
         raise ValueError(
-            "generic profile 的标题文字不得手写章节编号："
+            "Markdown 材料的标题文字不得手写章节编号："
             f"{manual_numbered_headings}"
         )
     invalid_heading_levels = sorted(
-        {level for level in heading_levels if not 2 <= level <= 5}
+        {level for level in heading_levels if not 1 <= level <= 5}
     )
     if invalid_heading_levels:
         raise ValueError(
-            "generic profile 只支持二级至五级标题，"
+            "Markdown 材料只支持一级至五级标题，"
             f"实际发现：{invalid_heading_levels}"
         )
     if heading_levels:
@@ -467,45 +469,56 @@ def fill_generic(
     ensure_styles(document, required_styles)
 
     content_control = find_content_control_by_tag(document, target_tag)
+    ensure_rich_text_content_control(content_control, target_tag)
     scoped_parent_number = None
     scoped_heading_start_level = None
     scoped_heading_max_level = None
     scoped_heading_num_id = None
+    template_heading_num_ids: dict[int, int] | None = None
     heading_num_ids: dict[int, int] = {}
     if heading_levels:
         scoped_heading_start_level = heading_levels[0]
-        parent_level = scoped_heading_start_level - 1
-        scoped_parent_number = find_parent_heading_number(
-            document,
-            content_control,
-            parent_level,
-        )
-        # Build the complete supported range up front. If H4/H5 are added
-        # in a later fill, the same scoped definition remains reusable.
-        scoped_heading_max_level = 5
-        heading_style_ids = {
-            level: document.styles[f"Heading {level}"].style_id
-            for level in range(
-                scoped_heading_start_level,
-                scoped_heading_max_level + 1,
+        if scoped_heading_start_level == 1:
+            template_heading_num_ids = find_template_heading_numbering(
+                document,
+                start_level=1,
+                max_level=5,
             )
-        }
-        scoped_heading_num_id = add_scoped_heading_numbering(
-            document.part.numbering_part.element,
-            scoped_parent_number,
-            heading_style_ids,
-            start_level=scoped_heading_start_level,
-            max_level=scoped_heading_max_level,
-        )
-        heading_num_ids.update(
-            {
-                level: scoped_heading_num_id
+            heading_num_ids.update(template_heading_num_ids)
+        else:
+            parent_level = scoped_heading_start_level - 1
+            scoped_parent_number = find_parent_heading_number(
+                document,
+                content_control,
+                parent_level,
+            )
+            # Build the complete supported range up front. If deeper headings are added
+            # in a later fill, the same scoped definition remains reusable.
+            scoped_heading_max_level = 5
+            heading_style_ids = {
+                level: document.styles[f"Heading {level}"].style_id
                 for level in range(
                     scoped_heading_start_level,
                     scoped_heading_max_level + 1,
                 )
             }
-        )
+            scoped_heading_num_id = add_scoped_heading_numbering(
+                document.part.numbering_part.element,
+                scoped_parent_number,
+                heading_style_ids,
+                start_level=scoped_heading_start_level,
+                max_level=scoped_heading_max_level,
+            )
+            heading_num_ids.update(
+                {
+                    level: scoped_heading_num_id
+                    for level in range(
+                        scoped_heading_start_level,
+                        scoped_heading_max_level + 1,
+                    )
+                }
+            )
+
     old_image_relationship_ids = embedded_image_relationship_ids(content_control)
     reused_heading_block = None
     if (
@@ -571,12 +584,14 @@ def fill_generic(
             else None
         ),
         scoped_heading_num_id=scoped_heading_num_id,
+        template_heading_num_ids=template_heading_num_ids,
         heading_num_ids=heading_num_ids,
         max_image_width_percent=max_image_width_percent,
         max_image_height_inches=max_image_height_inches,
     )
     return FillSummary(
         profile="generic",
+        material_type="markdown",
         target_tag=target_tag,
         output=output_docx,
         blocks=len(blocks),

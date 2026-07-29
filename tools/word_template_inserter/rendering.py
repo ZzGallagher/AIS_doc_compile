@@ -12,7 +12,7 @@ def add_plain_text(paragraph: Paragraph, text: str) -> None:
 
 
 def add_inline_code_text(paragraph: Paragraph, text: str) -> None:
-    """Add text while retaining the requirements profile's inline-code emphasis."""
+    """Compatibility helper retained for historical requirements conversion."""
     text = text.replace(r"\-", "-").strip()
     for part in re.split(r"(`[^`]+`)", text):
         if not part:

@@ -14,7 +14,6 @@ from docx.text.paragraph import Paragraph
 
 from ..controls import (
     find_content_control_by_tag,
-    replace_content_control_contents,
 )
 from ..markdown import clean_markdown_text
 from ..models import Block, FillSummary
@@ -22,7 +21,6 @@ from ..numbering import (
     add_scoped_heading_numbering,
     set_paragraph_numbering,
 )
-from ..package_io import save_targeted_package
 from ..rendering import add_inline_code_text
 
 
@@ -500,42 +498,7 @@ def fill_requirements(
     skill_root: Path,
     target_tag: str | None = None,
 ) -> FillSummary:
-    blocks, expected = parse_requirements_section(markdown_path)
-    document = Document(input_docx)
-    geometry = load_table_geometry(skill_root)
-    created = make_blocks(document, blocks, geometry)
-
-    if target_tag:
-        content_control = find_content_control_by_tag(document, target_tag)
-        replace_content_control_contents(content_control, created)
-    else:
-        placeholder = _find_requirement_placeholder(document)
-        for element in created:
-            placeholder.addprevious(element)
-        placeholder.getparent().remove(placeholder)
-    _set_update_fields(document, enabled=not bool(target_tag))
-
-    output_docx.parent.mkdir(parents=True, exist_ok=True)
-    save_targeted_package(
-        document,
-        input_docx,
-        output_docx,
-        include_images=False,
-        include_relationships=False,
-        include_numbering=True,
-        include_settings=True,
-    )
-    table_count = sum(block["type"] == "table" for block in blocks)
-    audit_inserted_content(
-        output_docx,
-        expected,
-        target_tag=target_tag,
-        expected_table_count=table_count,
-    )
-    return FillSummary(
-        profile="requirements",
-        target_tag=target_tag,
-        output=output_docx,
-        blocks=len(blocks),
-        tables=table_count,
+    raise RuntimeError(
+        "requirements Markdown 配置档已停用；"
+        "人工内容请使用纯文字或纯表格 DOCX 走 Word 材料直拷路径"
     )

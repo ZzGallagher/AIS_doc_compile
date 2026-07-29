@@ -7,6 +7,21 @@ from docx.oxml.ns import qn
 from .models import Block
 
 
+_NON_RICH_TEXT_CONTROL_TYPES = {
+    "w:checkBox",
+    "w:citation",
+    "w:comboBox",
+    "w:date",
+    "w:docPartList",
+    "w:docPartObj",
+    "w:dropDownList",
+    "w:equation",
+    "w:group",
+    "w:picture",
+    "w:text",
+}
+
+
 def find_content_control_by_tag(
     document: DocumentObject,
     target_tag: str,
@@ -42,6 +57,24 @@ def find_content_control_by_tag(
             f"实际找到 {len(matches)} 个。当前控件：{controls}"
         )
     return matches[0]
+
+
+def ensure_rich_text_content_control(content_control, target_tag: str) -> None:
+    """Reject SDT types that cannot safely contain block-level rich content."""
+    properties = content_control.find(qn("w:sdtPr"))
+    if properties is None:
+        raise ValueError(f"内容控件 {target_tag!r} 缺少 w:sdtPr")
+    restricted_types = [
+        tag
+        for tag in _NON_RICH_TEXT_CONTROL_TYPES
+        if properties.find(qn(tag)) is not None
+    ]
+    if restricted_types:
+        display = "、".join(tag.removeprefix("w:") for tag in restricted_types)
+        raise ValueError(
+            f"Tag 为 {target_tag!r} 的内容控件不是适用的富文本区域控件："
+            f"发现 {display}"
+        )
 
 
 def replace_content_control_contents(content_control, created: list) -> None:
