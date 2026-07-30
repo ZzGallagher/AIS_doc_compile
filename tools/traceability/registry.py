@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Iterator, Sequence
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY_PATH = PROJECT_ROOT / "config" / "traceability" / "registry.jsonl"
 DEFAULT_REPORT_PATH = (
-    PROJECT_ROOT / "process" / "traceability" / "reports" / "AIS全周期追踪矩阵.xlsx"
+    PROJECT_ROOT / "config" / "traceability" / "AIS全周期追踪矩阵.xlsx"
 )
 
 SCHEMA_VERSION = 1

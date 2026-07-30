@@ -10,7 +10,7 @@
 
 ## 全周期追踪库
 
-1. `config/traceability/registry.jsonl` 是需求、设计、研制、调试和测试对象及其关系的唯一可信来源。`process/traceability/reports/AIS全周期追踪矩阵.xlsx` 仅为工具自动生成的人工评审视图，不得从 XLSX 反向修改 JSONL。
+1. `config/traceability/registry.jsonl` 是需求、设计、研制、调试和测试对象及其关系的唯一可信来源。`config/traceability/AIS全周期追踪矩阵.xlsx` 仅为工具自动生成的人工评审视图，不得从 XLSX 反向修改 JSONL；两者由同一追踪流程同步更新。
 2. 旧《文档依赖关系.xlsx》属于独立人工维护资料，不属于全周期追踪库范围。追踪工具和 AI 生成任务不得读取、迁移、校验、更新或依赖该文件。
 3. 软件设计、性能设计、接口设计、研制、调试和测试等后续 AI 任务开始前，必须使用 `python -m tools.traceability context` 读取与当前对象相关的活动记录；不得绕过追踪库仅根据章节文字重新猜测上游关系。
 4. AI 生成正文时应同时生成临时追踪增量，但不得直接改写 `registry.jsonl`、指定正式对象编号或复用旧编号。增量只能通过 `python -m tools.traceability apply-delta` 校验、分配编号并提交。

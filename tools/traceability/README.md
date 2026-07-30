@@ -1,8 +1,8 @@
 # AIS 全周期追踪库工具
 
 本工具以 `config/traceability/registry.jsonl` 作为唯一可信来源，管理需求、设计、
-研制、调试和测试对象及其关系。`process/traceability/reports/AIS全周期追踪矩阵.xlsx`
-仅为自动生成的人工评审视图，不允许从 XLSX 反向修改 JSONL。
+研制、调试和测试对象及其关系。`config/traceability/AIS全周期追踪矩阵.xlsx`
+仅为自动生成的人工评审视图，不允许从 XLSX 反向修改 JSONL；两者由同一追踪流程同步更新。
 
 旧《文档依赖关系.xlsx》属于人工维护资料，与本工具无关。本工具不读取、不迁移、
 不校验、不更新该文件。

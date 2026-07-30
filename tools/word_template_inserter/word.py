@@ -53,6 +53,9 @@ _UNSUPPORTED_FRAGMENT_TAGS = {
 
 _IMPORTED_NUMBERING_PREFIX = "word_template_inserter.material:"
 
+_STYLE_REFERENCE_TAGS = ("w:pStyle", "w:rStyle", "w:tblStyle")
+_NUMBERING_STYLE_REFERENCE_TAGS = ("w:pStyle", "w:styleLink", "w:numStyleLink")
+
 _VISIBLE_PARAGRAPH_TAGS = {
     "w:br",
     "w:cr",
@@ -105,15 +108,112 @@ def _remove_bookmarks(elements: list) -> None:
                     parent.remove(bookmark)
 
 
-def _referenced_style_ids(elements: list) -> set[str]:
-    references = set()
+def _styles_by_id(document) -> dict[str, object]:
+    return {style.style_id: style for style in document.styles}
+
+
+def _styles_by_name(document) -> dict[str, object]:
+    styles = {}
+    for style in document.styles:
+        if style.name in styles:
+            raise ValueError(f"Word 文档存在重复样式名称：{style.name!r}")
+        styles[style.name] = style
+    return styles
+
+
+def _resolve_style_id(
+    source_document,
+    target_document,
+    source_style_id: str,
+    *,
+    style_kind: str = "样式",
+) -> str:
+    source_style = _styles_by_id(source_document).get(source_style_id)
+    if source_style is None:
+        raise ValueError(
+            f"Word 材料引用了不存在的源{style_kind} ID：{source_style_id!r}"
+        )
+    target_style = _styles_by_name(target_document).get(source_style.name)
+    if target_style is None:
+        raise ValueError(
+            f"目标 Word 模板缺少材料引用的{style_kind}：{source_style.name!r}"
+        )
+    if source_style.type != target_style.type:
+        raise ValueError(
+            f"源{style_kind}与目标同名{style_kind}类型不一致："
+            f"{source_style.name!r}"
+        )
+    return target_style.style_id
+
+
+def _materialize_implicit_paragraph_styles(source_document, elements: list) -> None:
+    """Make inherited source paragraph styles explicit before copying OOXML."""
     for element in elements:
-        for tag in ("w:pStyle", "w:rStyle", "w:tblStyle"):
+        for paragraph_xml in element.iter(qn("w:p")):
+            properties = paragraph_xml.find(qn("w:pPr"))
+            style = (
+                properties.find(qn("w:pStyle"))
+                if properties is not None
+                else None
+            )
+            if style is not None:
+                continue
+            paragraph = Paragraph(paragraph_xml, source_document._body)
+            paragraph_style = paragraph.style
+            if (
+                paragraph_style is None
+                or paragraph_style.type != WD_STYLE_TYPE.PARAGRAPH
+            ):
+                continue
+            if properties is None:
+                properties = OxmlElement("w:pPr")
+                paragraph_xml.insert(0, properties)
+            style = OxmlElement("w:pStyle")
+            style.set(qn("w:val"), paragraph_style.style_id)
+            properties.insert(0, style)
+
+
+def _remap_style_references(
+    source_document,
+    target_document,
+    elements: list,
+) -> None:
+    for element in elements:
+        for tag in _STYLE_REFERENCE_TAGS:
             for style in element.iter(qn(tag)):
-                style_id = style.get(qn("w:val"))
-                if style_id:
-                    references.add(style_id)
-    return references
+                source_style_id = style.get(qn("w:val"))
+                if not source_style_id:
+                    continue
+                style.set(
+                    qn("w:val"),
+                    _resolve_style_id(
+                        source_document,
+                        target_document,
+                        source_style_id,
+                        style_kind="样式",
+                    ),
+                )
+
+
+def _remap_numbering_style_references(
+    source_document,
+    target_document,
+    element,
+) -> None:
+    for tag in _NUMBERING_STYLE_REFERENCE_TAGS:
+        for style in element.iter(qn(tag)):
+            source_style_id = style.get(qn("w:val"))
+            if not source_style_id:
+                continue
+            style.set(
+                qn("w:val"),
+                _resolve_style_id(
+                    source_document,
+                    target_document,
+                    source_style_id,
+                    style_kind="编号样式",
+                ),
+            )
 
 
 def _next_numbering_id(elements: list, attribute: str) -> int:
@@ -239,16 +339,6 @@ def _insert_abstract_before_number_instances(numbering, abstract) -> None:
     numbering.insert(first_num, abstract)
 
 
-def _numbering_style_ids(abstract) -> set[str]:
-    style_ids = set()
-    for tag in ("w:pStyle", "w:styleLink", "w:numStyleLink"):
-        for item in abstract.iter(qn(tag)):
-            value = item.get(qn("w:val"))
-            if value:
-                style_ids.add(value)
-    return style_ids
-
-
 def _ensure_numbering_is_self_contained(abstract, num) -> None:
     if (
         abstract.find(".//" + qn("w:lvlPicBulletId")) is not None
@@ -277,7 +367,6 @@ def migrate_numbering(
 
     source_numbering = source_document.part.numbering_part.element
     target_numbering = target_document.part.numbering_part.element
-    target_styles = _available_style_ids(target_document)
     reserved_identities = _numbering_identity_values(target_numbering)
     abstract_mapping: dict[str, int] = {}
     num_mapping: dict[int, int] = {}
@@ -298,15 +387,6 @@ def migrate_numbering(
             source_abstract_id,
         )
         _ensure_numbering_is_self_contained(source_abstract, source_num)
-        missing_styles = sorted(
-            _numbering_style_ids(source_abstract) - target_styles
-        )
-        if missing_styles:
-            raise ValueError(
-                "目标 Word 模板缺少编号定义引用的样式："
-                + "、".join(missing_styles)
-            )
-
         marker = _abstract_marker(source_abstract)
         target_abstract_id = abstract_mapping.get(source_abstract_id)
         if target_abstract_id is None:
@@ -326,6 +406,11 @@ def migrate_numbering(
                 )
             else:
                 target_abstract = deepcopy(source_abstract)
+                _remap_numbering_style_references(
+                    source_document,
+                    target_document,
+                    target_abstract,
+                )
                 target_abstract_id = _next_numbering_id(
                     target_numbering.findall(qn("w:abstractNum")),
                     "w:abstractNumId",
@@ -421,10 +506,6 @@ def drop_unused_imported_numbering(document) -> int:
     return removed
 
 
-def _available_style_ids(document) -> set[str]:
-    return {style.style_id for style in document.styles}
-
-
 def _text_style(document, paragraph_xml):
     paragraph = Paragraph(paragraph_xml, document._body)
     style = paragraph.style
@@ -518,15 +599,9 @@ def parse_word_material(
                 f"{style.name}"
             )
 
-    missing_styles = sorted(
-        _referenced_style_ids(elements) - _available_style_ids(target_document)
-    )
-    if missing_styles:
-        raise ValueError(
-            "目标 Word 模板缺少材料引用的样式，无法直接填入："
-            + "、".join(missing_styles)
-        )
+    _materialize_implicit_paragraph_styles(source, elements)
     created = [deepcopy(element) for element in elements]
+    _remap_style_references(source, target_document, created)
     _remove_bookmarks(created)
     return source, created, material_kind
 

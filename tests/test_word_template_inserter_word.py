@@ -129,6 +129,221 @@ class WordMaterialTests(unittest.TestCase):
             )
             self.assertIsNotNone(bold)
 
+    def test_style_ids_are_remapped_by_style_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            template_path, material_path, output_path = self._paths(directory)
+            template = Document()
+            target_body = template.styles.add_style(
+                "Material Body", WD_STYLE_TYPE.PARAGRAPH
+            )
+            target_body._element.set(qn("w:styleId"), "targetBody")
+            target_character = template.styles.add_style(
+                "Material Character", WD_STYLE_TYPE.CHARACTER
+            )
+            target_character._element.set(qn("w:styleId"), "targetChar")
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+
+            material = Document()
+            source_body = material.styles.add_style(
+                "Material Body", WD_STYLE_TYPE.PARAGRAPH
+            )
+            source_body._element.set(qn("w:styleId"), "sourceBody")
+            source_character = material.styles.add_style(
+                "Material Character", WD_STYLE_TYPE.CHARACTER
+            )
+            source_character._element.set(qn("w:styleId"), "sourceChar")
+            paragraph = material.add_paragraph("原始样式正文", style=source_body)
+            run = paragraph.add_run("字符样式")
+            run.style = source_character
+            material.save(material_path)
+
+            fill_word(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="body_slot",
+            )
+
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "body_slot")
+            paragraph_xml = next(control.iter(qn("w:p")))
+            p_style = paragraph_xml.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+            r_style = paragraph_xml.find(
+                qn("w:r") + "/" + qn("w:rPr") + "/" + qn("w:rStyle")
+            )
+            self.assertEqual("targetBody", p_style.get(qn("w:val")))
+            self.assertEqual("targetChar", r_style.get(qn("w:val")))
+
+    def test_implicit_normal_style_is_materialized_and_remapped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            template_path, material_path, output_path = self._paths(directory)
+            template = Document()
+            template.styles["Normal"]._element.set(qn("w:styleId"), "targetNormal")
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+
+            material = Document()
+            material.styles["Normal"]._element.set(qn("w:styleId"), "sourceNormal")
+            material.add_paragraph("未显式指定样式的正文")
+            material.save(material_path)
+
+            fill_word(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="body_slot",
+            )
+
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "body_slot")
+            paragraph_xml = next(control.iter(qn("w:p")))
+            p_style = paragraph_xml.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+            self.assertEqual("targetNormal", p_style.get(qn("w:val")))
+
+    def test_missing_same_named_style_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            template_path, material_path, output_path = self._paths(directory)
+            template = Document()
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+
+            material = Document()
+            material_style = material.styles.add_style(
+                "Material Only", WD_STYLE_TYPE.PARAGRAPH
+            )
+            material.add_paragraph("需要目标样式", style=material_style)
+            material.save(material_path)
+
+            with self.assertRaisesRegex(ValueError, "Material Only"):
+                fill_word(
+                    template_path,
+                    material_path,
+                    output_path,
+                    target_tag="body_slot",
+                )
+            self.assertFalse(output_path.exists())
+
+    def test_table_and_cell_styles_are_remapped_by_style_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            template_path, material_path, output_path = self._paths(directory)
+            template = Document()
+            target_table = template.styles.add_style(
+                "Material Table", WD_STYLE_TYPE.TABLE
+            )
+            target_table._element.set(qn("w:styleId"), "targetTable")
+            target_cell = template.styles.add_style(
+                "Material Cell", WD_STYLE_TYPE.PARAGRAPH
+            )
+            target_cell._element.set(qn("w:styleId"), "targetCell")
+            append_content_control(template, "table_slot")
+            template.save(template_path)
+
+            material = Document()
+            source_table = material.styles.add_style(
+                "Material Table", WD_STYLE_TYPE.TABLE
+            )
+            source_table._element.set(qn("w:styleId"), "sourceTable")
+            source_cell = material.styles.add_style(
+                "Material Cell", WD_STYLE_TYPE.PARAGRAPH
+            )
+            source_cell._element.set(qn("w:styleId"), "sourceCell")
+            table = material.add_table(rows=1, cols=1)
+            table.style = source_table.name
+            table.cell(0, 0).paragraphs[0].style = source_cell
+            table.cell(0, 0).text = "表格样式正文"
+            table.cell(0, 0).paragraphs[0].style = source_cell
+            material.save(material_path)
+
+            fill_word(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="table_slot",
+            )
+
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "table_slot")
+            table_xml = next(control.iter(qn("w:tbl")))
+            tbl_style = table_xml.find(qn("w:tblPr") + "/" + qn("w:tblStyle"))
+            cell_p = next(table_xml.iter(qn("w:p")))
+            cell_style = cell_p.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+            self.assertEqual("targetTable", tbl_style.get(qn("w:val")))
+            self.assertEqual("targetCell", cell_style.get(qn("w:val")))
+
+    def test_numbering_style_links_are_remapped_by_style_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            template_path, material_path, output_path = self._paths(directory)
+            template = Document()
+            target_style = template.styles.add_style(
+                "Numbering Link", WD_STYLE_TYPE.PARAGRAPH
+            )
+            target_style._element.set(qn("w:styleId"), "targetNumbering")
+            append_content_control(template, "table_slot")
+            template.save(template_path)
+
+            material = Document()
+            source_style = material.styles.add_style(
+                "Numbering Link", WD_STYLE_TYPE.PARAGRAPH
+            )
+            source_style._element.set(qn("w:styleId"), "sourceNumbering")
+            source_num_id = decimal_numbering_id(material)
+            numbering = material.part.numbering_part.element
+            num = next(
+                item
+                for item in numbering.findall(qn("w:num"))
+                if item.get(qn("w:numId")) == str(source_num_id)
+            )
+            abstract_id = num.find(qn("w:abstractNumId")).get(qn("w:val"))
+            abstract = next(
+                item
+                for item in numbering.findall(qn("w:abstractNum"))
+                if item.get(qn("w:abstractNumId")) == abstract_id
+            )
+            level = next(
+                item
+                for item in abstract.findall(qn("w:lvl"))
+                if item.get(qn("w:ilvl")) == "0"
+            )
+            style_link = OxmlElement("w:pStyle")
+            style_link.set(qn("w:val"), "sourceNumbering")
+            level.insert(0, style_link)
+
+            table = material.add_table(rows=1, cols=1)
+            paragraph = table.cell(0, 0).paragraphs[0]
+            paragraph.add_run("带编号表格内容")
+            set_paragraph_numbering(paragraph, source_num_id)
+            material.save(material_path)
+
+            fill_word(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="table_slot",
+            )
+
+            output = Document(output_path)
+            imported = [
+                item
+                for item in output.part.numbering_part.element.findall(
+                    qn("w:abstractNum")
+                )
+                if (
+                    (name := item.find(qn("w:name"))) is not None
+                    and (name.get(qn("w:val")) or "").startswith(
+                        "word_template_inserter.material:"
+                    )
+                )
+            ]
+            self.assertEqual(1, len(imported))
+            output_style_link = imported[0].find(
+                qn("w:lvl") + "/" + qn("w:pStyle")
+            )
+            self.assertEqual(
+                "targetNumbering",
+                output_style_link.get(qn("w:val")),
+            )
+
     def test_pure_table_is_copied_directly(self):
         with tempfile.TemporaryDirectory() as directory:
             template_path, material_path, output_path = self._paths(directory)

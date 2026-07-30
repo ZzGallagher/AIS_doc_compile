@@ -14,7 +14,7 @@
 ## 全周期追踪库
 
 - `config/traceability/registry.jsonl`：需求、设计、研制、调试和测试追踪主数据。
-- `process/traceability/reports/AIS全周期追踪矩阵.xlsx`：从 JSONL 自动生成的只读评审视图。
+- `config/traceability/AIS全周期追踪矩阵.xlsx`：从 JSONL 自动生成的只读评审视图，与追踪主库同目录保存。
 - `tools/traceability/`：上下文读取、校验、审计、增量提交和 XLSX 导出工具。
 
 后续 AI 生成任务必须先读取相关追踪上下文：
