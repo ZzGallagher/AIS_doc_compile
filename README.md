@@ -1,149 +1,191 @@
-# AIS 国标审核文件目录说明
+# AIS 文档编制项目
+
+本项目用于 AIS 船舶自动识别系统技术文档的资料管理、全周期追踪、Word 模板填充和版式复核。
+项目中的正式文档内容只能依据受控原文、批准数据和 `process/` 中已有的实现资料组织，不能用行业惯例补造项目事实。
 
 ## 目录结构
 
-- `input/`：待处理的原始文档、文档模板和输入资料。
-- `output/`：脚本生成的文档结果。
-- `scripts/`：WPS 外部 JavaScript、PowerShell 等操作脚本。
-- `config/`：项目 JSON 数据、引用标准表等可复用配置资源。
-- `process/`：LLM 生成的结构化 Markdown、技术图源文件及各处理步骤的中间产物。
-- `docs_spec/`：每个需要撰写的技术文档单独的说明文件。
-- `455海图/`：原有业务子目录，保持不变。
-- `.qa/`：打印渲染和版式检查产生的内部文件，已加入 Git 忽略。
+- `input/`：原始技术资料、受控输入和 Word 模板。
+- `config/`：可复用的受控资料、任务配置、表格材料和追踪库。
+- `process/<任务>/`：单项任务的 Markdown、图件、临时 DOCX、追踪增量和 QA 结果。
+  - `markdown/`：待插入或已审阅的受控 Markdown。
+  - `diagrams/`：图件规格、Mermaid 源码、PNG 和可编辑源文件。
+  - `intermediate/`：审计和渲染前使用的中间文档及追踪上下文。
+  - `qa/`：结构审计、页面定位和其他任务级检查结果。
+- `output/`：最终交付文档或明确生成的独立输出；不要放临时 PDF、PNG 或中间 DOCX。
+- `docs_spec/`：章节级任务提示词和 Markdown 输出合同。
+- `tools/`：追踪库、Word 内容插入、Tag 扫描和其他通用工具。
+- `scripts/`：WPS、PowerShell 和构建脚本。
+- `tests/`：自动化测试。
+- `tmp/pdfs/`：WPS 导出的 PDF 和逐页 PNG 等内部渲染 QA 文件。
+- `455海图/`：既有电子海图项目资料，作为独立历史业务目录保留。
 
-## 全周期追踪库
+根目录的 `体系审核文档之间依赖关系.xlsm` 及同类旧文档依赖表属于人工维护资料，不是全周期追踪库输入，工具和 AI 任务不得读取、迁移、校验或更新它们。
 
-- `config/traceability/registry.jsonl`：需求、设计、研制、调试和测试追踪主数据。
-- `config/traceability/AIS全周期追踪矩阵.xlsx`：从 JSONL 自动生成的只读评审视图，与追踪主库同目录保存。
-- `tools/traceability/`：上下文读取、校验、审计、增量提交和 XLSX 导出工具。
+## 资料与追踪规则
 
-后续 AI 生成任务必须先读取相关追踪上下文：
+`config/traceability/registry.jsonl` 是需求、设计、研制、调试和测试对象及其关系的唯一可信来源。
+`config/traceability/AIS全周期追踪矩阵.xlsx` 只是由 JSONL 生成的人工评审视图，不得反向修改 JSONL。
+
+后续设计、研制、调试或测试任务开始前，先校验追踪库并读取对应阶段上下文：
 
 ```powershell
+python -m tools.traceability validate
+
 python -m tools.traceability context `
   --stage software-design `
-  --output "process/<任务>/intermediate/trace_context.json"
+  --output ".\process\<任务>\intermediate\trace_context.json"
 ```
 
-无稳定对象编号时默认读取完整阶段上下文；已有稳定编号时可用 `--id` 缩小范围，
-不以关键词过滤作为默认入口。生成和校验完成后，通过 `apply-delta` 提交追踪增量。
-内部对象编号不写入正式 Markdown 或 Word 正文。完整用法见
-`tools/traceability/README.md`。
+可用阶段包括 `requirements`、`function-design`、`performance-design`、`interface-design`、
+`software-design`、`development`、`debugging` 和 `testing`。没有稳定对象编号时读取完整阶段上下文；
+已有编号时再用 `--id`、`--object-type`、`--document-code` 或 `--source-path` 缩小范围，不把关键词查询作为默认入口。
 
-旧《文档依赖关系.xlsx》为独立人工维护文件，不属于本追踪工具范围。
+AI 生成正文时同时生成临时追踪增量，但不得直接编辑 `registry.jsonl`、自行指定正式编号或把内部编号写入正文。
+Word 内容只有在事实检查、Markdown 预解析、DOCX 结构审计和新增范围渲染检查全部通过后，才能提交增量：
 
-## 三要素设计文档生成入口
+```powershell
+python -m tools.traceability apply-delta `
+  ".\process\<任务>\intermediate\trace_delta.json" `
+  --node "<Node.js 路径>" `
+  --node-modules "<artifact-tool 所在 node_modules 路径>"
 
-后续设计类正文请求只需说明：
+python -m tools.traceability export-xlsx `
+  --node "<Node.js 路径>" `
+  --node-modules "<artifact-tool 所在 node_modules 路径>"
+```
+
+`audit` 用于查看覆盖缺口和孤项；它允许项目处于尚未完成的阶段，不等同于 `validate` 失败：
+
+```powershell
+python -m tools.traceability audit `
+  --output ".\process\traceability\reports\audit.json"
+```
+
+更多数据模型、增量格式和导出规则见 [`tools/traceability/README.md`](tools/traceability/README.md)。
+
+## 设计文档生成入口
+
+设计类正文请求的最小输入是：
 
 1. 目标 DOCX；
 2. 目标章节 Tag；
 3. 需要生成的设计内容。
 
-AI 默认完成其余工作：确认目标文件与 Tag 唯一且适用，校验 JSONL 并提取当前
-阶段需求和已完成追踪项，读取相关 `docs_spec/` 与 `process/` 资料，生成受控
-Markdown 和独立追踪增量，完成 Markdown 预解析与事实检查，使用
-`word_template_inserter` 的 Markdown 材料路径写入新 DOCX，再执行结构审计、
-WPS 只读导出和新增页范围的增量渲染检查。全部通过后才提交追踪增量并更新派生
-XLSX。
+完整流程由任务执行者补齐：唯一定位 DOCX 和适用的富文本 Tag，读取追踪上下文，按 `docs_spec/` 和 `process/` 资料生成受控 Markdown 及独立追踪增量，预解析并检查事实，写入独立中间 DOCX，完成结构审计和新增页范围的 WPS 渲染检查，最后才提交追踪增量并更新派生 XLSX。
 
-正常流程不读取 XLSX，也不重复通读整份技术要求；追踪上下文不足、来源失效、
-校验失败或资料冲突时，才按来源定位回查受控技术要求原文。默认生成独立输出，
-不覆盖目标文档。完整执行规则见 `AGENTS.md`，Markdown 输出合同见
-`docs_spec/LLM多段正文Markdown生成全局约束.md`。
+默认不覆盖目标文档。AI 任务的中间文件应放在 `process/<任务>/intermediate/`，不要在审计前直接替换 `input/` 或 `output/` 中的文件。
+详细工作约束见 [`AGENTS.md`](AGENTS.md)，Markdown 合同见 [`docs_spec/LLM多段正文Markdown生成全局约束.md`](docs_spec/LLM多段正文Markdown生成全局约束.md)。
 
-## 默认运行方式
+## 常用工具
 
-填充封面：
+### 1. 查找 Word 内容控件 Tag
 
 ```powershell
-cscript.exe //nologo //E:JScript ".\scripts\wps_fill_cover_from_json.js"
+python -m tools.docx_tag_scanner architecture_composition `
+  --root ".\input" `
+  --matches-only
 ```
 
-通用 JSON → 纯文本 Tag 填充工具：
+需要脚本处理时追加 `--json`。工具按 Tag 精确匹配，并递归扫描目标目录中的 `.docx`。
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass `
-  -File ".\tools\tag_text_filler\fill_tag_text.ps1" `
-  -InputPath ".\input" `
-  -JsonPath ".\config\cover_data.json" `
-  -TargetTag "doc_no", "version" `
-  -OutputPath ".\output"
-```
+### 2. 填充 Word 或 Markdown 材料
 
-`-InputPath` 可指定一个文件、多个文件或一个目录；目录模式处理根层全部
-`.docx`，不递归子目录。也可以双击
-`tools\tag_text_filler\run_fill_tag_text.cmd`，使用文件多选窗口或按提示输入
-路径。`-TargetTag` 可限制本次只修改指定 Tag；省略时处理 JSON 中的全部
-Tag。JSON 属性名即内容控件 Tag，详细约束与可选参数见
-`tools/tag_text_filler/README.md`。
-
-插入引用标准表：
-
-```powershell
-cscript.exe //nologo //E:JScript ".\scripts\insert_reference_standards.js"
-```
-
-将 LLM Markdown 填入富文本内容控件（统一入口）：
+统一入口只接受两类材料：纯文字或纯表格 `.docx`，以及受控 `.md` / `.markdown`。
+建议显式指定中间输出路径：
 
 ```powershell
 python -m tools.word_template_inserter fill `
-  ".\output\输入文档.docx" `
-  ".\input\章节内容.md" `
+  ".\input\template.docx" `
+  ".\process\<任务>\markdown\章节内容.md" `
+  ".\process\<任务>\intermediate\章节已填充.docx" `
   --target-tag architecture_composition
 ```
 
-将人工 Word 纯文字或纯表格材料直接填入富文本内容控件：
+人工 Word 材料使用相同命令：
 
 ```powershell
 python -m tools.word_template_inserter fill `
-  ".\output\输入文档.docx" `
-  ".\input\人工内容.docx" `
-  --target-tag technical_requirements
+  ".\input\template.docx" `
+  ".\config\reference_standards.docx" `
+  ".\process\<任务>\intermediate\章节已填充.docx" `
+  --target-tag reference_standards
 ```
 
-工具只接受上述 Word 与 Markdown 两类材料。旧
-`tools/fill_markdown_content_control.py` 继续兼容 Markdown 命令；文件名参数可以省略 `.docx`、`.md` 或 `.markdown` 后缀。若省略后匹配到多个文件，或批次内出现去掉扩展名后同名的文件，工具会跳过冲突项并在结束时打印清单，其他唯一文件照常执行。
-`tools/insert_requirements_into_docx.py` 和 `requirements` Markdown 配置档已停用。
-统一入口省略输出参数时，默认直接替换目标 DOCX；需要保留原文件时，可使用第三个路径参数或
-`--output-dir` 指定新输出位置。多个目标文件和多个内容文件可分别重复指定
-`--target-doc` 与 `--material-file`，材料文件名（不含扩展名）默认映射为 Tag。
-批量填充按每个目标文档的 Tag 交集执行：目标不存在的材料会跳过并进入该目标的匹配报告；重复 Tag 控件会全部填充。直接在终端运行时按目标文档分段列出插入成功、未找到和填充后仍为空的 Tag 控件；重定向或管道输出时保留 JSON。
+统一入口也支持重复指定 `--target-doc`、`--material-file` 的批量模式，以及用 `--target-dir` 递归查找包含 Tag 的 DOCX。
+省略输出路径时会原地替换目标文件；显式输出路径默认不覆盖已有文件，确需覆盖时才使用 `--overwrite`。
 
-如果只知道一个材料文件而不清楚哪些文档包含对应 Tag，可使用 `--target-dir` 递归扫描指定目录下的所有 `.docx` 文件；工具会自动填充所有匹配文档并只列出实际修改的文件：
-
-```powershell
-python -m tools.word_template_inserter fill `
-  --target-dir ".\config" `
-  --material-file ".\config\review_list.docx"
-```
-
-也可以直接启动可视化入口：
+可视化入口：
 
 ```powershell
 python -m tools.word_template_inserter.gui
 ```
 
-GUI 支持单文件、多文件批量和目录自动检索三种模式，填充前会先预览匹配结果。安装 PyInstaller 后可执行
-`scripts\build_word_template_inserter.ps1` 构建单文件 `dist\Word_Template_Inserter.exe`。
+安装 PyInstaller 后可使用 `scripts\build_word_template_inserter.ps1` 构建 `dist\Word_Template_Inserter.exe`。
+完整参数和批量行为见 [`tools/word_template_inserter/README.md`](tools/word_template_inserter/README.md)。
 
-受控 Markdown 默认映射：
+### 3. 填充封面等纯文字 Tag
 
-- `# 标题` → Word `Heading 1`。
-- `## 标题` → Word `Heading 2`。
-- `### 标题` → Word `Heading 3`。
-- `#### 标题` → Word `Heading 4`。
-- `##### 标题` → Word `Heading 5`。
-- 普通段落 → Word `Normal`。
-- `![](相对路径或 file:///绝对路径)` → Word 行内图片。
-- `((图: 系统架构图))` → Word `标题_图`；兼容原写法 `((系统架构图))`。
-- `[[表: 设备组成表]]` → Word `标题_表`；兼容原写法 `[[设备组成表]]`。
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass `
+  -File ".\tools\tag_text_filler\fill_tag_text.ps1" `
+  -InputPath ".\input\封面 - 副本.docx" `
+  -JsonPath ".\config\cover_data.json" `
+  -OutputPath ".\output\封面_已填充.docx"
+```
 
-图题应放在图片之后，表题应放在表格之前。如果内容控件前已经存在与
-Markdown 首个标题完全相同的对应 Heading 样式，脚本会复用该标题，避免重复。
-一至五级标题不得跳级，也不得在 Markdown 标题文字中手写章节编号。首个标题为
-一级标题时，工具复用模板 Heading 1 至 Heading 5 的共享多级编号，使插入内容接续
-控件前后的模板标题；内容控件 alias 只是定位标识，不参与标题或编号解析。首个标题
-为二级至五级时，工具会从父标题解析编号，并为其下标题建立同一套局部真实多级编号。
+JSON 属性名必须与内容控件 Tag 完全一致，属性值必须是单行字符串。同一 Tag 出现多次时会全部填充。
+也可以双击 `tools\tag_text_filler\run_fill_tag_text.cmd`，交互式选择一个或多个文件。
+详细约束见 [`tools/tag_text_filler/README.md`](tools/tag_text_filler/README.md)。
 
-统一入口省略输出路径时默认原地替换目标文件；如需保留原文件，请显式指定输出路径或 `--output-dir`。
+### 4. 插入引用标准表
+
+```powershell
+cscript.exe //nologo //E:JScript ".\scripts\insert_reference_standards.js" `
+  ".\input\目标文档.docx" `
+  ".\config\reference_standards.docx" `
+  ".\process\<任务>\intermediate\目标文档_已插入标准表.docx"
+```
+
+脚本默认不覆盖目标文档；省略路径时使用脚本内置的项目默认路径。
+
+## 受控 Markdown 约定
+
+`word_template_inserter` 支持标题、普通段落、项目内本地图片、图题、表题和基础 GFM 管道表格：
+
+- `#` 至 `#####` 标题 → Word `Heading 1` 至 `Heading 5`；
+- 普通段落 → Word `Normal`；
+- `![](相对图片路径)` → 行内图片；
+- `((图: 系统架构图))` → 图题；
+- `[[表: 设备组成表]]` → 表题；
+- 管道表格 → Word 表格。
+
+生成正文默认使用 UTF-8，不手写章节编号，不输出追踪编号。图片只能使用任务明确允许的项目内路径，并且图题紧跟图片；表题通常放在表格之前。
+列表、代码块、链接、HTML、公式、Mermaid 等不属于当前 Markdown 合同，除非同时扩展解析器、输出审计和全局合同。
+
+## Word 渲染与增量 QA
+
+项目统一使用 WPS Writer 只读导出 PDF，不保存源 DOCX，也不默认使用 LibreOffice 或 Microsoft Word 做最终视觉验证：
+
+```powershell
+cscript.exe //nologo //E:JScript `
+  ".\scripts\wps_export_pdf.js" `
+  ".\process\<任务>\intermediate\章节已填充.docx" `
+  ".\tmp\pdfs\<任务>\章节已填充-wps.pdf"
+```
+
+随后用 Poppler 的 `pdfinfo.exe` 确认页数，用 `pdftoppm.exe -png -r 200` 生成逐页 PNG，并核对 PNG 数量与 PDF 页数一致。
+只检查本次新增内容所在页：确认新增标题、正文、表格、图片、图题和分页无裁切、重叠、缺失或异常；不要把范围外既有页面当作本次任务结果报告。
+WPS 脚本拒绝覆盖已有 PDF，因此重复检查时只清理或更换 `tmp/pdfs/` 下明确的中间文件。
+
+## 兼容与停用入口
+
+- `tools/fill_markdown_content_control.py`：保留用于兼容既有 Markdown 命令；新任务优先使用 `python -m tools.word_template_inserter fill`。
+- `tools/insert_requirements_into_docx.py` 及 `requirements` Markdown 配置档：已停用。人工技术要求、合同条款和引用标准表应先整理为符合规则的纯文字或纯表格 DOCX，再走 Word 材料直拷路径。
+- 修改 Markdown 解析或 Word 渲染能力时，必须同步更新全局 Markdown 合同，并完成解析、插入、结构审计和渲染兼容性验证。
+
+## 自动化测试
+
+```powershell
+python -m pytest -q
+```
