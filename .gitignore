@@ -12,6 +12,10 @@ tmp/
 __pycache__/
 *.py[cod]
 
+# Word Template Inserter packaging outputs
+tools/word_template_inserter/build/
+tools/word_template_inserter/dist/Word_Template_Inserter.exe
+
 # Local or intermediate documents misplaced under output
 output/temp/
 

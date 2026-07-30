@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from copy import deepcopy
 from pathlib import Path
 
 from docx import Document
@@ -14,6 +15,7 @@ from docx.table import Table
 from ..controls import (
     ensure_styles,
     ensure_rich_text_content_control,
+    find_content_controls_by_tag,
     find_content_control_by_tag,
     matching_preceding_heading,
     paragraph_style_id,
@@ -386,6 +388,148 @@ def audit_output(
         raise RuntimeError("复用的控件前置标题在输出文档中未通过校验")
 
 
+def audit_output_multiple(
+    output_path: Path,
+    target_tag: str,
+    blocks: list[Block],
+    *,
+    normal_style: str,
+    figure_caption_style: str,
+    table_caption_style: str,
+    reused_heading_block: Block | None,
+    scoped_parent_number: str | None,
+    scoped_heading_start_level: int | None,
+    scoped_heading_max_level: int | None,
+    scoped_heading_num_id: int | None,
+    template_heading_num_ids: dict[int, int] | None,
+    heading_num_ids: dict[int, int],
+    max_image_width_percent: int,
+    max_image_height_inches: float | None,
+    expected_control_count: int,
+) -> None:
+    """Audit identical Markdown output in all matching controls."""
+    document = Document(output_path)
+    controls = find_content_controls_by_tag(document, target_tag)
+    if len(controls) != expected_control_count:
+        raise RuntimeError(
+            f"Tag {target_tag!r} output count mismatch: expected "
+            f"{expected_control_count}, actual {len(controls)}"
+        )
+    max_image_width = usable_document_width(document) * max_image_width_percent // 100
+    max_image_height = (
+        int(Inches(max_image_height_inches))
+        if max_image_height_inches is not None else None
+    )
+    style_ids = {
+        name: document.styles[name].style_id
+        for name in {normal_style, figure_caption_style, table_caption_style}
+    }
+    expected_images = sum(block["type"] == "image" for block in blocks)
+    for control in controls:
+        ensure_rich_text_content_control(control, target_tag)
+        content = control.find(qn("w:sdtContent"))
+        if content is None:
+            raise RuntimeError(f"Content control {target_tag!r} lacks w:sdtContent")
+        direct_blocks = [
+            child for child in content if child.tag in {qn("w:p"), qn("w:tbl")}
+        ]
+        if len(direct_blocks) != len(blocks):
+            raise RuntimeError("Markdown content block count mismatch")
+        image_count = 0
+        for expected, actual in zip(blocks, direct_blocks):
+            block_type = expected["type"]
+            if block_type == "table":
+                if actual.tag != qn("w:tbl"):
+                    raise RuntimeError("Markdown table was not rendered as Word table")
+                continue
+            if actual.tag != qn("w:p"):
+                raise RuntimeError("Markdown block was not rendered as paragraph")
+            actual_text = paragraph_text(actual)
+            if block_type != "image" and actual_text != expected["text"]:
+                raise RuntimeError("Markdown text audit failed")
+            if block_type == "heading" and MANUAL_HEADING_NUMBER_RE.match(actual_text):
+                raise RuntimeError("Markdown heading contains manual numbering")
+            if block_type == "heading":
+                expected_style = document.styles[
+                    f"Heading {min(expected['level'], 9)}"
+                ].style_id
+            elif block_type == "figure_caption":
+                expected_style = style_ids[figure_caption_style]
+            elif block_type == "table_caption":
+                expected_style = style_ids[table_caption_style]
+            else:
+                expected_style = style_ids[normal_style]
+            actual_style = paragraph_style_id(actual)
+            normal_can_be_implicit = (
+                block_type in {"paragraph", "image"}
+                and normal_style == "Normal"
+                and actual_style in {None, expected_style}
+            )
+            if not normal_can_be_implicit and actual_style != expected_style:
+                raise RuntimeError("Markdown paragraph style audit failed")
+            if block_type == "image":
+                inline = list(actual.iter(qn("wp:inline")))
+                drawings = list(actual.iter(qn("w:drawing")))
+                if len(drawings) != 1 or len(inline) != 1:
+                    raise RuntimeError("Markdown image must use one wp:inline")
+                extent = inline[0].find(qn("wp:extent"))
+                if extent is None:
+                    raise RuntimeError("Markdown image lacks extent")
+                if int(extent.get("cx")) > max_image_width:
+                    raise RuntimeError("Markdown image exceeds width limit")
+                if max_image_height is not None and int(extent.get("cy")) > max_image_height:
+                    raise RuntimeError("Markdown image exceeds height limit")
+                blip = actual.find(".//" + qn("a:blip"))
+                relationship_id = blip.get(qn("r:embed")) if blip is not None else None
+                if not relationship_id or relationship_id not in document.part.rels:
+                    raise RuntimeError("Markdown image relationship is missing")
+                image_count += 1
+        if image_count != expected_images:
+            raise RuntimeError("Markdown image count audit failed")
+        for expected, actual in zip(blocks, direct_blocks):
+            if expected["type"] != "heading":
+                continue
+            level = min(expected["level"], 9)
+            expected_num_id = heading_num_ids.get(level)
+            number_properties = actual.find(qn("w:pPr") + "/" + qn("w:numPr"))
+            if expected_num_id is None:
+                if number_properties is not None:
+                    raise RuntimeError("Unexpected numbering on Markdown heading")
+                continue
+            level_element = number_properties.find(qn("w:ilvl")) if number_properties is not None else None
+            number_id = number_properties.find(qn("w:numId")) if number_properties is not None else None
+            if (
+                level_element is None
+                or level_element.get(qn("w:val")) != str(level - 1)
+                or number_id is None
+                or number_id.get(qn("w:val")) != str(expected_num_id)
+            ):
+                raise RuntimeError("Markdown heading numbering audit failed")
+        if reused_heading_block is not None and not matching_preceding_heading(
+            document,
+            control,
+            reused_heading_block,
+            f"Heading {min(reused_heading_block['level'], 9)}",
+        ):
+            raise RuntimeError("Reused heading audit failed")
+    if scoped_heading_num_id is not None:
+        heading_style_ids = {
+            level: document.styles[f"Heading {level}"].style_id
+            for level in range(scoped_heading_start_level, scoped_heading_max_level + 1)
+        }
+        validate_scoped_heading_numbering(
+            document.part.numbering_part.element,
+            scoped_heading_num_id,
+            scoped_parent_number,
+            heading_style_ids,
+            start_level=scoped_heading_start_level,
+            max_level=scoped_heading_max_level,
+        )
+    if template_heading_num_ids is not None:
+        if find_template_heading_numbering(document, start_level=1, max_level=5) != template_heading_num_ids:
+            raise RuntimeError("Template heading numbering audit failed")
+
+
 def fill_generic(
     input_docx: Path,
     markdown_path: Path,
@@ -401,6 +545,7 @@ def fill_generic(
     max_image_width_percent: int = 100,
     max_image_height_inches: float | None = None,
     keep_leading_heading: bool = False,
+    all_matches: bool = False,
 ) -> FillSummary:
     blocks = parse_generic_markdown(markdown_path)
     if not blocks:
@@ -468,8 +613,16 @@ def fill_generic(
     )
     ensure_styles(document, required_styles)
 
-    content_control = find_content_control_by_tag(document, target_tag)
-    ensure_rich_text_content_control(content_control, target_tag)
+    content_controls = (
+        find_content_controls_by_tag(document, target_tag)
+        if all_matches
+        else [find_content_control_by_tag(document, target_tag)]
+    )
+    if not content_controls:
+        raise ValueError(f"Tag {target_tag!r} was not found")
+    content_control = content_controls[0]
+    for content_control in content_controls:
+        ensure_rich_text_content_control(content_control, target_tag)
     scoped_parent_number = None
     scoped_heading_start_level = None
     scoped_heading_max_level = None
@@ -519,7 +672,11 @@ def fill_generic(
                 }
             )
 
-    old_image_relationship_ids = embedded_image_relationship_ids(content_control)
+    old_image_relationship_ids = set()
+    for content_control in content_controls:
+        old_image_relationship_ids.update(
+            embedded_image_relationship_ids(content_control)
+        )
     reused_heading_block = None
     if (
         not keep_leading_heading
@@ -549,7 +706,16 @@ def fill_generic(
         max_image_height_inches=max_image_height_inches,
         heading_num_ids=heading_num_ids,
     )
-    replace_content_control_contents(content_control, created)
+    copied_blocks = [
+        [deepcopy(element) for element in created]
+        for _ in content_controls
+    ]
+    for element in created:
+        parent = element.getparent()
+        if parent is not None:
+            parent.remove(element)
+    for content_control, control_blocks in zip(content_controls, copied_blocks):
+        replace_content_control_contents(content_control, control_blocks)
     drop_unused_scoped_heading_numbering(document)
     removed_image_parts = drop_replaced_image_relationships(
         document,
@@ -564,7 +730,8 @@ def fill_generic(
         removed_image_parts=removed_image_parts,
         include_numbering=scoped_heading_num_id is not None,
     )
-    audit_output(
+    audit_function = audit_output_multiple if all_matches else audit_output
+    audit_function(
         output_docx,
         target_tag,
         blocks,
@@ -588,6 +755,7 @@ def fill_generic(
         heading_num_ids=heading_num_ids,
         max_image_width_percent=max_image_width_percent,
         max_image_height_inches=max_image_height_inches,
+        **({"expected_control_count": len(content_controls)} if all_matches else {}),
     )
     return FillSummary(
         profile="generic",

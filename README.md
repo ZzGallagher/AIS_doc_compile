@@ -103,11 +103,29 @@ python -m tools.word_template_inserter fill `
 ```
 
 工具只接受上述 Word 与 Markdown 两类材料。旧
-`tools/fill_markdown_content_control.py` 继续兼容 Markdown 命令；
+`tools/fill_markdown_content_control.py` 继续兼容 Markdown 命令；文件名参数可以省略 `.docx`、`.md` 或 `.markdown` 后缀。若省略后匹配到多个文件，或批次内出现去掉扩展名后同名的文件，工具会跳过冲突项并在结束时打印清单，其他唯一文件照常执行。
 `tools/insert_requirements_into_docx.py` 和 `requirements` Markdown 配置档已停用。
 统一入口省略输出参数时，默认直接替换目标 DOCX；需要保留原文件时，可使用第三个路径参数或
 `--output-dir` 指定新输出位置。多个目标文件和多个内容文件可分别重复指定
 `--target-doc` 与 `--material-file`，材料文件名（不含扩展名）默认映射为 Tag。
+批量填充按每个目标文档的 Tag 交集执行：目标不存在的材料会跳过并进入该目标的匹配报告；重复 Tag 控件会全部填充。直接在终端运行时按目标文档分段列出插入成功、未找到和填充后仍为空的 Tag 控件；重定向或管道输出时保留 JSON。
+
+如果只知道一个材料文件而不清楚哪些文档包含对应 Tag，可使用 `--target-dir` 递归扫描指定目录下的所有 `.docx` 文件；工具会自动填充所有匹配文档并只列出实际修改的文件：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  --target-dir ".\config" `
+  --material-file ".\config\review_list.docx"
+```
+
+也可以直接启动可视化入口：
+
+```powershell
+python -m tools.word_template_inserter.gui
+```
+
+GUI 支持单文件、多文件批量和目录自动检索三种模式，填充前会先预览匹配结果。安装 PyInstaller 后可执行
+`scripts\build_word_template_inserter.ps1` 构建单文件 `dist\Word_Template_Inserter.exe`。
 
 受控 Markdown 默认映射：
 

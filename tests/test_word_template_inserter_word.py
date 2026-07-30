@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -13,11 +13,19 @@ from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-from tools.word_template_inserter.controls import find_content_control_by_tag
+from tools.word_template_inserter.controls import (
+    find_content_control_by_tag,
+    find_content_controls_by_tag,
+)
 from tools.word_template_inserter.cli import main
 from tools.word_template_inserter.profiles.requirements import fill_requirements
 from tools.word_template_inserter.numbering import set_paragraph_numbering
 from tools.word_template_inserter.word import fill_word
+from tools.word_template_inserter.service import (
+    FillRequest,
+    execute_fill,
+    preview_fill,
+)
 
 
 def append_content_control(document, tag: str, *, plain_text: bool = False):
@@ -687,6 +695,581 @@ class WordMaterialTests(unittest.TestCase):
                 "LLM 生成的正文。",
                 "".join(node.text or "" for node in control.iter(qn("w:t"))),
             )
+
+    def test_unified_cli_resolves_omitted_input_suffixes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            material_path = root / "body_slot.docx"
+            output_path = root / "filled.docx"
+            template = Document()
+            for style_name in ("标题_图", "标题_表", "表格文字"):
+                template.styles.add_style(style_name, WD_STYLE_TYPE.PARAGRAPH)
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+            material = Document()
+            material.add_paragraph("suffix-free input", style="Normal")
+            material.save(material_path)
+
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    str(root / "template"),
+                    str(root / "body_slot"),
+                    str(output_path),
+                    "--target-tag",
+                    "body_slot",
+                ])
+
+            self.assertEqual(0, exit_code)
+            self.assertTrue(output_path.is_file())
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "body_slot")
+            self.assertIn(
+                "suffix-free input",
+                "".join(node.text or "" for node in control.iter(qn("w:t"))),
+            )
+
+    def test_unified_cli_resolves_suffixes_for_dotted_basenames(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "8.RSC1.AIS.report.docx"
+            material_path = root / "risk.section.docx"
+            output_path = root / "filled.docx"
+            template = Document()
+            append_content_control(template, "risk.section")
+            template.save(template_path)
+            material = Document()
+            material.add_paragraph("dotted basename", style="Normal")
+            material.save(material_path)
+
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    str(root / "8.RSC1.AIS.report"),
+                    str(root / "risk.section"),
+                    str(output_path),
+                ])
+
+            self.assertEqual(0, exit_code)
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "risk.section")
+            self.assertIn(
+                "dotted basename",
+                "".join(node.text or "" for node in control.iter(qn("w:t"))),
+            )
+
+    def test_unified_cli_skips_ambiguous_basename_and_reports_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            template = Document()
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+            material = Document()
+            material.add_paragraph("ambiguous", style="Normal")
+            material.save(root / "body_slot.docx")
+            (root / "body_slot.md").write_text("ambiguous", encoding="utf-8")
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    str(root / "template"),
+                    str(root / "body_slot"),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual(1, result["targets"])
+            self.assertEqual(0, result["materials"])
+            self.assertEqual(1, len(result["skipped_duplicates"]))
+            self.assertIn("跳过重名文件", stderr.getvalue())
+            self.assertIn("body_slot.docx", stderr.getvalue())
+            self.assertIn("body_slot.md", stderr.getvalue())
+
+    def test_unified_cli_skips_duplicate_material_stem_and_runs_other_material(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            template = Document()
+            append_content_control(template, "first_slot")
+            append_content_control(template, "second_slot")
+            template.save(template_path)
+
+            duplicate_material = Document()
+            duplicate_material.add_paragraph("should be skipped", style="Normal")
+            duplicate_material.save(root / "first_slot.docx")
+            (root / "first_slot.md").write_text("should be skipped", encoding="utf-8")
+            valid = Document()
+            valid.add_paragraph("still runs", style="Normal")
+            valid.save(root / "second_slot.docx")
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    "--target-doc",
+                    str(root / "template"),
+                    "--material-file",
+                    str(root / "first_slot.docx"),
+                    "--material-file",
+                    str(root / "first_slot.md"),
+                    "--material-file",
+                    str(root / "second_slot"),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual(1, result["targets"])
+            self.assertEqual(1, result["materials"])
+            self.assertEqual(1, len(result["jobs"]))
+            self.assertTrue(result["skipped_duplicates"])
+            output = Document(template_path)
+            second = find_content_control_by_tag(output, "second_slot")
+            self.assertIn(
+                "still runs",
+                "".join(node.text or "" for node in second.iter(qn("w:t"))),
+            )
+            self.assertIn("first_slot.docx", stderr.getvalue())
+            self.assertIn("first_slot.md", stderr.getvalue())
+
+    def test_word_material_fills_all_duplicate_tag_controls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            material_path = root / "review_list.docx"
+            output_path = root / "output.docx"
+            template = Document()
+            append_content_control(template, "review_list")
+            append_content_control(template, "review_list")
+            template.save(template_path)
+            material = Document()
+            material.add_paragraph("same content in every control", style="Normal")
+            material.save(material_path)
+
+            fill_word(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="review_list",
+                all_matches=True,
+            )
+            output = Document(output_path)
+            controls = find_content_controls_by_tag(output, "review_list")
+            self.assertEqual(2, len(controls))
+            for control in controls:
+                self.assertIn(
+                    "same content in every control",
+                    "".join(node.text or "" for node in control.iter(qn("w:t"))),
+                )
+
+    def test_markdown_fills_all_duplicate_tag_controls(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            material_path = root / "body_slot.md"
+            output_path = root / "output.docx"
+            template = Document()
+            for style_name in ("Figure Caption", "Table Caption", "Table Text"):
+                template.styles.add_style(style_name, WD_STYLE_TYPE.PARAGRAPH)
+            append_content_control(template, "body_slot")
+            append_content_control(template, "body_slot")
+            template.save(template_path)
+            material_path.write_text("markdown in every control\n", encoding="utf-8")
+
+            from tools.word_template_inserter.profiles.generic import fill_generic
+
+            fill_generic(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="body_slot",
+                figure_caption_style="Figure Caption",
+                table_caption_style="Table Caption",
+                table_cell_style="Table Text",
+                all_matches=True,
+            )
+            output = Document(output_path)
+            controls = find_content_controls_by_tag(output, "body_slot")
+            self.assertEqual(2, len(controls))
+            for control in controls:
+                self.assertIn(
+                    "markdown in every control",
+                    "".join(node.text or "" for node in control.iter(qn("w:t"))),
+                )
+
+    def test_unified_cli_matches_materials_per_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target_a = root / "quality.docx"
+            target_b = root / "software.docx"
+            for path, tags in (
+                (target_a, ("review_list",)),
+                (target_b, ("review_list", "second_slot")),
+            ):
+                document = Document()
+                for tag in tags:
+                    append_content_control(document, tag)
+                if path == target_a:
+                    empty_control = append_content_control(document, "unused_slot")
+                    for text in empty_control.iter(qn("w:t")):
+                        text.text = ""
+                    empty_control.find(qn("w:sdtPr")).append(
+                        OxmlElement("w:showingPlcHdr")
+                    )
+                document.save(path)
+            for name, text in (
+                ("review_list.docx", "review material"),
+                ("second_slot.docx", "second material"),
+            ):
+                material = Document()
+                material.add_paragraph(text, style="Normal")
+                material.save(root / name)
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    "--target-doc", str(root / "quality"),
+                    "--target-doc", str(root / "software"),
+                    "--material-file", str(root / "review_list"),
+                    "--material-file", str(root / "second_slot"),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            reports = {
+                Path(item["target"]).name: item
+                for item in result["target_reports"]
+            }
+            self.assertEqual(["review_list"], [
+                item["tag"] for item in reports["quality.docx"]["filled"]
+            ])
+            self.assertEqual(["second_slot"], [
+                item["tag"] for item in reports["quality.docx"]["unmatched_materials"]
+            ])
+            self.assertEqual(
+                [{"tag": "unused_slot", "control_count": 1}],
+                reports["quality.docx"]["empty_tag_controls"],
+            )
+            self.assertEqual([], reports["software.docx"]["empty_tag_controls"])
+            self.assertEqual(
+                {"review_list", "second_slot"},
+                {item["tag"] for item in reports["software.docx"]["filled"]},
+            )
+            human_report = stderr.getvalue()
+            self.assertIn("quality.docx", human_report)
+            self.assertIn("插入成功 1 个", human_report)
+            self.assertIn("未找到 1 个", human_report)
+            self.assertIn("unused_slot", human_report)
+            self.assertIn("second_slot.docx", human_report)
+            self.assertIn("software.docx", human_report)
+            quality = Document(target_a)
+            self.assertIn(
+                "review material",
+                "".join(
+                    node.text or ""
+                    for node in find_content_control_by_tag(quality, "review_list").iter(qn("w:t"))
+                ),
+            )
+
+    def test_directory_mode_recursively_fills_only_matching_targets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            nested = root / "nested"
+            nested.mkdir()
+            material_path = root / "review_list.docx"
+            matching_root = root / "matching.docx"
+            matching_nested = nested / "matching_nested.docx"
+            unmatched = nested / "unmatched.docx"
+            temporary_word = root / "~$locked.docx"
+
+            for path in (matching_root, matching_nested):
+                document = Document()
+                append_content_control(document, "review_list")
+                append_content_control(document, "review_list")
+                document.save(path)
+            document = Document()
+            append_content_control(document, "other_tag")
+            document.save(unmatched)
+            material = Document()
+            material.add_paragraph("directory material", style="Normal")
+            material.save(material_path)
+            temporary_word.write_bytes(matching_root.read_bytes())
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    "--target-dir", str(root),
+                    "--material-file", str(material_path),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual("directory", result["mode"])
+            self.assertEqual(3, result["scanned_count"])
+            self.assertEqual(2, result["modified_count"])
+            self.assertEqual(1, result["unmatched_count"])
+            self.assertEqual(0, result["failed_count"])
+            self.assertEqual(2, len(result["modified_targets"]))
+            self.assertIn("matching.docx", stderr.getvalue())
+            self.assertIn("matching_nested.docx", stderr.getvalue())
+            self.assertNotIn("unmatched.docx（", stderr.getvalue())
+            for path in (matching_root, matching_nested):
+                output = Document(path)
+                controls = find_content_controls_by_tag(output, "review_list")
+                self.assertEqual(2, len(controls))
+                for control in controls:
+                    self.assertIn(
+                        "directory material",
+                        "".join(node.text or "" for node in control.iter(qn("w:t"))),
+                    )
+
+    def test_directory_mode_continues_after_single_target_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            material_path = root / "review_list.docx"
+            good = root / "good.docx"
+            bad = root / "bad.docx"
+            corrupt = root / "corrupt.docx"
+
+            document = Document()
+            append_content_control(document, "review_list")
+            document.save(good)
+            document = Document()
+            append_content_control(document, "review_list", plain_text=True)
+            document.save(bad)
+            corrupt.write_bytes(b"not a valid docx package")
+            material = Document()
+            material.add_paragraph("continue after failure", style="Normal")
+            material.save(material_path)
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    "--target-dir", str(root),
+                    "--material-file", str(material_path),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual(1, result["modified_count"])
+            self.assertEqual(2, result["failed_count"])
+            self.assertEqual(
+                {"bad.docx", "corrupt.docx"},
+                {Path(item["target"]).name for item in result["failures"]},
+            )
+            self.assertIn("good.docx", stderr.getvalue())
+
+    def test_directory_mode_accepts_markdown_material(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "markdown_target.docx"
+            material = root / "section.md"
+            document = Document()
+            for style_name in ("标题_图", "标题_表", "表格文字"):
+                document.styles.add_style(style_name, WD_STYLE_TYPE.PARAGRAPH)
+            append_content_control(document, "section")
+            document.save(target)
+            material.write_text("Directory Markdown\n\nMarkdown body\n", encoding="utf-8")
+
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    "--target-dir", str(root),
+                    "--material-file", str(material),
+                ])
+
+            self.assertEqual(0, exit_code)
+            output = Document(target)
+            text = "".join(
+                node.text or ""
+                for node in find_content_control_by_tag(output, "section").iter(qn("w:t"))
+            )
+            self.assertIn("Directory Markdown", text)
+            self.assertIn("Markdown body", text)
+
+    def test_directory_mode_reports_empty_scan_without_modifying_material(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            material = root / "review_list.docx"
+            document = Document()
+            document.add_paragraph("material only")
+            document.save(material)
+
+            stdout = StringIO()
+            stderr = StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                exit_code = main([
+                    "fill",
+                    "--target-dir", str(root),
+                    "--material-file", str(material),
+                ])
+
+            self.assertEqual(0, exit_code)
+            result = json.loads(stdout.getvalue())
+            self.assertEqual(0, result["scanned_count"])
+            self.assertEqual(0, result["modified_count"])
+            self.assertIn("实际修改：0 个", stderr.getvalue())
+
+    def test_fill_service_preview_and_execute_use_structured_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.docx"
+            unmatched = root / "unmatched.docx"
+            material = root / "review_list.docx"
+            document = Document()
+            append_content_control(document, "review_list")
+            append_content_control(document, "review_list")
+            document.save(target)
+            document = Document()
+            append_content_control(document, "other_tag")
+            document.save(unmatched)
+            source = Document()
+            source.add_paragraph("service result")
+            source.save(material)
+
+            request = FillRequest(
+                mode="directory",
+                target_dir=root,
+                materials=[material],
+            )
+            preview = preview_fill(request)
+            self.assertEqual(2, preview.scanned_count)
+            self.assertEqual(1, len(preview.matched_targets))
+            self.assertEqual(1, len(preview.unmatched_targets))
+            result = execute_fill(request, preview=preview)
+            self.assertFalse(result.cancelled)
+            self.assertEqual(1, len(result.modified_targets))
+            self.assertEqual(1, len(result.unmatched_targets))
+            controls = find_content_controls_by_tag(Document(target), "review_list")
+            self.assertEqual(2, len(controls))
+            for control in controls:
+                self.assertIn(
+                    "service result",
+                    "".join(node.text or "" for node in control.iter(qn("w:t"))),
+                )
+
+    def test_fill_service_honors_cancellation_before_next_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.docx"
+            material = root / "slot.docx"
+            document = Document()
+            append_content_control(document, "slot")
+            document.save(target)
+            source = Document()
+            source.add_paragraph("cancelled")
+            source.save(material)
+
+            from threading import Event
+
+            cancel = Event()
+            cancel.set()
+            result = execute_fill(
+                FillRequest(mode="single", target_docs=[target], materials=[material]),
+                cancel_event=cancel,
+            )
+            self.assertTrue(result.cancelled)
+            self.assertEqual([], result.modified_targets)
+
+    def test_directory_mode_output_dir_preserves_relative_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            nested = root / "nested"
+            nested.mkdir()
+            output_dir = root / "outputs"
+            material_path = root / "review_list.docx"
+            target = nested / "target.docx"
+            document = Document()
+            append_content_control(document, "review_list")
+            document.save(target)
+            material = Document()
+            material.add_paragraph("separate output", style="Normal")
+            material.save(material_path)
+
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    "--target-dir", str(root),
+                    "--material-file", str(material_path),
+                    "--output-dir", str(output_dir),
+                ])
+
+            self.assertEqual(0, exit_code)
+            output_path = output_dir / "nested" / "target_填充.docx"
+            self.assertTrue(output_path.is_file())
+            self.assertIn(
+                "separate output",
+                "".join(
+                    node.text or ""
+                    for node in find_content_control_by_tag(Document(output_path), "review_list").iter(qn("w:t"))
+                ),
+            )
+
+    def test_unified_cli_leaves_target_unchanged_when_no_material_matches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.docx"
+            template = Document()
+            append_content_control(template, "other_tag")
+            template.save(target)
+            material = Document()
+            material.add_paragraph("must not be inserted", style="Normal")
+            material.save(root / "missing_tag.docx")
+
+            before = target.read_bytes()
+            stdout = StringIO()
+            with redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    "--target-doc", str(root / "target"),
+                    "--material-file", str(root / "missing_tag"),
+                ])
+
+            self.assertEqual(0, exit_code)
+            self.assertEqual(before, target.read_bytes())
+            result = json.loads(stdout.getvalue())
+            self.assertEqual([], result["jobs"])
+            self.assertEqual(1, len(result["target_reports"][0]["unmatched_materials"]))
+
+    def test_unified_cli_prints_readable_report_in_terminal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.docx"
+            material = root / "slot.docx"
+            template = Document()
+            append_content_control(template, "slot")
+            template.save(target)
+            source = Document()
+            source.add_paragraph("terminal report")
+            source.save(material)
+
+            stdout = StringIO()
+            with patch.object(stdout, "isatty", return_value=True), redirect_stdout(stdout):
+                exit_code = main([
+                    "fill",
+                    "--target-doc", str(target),
+                    "--material-file", str(material),
+                ])
+
+            self.assertEqual(0, exit_code)
+            output = stdout.getvalue()
+            self.assertIn("插入成功 1 个", output)
+            self.assertIn("slot ← slot.docx", output)
+            self.assertNotIn('"jobs"', output)
 
     def test_legacy_requirements_markdown_path_is_disabled(self):
         with self.assertRaisesRegex(RuntimeError, "已停用"):

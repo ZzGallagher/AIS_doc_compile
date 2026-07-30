@@ -5,7 +5,7 @@
 1. 人工 Word 材料（`.docx`）：纯文字或纯表格，直接复制到目标 Tag 控件。
 2. LLM Markdown 材料（`.md` / `.markdown`）：解析受控结构，映射为目标模板样式后写入目标 Tag 控件。
 
-两类材料都要求目标 Tag 恰好出现一次，并且属于可容纳块级内容的富文本区域控件。
+两类材料都要求目标 Tag 至少出现一次，并且每个同名控件都属于可容纳块级内容的富文本区域控件；批量模式会填充全部同名控件。
 填充后保留内容控件、Tag 和 SDT 外壳。统一入口省略输出参数时，默认原地替换目标 DOCX；
 需要保留原文件时，请使用第三个输出路径或 `--output-dir`。目标被 Word/WPS 占用时会弹出重试/取消提示，
 关闭占用程序后点击“重试”即可继续覆盖。
@@ -20,15 +20,20 @@
 - `rendering.py`：共享的段落和图片辅助函数。
 - `profiles/generic.py`：Markdown 标题、正文、图片、图题、表题和基础表格的样式映射。
 - `cli.py`：统一命令行入口和旧 Markdown 脚本的兼容入口。
+- `service.py`：提供 GUI 使用的结构化预览、执行、进度和取消接口。
+- `gui.py`：Tkinter 可视化入口，覆盖单文件、批量和目录模式。
 
 ## 统一入口
 
 默认情况下直接替换每个目标 DOCX。需要保留原文件时，请使用 `--output-dir` 或显式输出路径。
 目标文件被 Word/WPS 占用时会弹出重试/取消提示；关闭文件后点击“重试”即可继续覆盖。
 
-统一 `fill` 默认支持批量模式：每个目标文件都会依次填入全部内容文件。内容文件默认按“文件名（不含扩展名）= Tag”匹配，例如
-`reference_standards.docx` 填入 `reference_standards`。如果文件名不是 Tag，可以按材料顺序重复指定
-`--target-tag`。单目标、单材料仍可使用原来的位置参数。
+统一 `fill` 默认支持批量模式：每个目标文件分别按 Tag 交集填充。内容文件默认按“文件名（不含扩展名）= Tag”匹配，例如
+`reference_standards.docx` 填入 `reference_standards`；目标文档不存在该 Tag 时只跳过该材料，不影响同批次其他目标继续执行。
+同一目标文档中重复出现的 Tag 会填充全部同名富文本控件。批量 JSON 的 `target_reports` 和屏幕摘要会分别列出每个目标已填充材料、控件数量及未匹配材料；屏幕摘要还会列出填充后仍为空的 Tag 控件。
+屏幕摘要按目标文档分段输出“插入成功”“未找到”“仍为空的 Tag 控件”，每项均列出名称。直接在终端运行时默认显示该摘要；将输出重定向或通过管道交给脚本时，标准输出保留 JSON，便于机器读取。
+批量 JSON 的每个 `target_reports` 项还包含 `empty_tag_controls`，其中记录填充完成后仍为空的 Tag 及控件数量。
+显式指定 `--target-tag` 时，顺序与内容文件一一对应；显式 Tag 在某个目标中不存在时同样跳过。单目标、单材料仍可使用原来的位置参数。
 
 批量填充两个目标文件和两个 Tag 对应的材料：
 
@@ -53,6 +58,35 @@ python -m tools.word_template_inserter fill `
 
 批量模式默认原地更新每个目标文件；需要生成独立文件时可用 `--output-dir` 指定目录。
 显式输出路径默认不覆盖已有文件，只有明确传入 `--overwrite` 才会覆盖。
+
+如果只记得某个材料文件、但不确定哪些文档包含对应 Tag，可以使用目录模式：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  --target-dir ".\config" `
+  --material-file ".\config\review_list.docx"
+```
+
+目录模式会递归扫描目录及子目录中的 `.docx` 文件，排除材料文件本身和 `~$` 开头的 Word 临时文件，默认原地替换所有包含该 Tag 的文档。
+终端只列出实际修改的文档并汇总扫描、未匹配和失败数量；单个文档失败不会阻止其他文档继续处理。使用 `--output-dir` 时会保留目标相对目录结构。
+
+## 可视化入口与 EXE
+
+开发环境可直接启动 Tkinter 界面：
+
+```powershell
+python -m tools.word_template_inserter.gui
+```
+
+界面支持三种填充模式、执行前预览、确认后填充、后台进度、取消任务和结果列表。默认原地替换；勾选输出目录后生成独立副本。
+
+如果当前 Python 环境已安装 PyInstaller，可构建单文件 Windows EXE：
+
+```powershell
+PowerShell -ExecutionPolicy Bypass -File .\scripts\build_word_template_inserter.ps1
+```
+
+生成文件为 `dist\Word_Template_Inserter.exe`。CLI 入口仍保持不变。
 
 ### 人工 Word 材料
 
@@ -157,6 +191,19 @@ python -m tools.word_template_inserter fill `
 纯文字或纯表格 DOCX，再走 Word 材料直拷路径，不得转换成第三种 Markdown 方言。
 
 `tools/fill_markdown_content_control.py` 继续兼容既有 Markdown 命令。
+
+### 文件名省略扩展名与重名处理
+
+目标文件和内容材料的扩展名可以省略。工具会分别尝试补全目标 Word 的 `.docx`，以及材料的 `.docx`、`.md` 或 `.markdown`。例如：
+
+```powershell
+python -m tools.word_template_inserter fill `
+  ".\模板A" `
+  ".\body_slot" `
+  --target-tag body_slot
+```
+
+如果省略扩展名后匹配到多个文件，或同一批次中出现去掉扩展名后相同的文件名，工具会跳过该文件，不影响其他可唯一确定的文件继续执行；命令结束时会打印跳过清单，批量 JSON 结果也会包含 `skipped_duplicates`。
 
 ## 扩展边界
 

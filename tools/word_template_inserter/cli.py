@@ -17,6 +17,8 @@ from .word import fill_word
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT_DIRECTORY = PROJECT_ROOT / "output"
+TARGET_SUFFIXES = (".docx",)
+MATERIAL_SUFFIXES = (".docx", ".md", ".markdown")
 
 
 def _positive_float(value: str) -> float:
@@ -102,6 +104,10 @@ def build_unified_parser() -> argparse.ArgumentParser:
         help="目标 Word 文档；可重复指定",
     )
     fill_parser.add_argument(
+        "--target-dir", type=Path,
+        help="递归扫描目标目录中的所有 .docx 文件；不能与 --target-doc 或位置参数混用",
+    )
+    fill_parser.add_argument(
         "--material-file", dest="material_files", action="append", type=Path,
         help="内容材料文件；可重复指定",
     )
@@ -166,8 +172,16 @@ def _resolved_paths(
     *,
     overwrite: bool,
 ) -> tuple[Path, Path, Path]:
-    input_docx = input_docx.resolve()
-    material_path = material_path.resolve()
+    resolved_targets, skipped_targets = _resolve_input_files(
+        parser, [input_docx], kind="输入 Word", suffixes=TARGET_SUFFIXES
+    )
+    resolved_materials, skipped_materials = _resolve_input_files(
+        parser, [material_path], kind="内容材料", suffixes=MATERIAL_SUFFIXES
+    )
+    if skipped_targets or skipped_materials:
+        parser.error("输入文件省略格式后缀后匹配到多个文件，无法确定唯一文件")
+    input_docx = resolved_targets[0]
+    material_path = resolved_materials[0]
     output_docx = (
         output_docx.resolve()
         if output_docx is not None
@@ -189,7 +203,15 @@ def _resolved_paths(
     return input_docx, material_path, output_docx
 
 
-def _run_generic(args, *, input_docx: Path, material: Path, output_docx: Path, target_tag: str) -> dict:
+def _run_generic(
+    args,
+    *,
+    input_docx: Path,
+    material: Path,
+    output_docx: Path,
+    target_tag: str,
+    all_matches: bool = False,
+) -> dict:
     summary = fill_generic(
         input_docx,
         material,
@@ -204,16 +226,26 @@ def _run_generic(args, *, input_docx: Path, material: Path, output_docx: Path, t
         max_image_width_percent=args.max_image_width_percent,
         max_image_height_inches=args.max_image_height_inches,
         keep_leading_heading=args.keep_leading_heading,
+        all_matches=all_matches,
     )
     return summary.to_dict()
 
 
-def _run_word(args, *, input_docx: Path, material: Path, output_docx: Path, target_tag: str) -> dict:
+def _run_word(
+    args,
+    *,
+    input_docx: Path,
+    material: Path,
+    output_docx: Path,
+    target_tag: str,
+    all_matches: bool = False,
+) -> dict:
     summary = fill_word(
         input_docx,
         material,
         output_docx,
         target_tag=target_tag,
+        all_matches=all_matches,
     )
     return summary.to_dict()
 
@@ -242,6 +274,115 @@ def _material_type(parser: argparse.ArgumentParser, args, material: Path) -> str
     return requested
 
 
+def _resolve_input_files(
+    parser: argparse.ArgumentParser,
+    inputs: list[Path],
+    *,
+    kind: str,
+    suffixes: tuple[str, ...],
+) -> tuple[list[Path], list[dict]]:
+    """Resolve optional input suffixes and skip ambiguous basename matches."""
+    resolved: list[Path] = []
+    resolved_indices: list[tuple[Path, int]] = []
+    skipped: list[dict] = []
+    for input_index, supplied in enumerate(inputs):
+        supplied = Path(supplied)
+        suffix = supplied.suffix.lower()
+        if suffix in suffixes:
+            if not supplied.is_file():
+                parser.error(f"{kind} 文件不存在：{supplied.resolve()}")
+            resolved_path = supplied.resolve()
+            resolved.append(resolved_path)
+            resolved_indices.append((resolved_path, input_index))
+            continue
+
+        # A filename may contain dots in its stem (for example an RSC1
+        # document identifier).  Only a recognized suffix is treated as an
+        # explicit extension; otherwise append supported suffixes to the
+        # complete supplied name.
+        if suffix and supplied.is_file():
+            parser.error(
+                f"{kind} 文件格式不受支持：{supplied}；"
+                f"支持格式为 {', '.join(suffixes)}"
+            )
+
+        candidates = [
+            Path(f"{supplied}{candidate_suffix}")
+            for candidate_suffix in suffixes
+            if Path(f"{supplied}{candidate_suffix}").is_file()
+        ]
+        if not candidates:
+            parser.error(
+                f"{kind} 文件不存在：{supplied}；"
+                f"已尝试补全 {', '.join(suffixes)}"
+            )
+        if len(candidates) > 1:
+            skipped.append(
+                {
+                    "kind": kind,
+                    "stem": supplied.name,
+                    "input_indices": [input_index],
+                    "files": [str(path.resolve()) for path in candidates],
+                    "reason": "省略格式后缀后匹配到多个文件",
+                }
+            )
+            continue
+        resolved_path = candidates[0].resolve()
+        resolved.append(resolved_path)
+        resolved_indices.append((resolved_path, input_index))
+
+    groups: dict[str, list[Path]] = {}
+    for path in resolved:
+        groups.setdefault(path.stem.casefold(), []).append(path)
+    duplicate_groups = {
+        stem: paths for stem, paths in groups.items() if len(paths) > 1
+    }
+    if duplicate_groups:
+        duplicate_paths = {
+            path
+            for paths in duplicate_groups.values()
+            for path in paths
+        }
+        for stem, paths in duplicate_groups.items():
+            duplicate_indices = [
+                input_index
+                for path, input_index in resolved_indices
+                if path in paths
+            ]
+            skipped.append(
+                {
+                    "kind": kind,
+                    "stem": stem,
+                    "input_indices": duplicate_indices,
+                    "files": [str(path) for path in paths],
+                    "reason": "文件名去掉格式后缀后重复",
+                }
+            )
+        resolved = [path for path in resolved if path not in duplicate_paths]
+    return resolved, skipped
+
+
+def _discover_directory_targets(
+    target_dir: Path,
+    material: Path,
+) -> list[Path]:
+    """Recursively discover usable Word targets below ``target_dir``."""
+    resolved_material = material.resolve()
+    targets = []
+    for candidate in target_dir.rglob("*"):
+        if not candidate.is_file():
+            continue
+        if candidate.name.startswith("~$"):
+            continue
+        if candidate.suffix.lower() != ".docx":
+            continue
+        resolved = candidate.resolve()
+        if resolved == resolved_material:
+            continue
+        targets.append(resolved)
+    return sorted(set(targets), key=lambda path: str(path).casefold())
+
+
 def _content_control_tag_counts(path: Path) -> dict[str, int]:
     """Read non-empty content-control Tag counts from a target document."""
     document = Document(path)
@@ -259,10 +400,59 @@ def _content_control_tags(path: Path) -> list[str]:
     return list(_content_control_tag_counts(path))
 
 
-def _batch_inputs(parser: argparse.ArgumentParser, args) -> tuple[list[Path], list[Path], Path | None]:
+def _empty_content_control_tag_counts(path: Path) -> dict[str, int]:
+    """Return tagged content controls that contain no visible content.
+
+    A control with an empty paragraph is considered empty.  Tables, drawings,
+    and other block content count as content even when they contain no text.
+    The result is grouped by Tag so duplicate empty controls are visible in the
+    report without losing their count.
+    """
+    document = Document(path)
+    counts: dict[str, int] = {}
+    content_blocks = {
+        qn("w:tbl"),
+        qn("w:drawing"),
+        qn("w:pict"),
+        qn("w:object"),
+        qn("w:txbxContent"),
+    }
+    for sdt in document._element.iter(qn("w:sdt")):
+        properties = sdt.find(qn("w:sdtPr"))
+        tag = properties.find(qn("w:tag")) if properties is not None else None
+        value = tag.get(qn("w:val"), "") if tag is not None else ""
+        if not value:
+            continue
+        content = sdt.find(qn("w:sdtContent"))
+        if content is None:
+            continue
+        showing_placeholder = (
+            properties.find(qn("w:showingPlcHdr"))
+            if properties is not None
+            else None
+        )
+        visible_text = "".join(
+            node.text or "" for node in content.iter(qn("w:t"))
+        ).strip()
+        has_block_content = any(node.tag in content_blocks for node in content.iter())
+        if showing_placeholder is not None or (not visible_text and not has_block_content):
+            counts[value] = counts.get(value, 0) + 1
+    return counts
+
+
+def _batch_inputs(
+    parser: argparse.ArgumentParser,
+    args,
+) -> tuple[list[Path], list[Path], Path | None, Path | None]:
     option_targets = args.target_docs or []
     option_materials = args.material_files or []
     positional = [value for value in (args.input_docx, args.material) if value is not None]
+    if args.target_dir is not None:
+        if option_targets or positional or args.output_docx is not None:
+            parser.error("目录模式请使用 --target-dir/--material-file，不要与其他目标参数混用")
+        if len(option_materials) != 1:
+            parser.error("目录模式必须且只能指定一个 --material-file")
+        return [], option_materials, None, args.target_dir
     if option_targets or option_materials:
         if positional or args.output_docx is not None:
             parser.error("批量模式请使用 --target-doc/--material-file，不要与位置参数混用")
@@ -279,7 +469,7 @@ def _batch_inputs(parser: argparse.ArgumentParser, args) -> tuple[list[Path], li
         parser.error("未指定目标 Word 文件")
     if not materials:
         parser.error("未指定内容材料文件")
-    return targets, materials, explicit_output
+    return targets, materials, explicit_output, None
 
 
 def _material_tags(
@@ -295,12 +485,6 @@ def _material_tags(
             parser.error("--target-tag 的数量必须与内容文件数量一致")
         return requested
     inferred = [material.stem for material in materials]
-    # A single material is convenient for templates whose only Tag has a
-    # different name; otherwise the material filename is the stable mapping.
-    if len(materials) == 1:
-        common = set(_content_control_tags(targets[0]))
-        if inferred[0] not in common and len(common) == 1:
-            return [next(iter(common))]
     if len(set(inferred)) != len(inferred):
         parser.error("内容文件名去掉扩展名后必须唯一，才能自动映射 Tag")
     return inferred
@@ -327,20 +511,34 @@ def _output_paths(
     explicit_output: Path | None,
     output_dir: Path | None,
     overwrite: bool,
+    base_dir: Path | None = None,
 ) -> tuple[list[Path], bool]:
     in_place = explicit_output is None and output_dir is None
     if explicit_output is not None and len(targets) != 1:
         parser.error("多个目标文件不能使用单个位置输出路径，请使用 --output-dir")
     resolved_targets = [target.resolve() for target in targets]
     directory = (output_dir or DEFAULT_OUTPUT_DIRECTORY).resolve()
-    outputs = [
-        target
-        if in_place
-        else explicit_output.resolve()
-        if explicit_output is not None
-        else directory / f"{target.stem}_填充{target.suffix}"
-        for target in resolved_targets
-    ]
+    outputs = []
+    resolved_base_dir = base_dir.resolve() if base_dir is not None else None
+    for target in resolved_targets:
+        if in_place:
+            outputs.append(target)
+        elif explicit_output is not None:
+            outputs.append(explicit_output.resolve())
+        elif resolved_base_dir is not None:
+            try:
+                relative = target.relative_to(resolved_base_dir)
+            except ValueError as exc:
+                raise ValueError(
+                    f"目标文件不在扫描目录内，无法生成相对输出路径：{target}"
+                ) from exc
+            outputs.append(
+                directory
+                / relative.parent
+                / f"{target.stem}_填充{target.suffix}"
+            )
+        else:
+            outputs.append(directory / f"{target.stem}_填充{target.suffix}")
     if len(set(outputs)) != len(outputs):
         parser.error("多个目标文件生成了相同的输出路径，请使用不同的目标文件名或 --output-dir")
     if not in_place and any(output in resolved_targets for output in outputs):
@@ -375,13 +573,262 @@ def _replace_in_place_with_retry(source: Path, target: Path) -> None:
                 raise RuntimeError(f"用户取消覆盖被占用的文件：{target}") from exc
 
 
+def _print_target_reports(
+    target_reports: list[dict],
+    *,
+    stream=None,
+) -> None:
+    """Print the per-target report in a form suitable for a terminal."""
+    if stream is None:
+        stream = sys.stderr
+    for report in target_reports:
+        filled = report["filled"]
+        unmatched = report["unmatched_materials"]
+        empty_controls = report.get("empty_tag_controls", [])
+        empty_control_total = sum(
+            item["control_count"] for item in empty_controls
+        )
+        print(report["target"], file=stream)
+        print(f"插入成功 {len(filled)} 个：", file=stream)
+        if filled:
+            for item in filled:
+                print(
+                    f"  - {item['tag']} ← {Path(item['material']).name}"
+                    f"（{item['control_count']} 个控件）",
+                    file=stream,
+                )
+        else:
+            print("  - 无", file=stream)
+        print(f"未找到 {len(unmatched)} 个：", file=stream)
+        if unmatched:
+            for item in unmatched:
+                print(
+                    f"  - {item['tag']} ← {Path(item['material']).name}",
+                    file=stream,
+                )
+        else:
+            print("  - 无", file=stream)
+        print(
+            f"仍为空的 Tag 控件 {empty_control_total} 个，涉及 {len(empty_controls)} 个 Tag：",
+            file=stream,
+        )
+        if empty_controls:
+            for item in empty_controls:
+                print(
+                    f"  - {item['tag']}（{item['control_count']} 个控件）",
+                    file=stream,
+                )
+        else:
+            print("  - 无", file=stream)
+        print("---", file=stream)
+
+
+def _print_directory_report(summary: dict, *, stream=None) -> None:
+    """Print the concise report for recursive directory mode."""
+    if stream is None:
+        stream = sys.stderr
+    print(f"材料：{Path(summary['material']).name}", file=stream)
+    print(f"Tag：{summary['tag']}", file=stream)
+    print(f"扫描目标文件：{summary['scanned_count']} 个", file=stream)
+    print(f"实际修改：{summary['modified_count']} 个", file=stream)
+    if summary["modified_targets"]:
+        target_dir = Path(summary["target_dir"])
+        for item in summary["modified_targets"]:
+            target = Path(item["target"])
+            try:
+                display = str(target.relative_to(target_dir))
+            except ValueError:
+                display = str(target)
+            print(
+                f"  - {display}（{item['control_count']} 个控件）",
+                file=stream,
+            )
+    else:
+        print("  - 无", file=stream)
+    print(f"未匹配：{summary['unmatched_count']} 个", file=stream)
+    print(f"处理失败：{summary['failed_count']} 个", file=stream)
+    print("---", file=stream)
+
+
+def _run_directory_fill(
+    parser: argparse.ArgumentParser,
+    args,
+    *,
+    target_dir: Path,
+    materials: list[Path],
+) -> int:
+    """Fill every recursively discovered target containing one material Tag."""
+    target_dir = target_dir.resolve()
+    if not target_dir.is_dir():
+        parser.error(f"目标目录不存在：{target_dir}")
+    if len(materials) != 1:
+        parser.error("目录模式必须且只能指定一个内容材料文件")
+    material = materials[0]
+    if not material.is_file():
+        parser.error(f"内容材料不存在：{material}")
+    if args.target_tag and len(args.target_tag) != 1:
+        parser.error("目录模式只能指定一个 --target-tag")
+    tag = args.target_tag[0] if args.target_tag else material.stem
+    targets = _discover_directory_targets(target_dir, material)
+    outputs, in_place = _output_paths(
+        parser,
+        targets,
+        explicit_output=None,
+        output_dir=args.output_dir,
+        overwrite=args.overwrite,
+        base_dir=target_dir,
+    )
+    material_type = _material_type(parser, args, material)
+    modified_targets: list[dict] = []
+    failures: list[dict] = []
+    jobs: list[dict] = []
+    unmatched_count = 0
+
+    for target_index, (target, output) in enumerate(zip(targets, outputs)):
+        try:
+            tag_counts = _content_control_tag_counts(target)
+            control_count = tag_counts.get(tag, 0)
+            if not control_count:
+                unmatched_count += 1
+                continue
+            with tempfile.TemporaryDirectory(
+                prefix="word-template-inserter-",
+                dir=target.parent,
+            ) as temporary:
+                temporary_path = Path(temporary) / f"target-{target_index}.docx"
+                next_path = output if not in_place else temporary_path
+                if material_type == "markdown":
+                    result = _run_generic(
+                        args,
+                        input_docx=target,
+                        material=material,
+                        output_docx=next_path,
+                        target_tag=tag,
+                        all_matches=control_count > 1,
+                    )
+                else:
+                    result = _run_word(
+                        args,
+                        input_docx=target,
+                        material=material,
+                        output_docx=next_path,
+                        target_tag=tag,
+                        all_matches=control_count > 1,
+                    )
+                if in_place:
+                    _replace_in_place_with_retry(next_path, target)
+            result["output"] = str(output)
+            result["material"] = str(material)
+            result["control_count"] = control_count
+            jobs.append(result)
+            modified_targets.append(
+                {
+                    "target": str(target),
+                    "output": str(output),
+                    "material": str(material),
+                    "tag": tag,
+                    "control_count": control_count,
+                }
+            )
+        except Exception as exc:
+            failures.append({
+                "target": str(target),
+                "reason": str(exc),
+                "error_type": type(exc).__name__,
+            })
+
+    summary = {
+        "mode": "directory",
+        "material": str(material),
+        "target_dir": str(target_dir),
+        "tag": tag,
+        "scanned_count": len(targets),
+        "modified_count": len(modified_targets),
+        "unmatched_count": unmatched_count,
+        "failed_count": len(failures),
+        "modified_targets": modified_targets,
+        "failures": failures,
+        "jobs": jobs,
+    }
+    interactive = sys.stdout.isatty()
+    report_stream = sys.stdout if interactive else sys.stderr
+    if not interactive:
+        print(json.dumps(summary, ensure_ascii=False))
+    _print_directory_report(summary, stream=report_stream)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_unified_parser()
     args = parser.parse_args(argv)
     try:
-        targets, materials, explicit_output = _batch_inputs(parser, args)
-        targets = [target.resolve() for target in targets]
-        materials = [material.resolve() for material in materials]
+        target_inputs, material_inputs, explicit_output, target_dir = _batch_inputs(
+            parser, args
+        )
+        if target_dir is not None:
+            materials, skipped_materials = _resolve_input_files(
+                parser, material_inputs, kind="内容材料", suffixes=MATERIAL_SUFFIXES
+            )
+            if skipped_materials or not materials:
+                parser.error("目录模式的内容材料必须能唯一确定")
+            return _run_directory_fill(
+                parser,
+                args,
+                target_dir=target_dir,
+                materials=materials,
+            )
+        targets, skipped_targets = _resolve_input_files(
+            parser, target_inputs, kind="目标 Word", suffixes=TARGET_SUFFIXES
+        )
+        materials, skipped_materials = _resolve_input_files(
+            parser, material_inputs, kind="内容材料", suffixes=MATERIAL_SUFFIXES
+        )
+        skipped_duplicates = skipped_targets + skipped_materials
+        requested_tags = args.target_tag
+        skipped_material_indices = {
+            index
+            for item in skipped_materials
+            for index in item.get("input_indices", [item.get("input_index")])
+            if index is not None
+        }
+        if requested_tags and skipped_material_indices:
+            requested_tags = [
+                tag
+                for index, tag in enumerate(requested_tags)
+                if index not in skipped_material_indices
+            ]
+        if not targets or not materials:
+            target_reports = [
+                {
+                    "target": str(target),
+                    "output": None,
+                    "filled": [],
+                    "unmatched_materials": [],
+                    "empty_tag_controls": [
+                        {"tag": tag, "control_count": count}
+                        for tag, count in _empty_content_control_tag_counts(target).items()
+                    ],
+                }
+                for target in targets
+            ]
+            summary = {
+                "targets": len(targets),
+                "materials": len(materials),
+                "jobs": [],
+                "outputs": [],
+                "skipped_duplicates": skipped_duplicates,
+                "target_reports": target_reports,
+            }
+            report_stream = sys.stdout if sys.stdout.isatty() else sys.stderr
+            if not sys.stdout.isatty():
+                print(json.dumps(summary, ensure_ascii=False))
+            for item in skipped_duplicates:
+                print(
+                    f"跳过重名文件（{item['reason']}）：{', '.join(item['files'])}",
+                    file=report_stream,
+                )
+            _print_target_reports(target_reports, stream=report_stream)
+            return 0
         for material in materials:
             if not material.is_file():
                 parser.error(f"内容材料不存在：{material}")
@@ -389,8 +836,7 @@ def main(argv: list[str] | None = None) -> int:
             for material in materials:
                 if target == material:
                     parser.error("目标 Word 文档与内容材料必须是不同文件")
-        tags = _material_tags(parser, targets, materials, args.target_tag)
-        _validate_batch_tags(parser, targets, tags)
+        tags = _material_tags(parser, targets, materials, requested_tags)
         outputs, in_place = _output_paths(
             parser,
             targets,
@@ -400,18 +846,49 @@ def main(argv: list[str] | None = None) -> int:
         )
 
         jobs: list[dict] = []
+        target_reports: list[dict] = []
         for target_index, (target, output) in enumerate(zip(targets, outputs)):
-            # Keep temporary files beside the target.  In-place replacement
-            # then remains atomic even when the project is on a different
-            # drive from the system temporary directory.
+            tag_counts = _content_control_tag_counts(target)
+            matched_materials = []
+            unmatched_materials = []
+            for material, tag in zip(materials, tags):
+                control_count = tag_counts.get(tag, 0)
+                if control_count:
+                    matched_materials.append((material, tag, control_count))
+                else:
+                    unmatched_materials.append({
+                        "material": str(material),
+                        "tag": tag,
+                        "reason": "target_tag_not_found",
+                    })
+
+            report = {
+                "target": str(target),
+                "output": str(output) if matched_materials or in_place else None,
+                "filled": [],
+                "unmatched_materials": unmatched_materials,
+                "empty_tag_controls": [],
+            }
+            if not matched_materials:
+                report["empty_tag_controls"] = [
+                    {"tag": tag, "control_count": count}
+                    for tag, count in _empty_content_control_tag_counts(target).items()
+                ]
+                target_reports.append(report)
+                continue
+
+            # Keep temporary files beside the target. In-place replacement
+            # then remains atomic even when the project is on another drive.
             with tempfile.TemporaryDirectory(
                 prefix="word-template-inserter-",
                 dir=target.parent,
             ) as temporary:
                 temporary_root = Path(temporary)
                 current = target
-                for material_index, (material, tag) in enumerate(zip(materials, tags)):
-                    final_step = material_index == len(materials) - 1
+                for material_index, (material, tag, control_count) in enumerate(
+                    matched_materials
+                ):
+                    final_step = material_index == len(matched_materials) - 1
                     next_path = output if final_step and not in_place else (
                         temporary_root / f"target-{target_index}-{material_index}.docx"
                     )
@@ -423,6 +900,7 @@ def main(argv: list[str] | None = None) -> int:
                             material=material,
                             output_docx=next_path,
                             target_tag=tag,
+                            all_matches=control_count > 1,
                         )
                     else:
                         result = _run_word(
@@ -431,23 +909,46 @@ def main(argv: list[str] | None = None) -> int:
                             material=material,
                             output_docx=next_path,
                             target_tag=tag,
+                            all_matches=control_count > 1,
                         )
-                    # Intermediate chaining files are temporary implementation
-                    # details; report the stable final output path to callers.
                     result["output"] = str(output)
+                    result["material"] = str(material)
+                    result["control_count"] = control_count
                     current = next_path
                     jobs.append(result)
+                    report["filled"].append({
+                        "material": str(material),
+                        "tag": tag,
+                        "control_count": control_count,
+                    })
                 if in_place:
                     _replace_in_place_with_retry(current, target)
-        if len(targets) == 1 and len(materials) == 1:
-            print(json.dumps(jobs[0], ensure_ascii=False))
-        else:
-            print(json.dumps({
-                "targets": len(targets),
-                "materials": len(materials),
-                "jobs": jobs,
-                "outputs": [str(output) for output in outputs],
-            }, ensure_ascii=False))
+            audit_path = target if in_place else output
+            report["empty_tag_controls"] = [
+                {"tag": tag, "control_count": count}
+                for tag, count in _empty_content_control_tag_counts(audit_path).items()
+            ]
+            target_reports.append(report)
+        interactive = sys.stdout.isatty()
+        report_stream = sys.stdout if interactive else sys.stderr
+        if not interactive:
+            if len(targets) == 1 and len(materials) == 1 and not skipped_duplicates and len(jobs) == 1:
+                print(json.dumps(jobs[0], ensure_ascii=False))
+            else:
+                print(json.dumps({
+                    "targets": len(targets),
+                    "materials": len(materials),
+                    "jobs": jobs,
+                    "outputs": [str(output) for output in outputs],
+                    "skipped_duplicates": skipped_duplicates,
+                    "target_reports": target_reports,
+                }, ensure_ascii=False))
+        _print_target_reports(target_reports, stream=report_stream)
+        for item in skipped_duplicates:
+            print(
+                f"跳过重名文件（{item['reason']}）：{', '.join(item['files'])}",
+                file=report_stream,
+            )
         return 0
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)

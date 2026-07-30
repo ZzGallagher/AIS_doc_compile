@@ -22,6 +22,23 @@ _NON_RICH_TEXT_CONTROL_TYPES = {
 }
 
 
+def find_content_controls_by_tag(
+    document: DocumentObject,
+    target_tag: str,
+) -> list:
+    """Return every content control with an exact Tag match."""
+    matches = []
+    for content_control in document._element.iter(qn("w:sdt")):
+        properties = content_control.find(qn("w:sdtPr"))
+        tag_element = (
+            properties.find(qn("w:tag")) if properties is not None else None
+        )
+        tag = tag_element.get(qn("w:val"), "") if tag_element is not None else ""
+        if tag == target_tag:
+            matches.append(content_control)
+    return matches
+
+
 def find_content_control_by_tag(
     document: DocumentObject,
     target_tag: str,

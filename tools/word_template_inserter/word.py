@@ -13,6 +13,7 @@ from lxml import etree
 
 from .controls import (
     ensure_rich_text_content_control,
+    find_content_controls_by_tag,
     find_content_control_by_tag,
     paragraph_text,
     replace_content_control_contents,
@@ -662,16 +663,75 @@ def audit_word_output(
         raise RuntimeError("Word 材料复制后仍残留书签标记")
 
 
+def audit_word_output_multiple(
+    output_path: Path,
+    target_tag: str,
+    expected_elements: list,
+    material_kind: str,
+    expected_control_count: int,
+) -> None:
+    """Audit copied Word material in every matching content control."""
+    document = Document(output_path)
+    controls = find_content_controls_by_tag(document, target_tag)
+    if len(controls) != expected_control_count:
+        raise RuntimeError(
+            f"Tag {target_tag!r} output count mismatch: expected "
+            f"{expected_control_count}, actual {len(controls)}"
+        )
+    expected_tag = qn("w:p") if material_kind == "text" else qn("w:tbl")
+    for control in controls:
+        ensure_rich_text_content_control(control, target_tag)
+        content = control.find(qn("w:sdtContent"))
+        if content is None:
+            raise RuntimeError(f"Content control {target_tag!r} lacks w:sdtContent")
+        actual = [
+            child for child in content
+            if child.tag in {qn("w:p"), qn("w:tbl")}
+        ]
+        if len(actual) != len(expected_elements):
+            raise RuntimeError("Word material block count mismatch")
+        if any(element.tag != expected_tag for element in actual):
+            raise RuntimeError("Word material block type changed")
+        if [
+            _canonical_xml(element) for element in actual
+        ] != [
+            _canonical_xml(element) for element in expected_elements
+        ]:
+            raise RuntimeError("Word material was not copied directly")
+        if any(
+            element.find(".//" + qn(tag)) is not None
+            for element in actual
+            for tag in ("w:bookmarkStart", "w:bookmarkEnd")
+        ):
+            raise RuntimeError("Word material still contains bookmarks")
+    numbering = document.part.numbering_part.element
+    for num_id in {
+        int(item.get(qn("w:val")))
+        for control in controls
+        for item in control.iter(qn("w:numId"))
+        if item.get(qn("w:val")) not in {None, "0"}
+    }:
+        _find_numbering_instance(numbering, str(num_id))
+
+
 def fill_word(
     input_docx: Path,
     material_docx: Path,
     output_docx: Path,
     *,
     target_tag: str,
+    all_matches: bool = False,
 ) -> FillSummary:
     document = Document(input_docx)
-    content_control = find_content_control_by_tag(document, target_tag)
-    ensure_rich_text_content_control(content_control, target_tag)
+    content_controls = (
+        find_content_controls_by_tag(document, target_tag)
+        if all_matches
+        else [find_content_control_by_tag(document, target_tag)]
+    )
+    if not content_controls:
+        raise ValueError(f"Tag {target_tag!r} was not found")
+    for content_control in content_controls:
+        ensure_rich_text_content_control(content_control, target_tag)
     source_document, created, material_kind = parse_word_material(
         material_docx,
         document,
@@ -681,8 +741,15 @@ def fill_word(
         document,
         created,
     )
-    old_image_relationship_ids = embedded_image_relationship_ids(content_control)
-    replace_content_control_contents(content_control, created)
+    old_image_relationship_ids = set()
+    for content_control in content_controls:
+        old_image_relationship_ids.update(
+            embedded_image_relationship_ids(content_control)
+        )
+        replace_content_control_contents(
+            content_control,
+            [deepcopy(element) for element in created],
+        )
     drop_unused_imported_numbering(document)
     removed_image_parts = drop_replaced_image_relationships(
         document,
@@ -703,12 +770,16 @@ def fill_word(
         include_relationships=relationships_changed,
         include_numbering=bool(numbering_mapping),
     )
-    audit_word_output(
-        output_docx,
-        target_tag,
-        created,
-        material_kind,
-    )
+    if all_matches:
+        audit_word_output_multiple(
+            output_docx,
+            target_tag,
+            created,
+            material_kind,
+            expected_control_count=len(content_controls),
+        )
+    else:
+        audit_word_output(output_docx, target_tag, created, material_kind)
     return FillSummary(
         profile="word",
         material_type="word",
