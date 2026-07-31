@@ -18,6 +18,7 @@ from tools.word_template_inserter.controls import (
     find_content_controls_by_tag,
 )
 from tools.word_template_inserter.cli import main
+from tools.word_template_inserter.gui import WordTemplateInserterApp
 from tools.word_template_inserter.profiles.requirements import fill_requirements
 from tools.word_template_inserter.numbering import set_paragraph_numbering
 from tools.word_template_inserter.word import fill_word
@@ -89,6 +90,111 @@ def decimal_numbering_id(document) -> int:
 
 
 class WordMaterialTests(unittest.TestCase):
+    def test_gui_batch_request_rejects_empty_target_list_before_preview(self):
+        class Value:
+            def __init__(self, value):
+                self.value = value
+
+            def get(self):
+                return self.value
+
+        class EmptyListbox:
+            def size(self):
+                return 0
+
+            def get(self, *_args):
+                self.get_called = True
+                return ()
+
+        class EmptyTree:
+            def get_children(self):
+                return ()
+
+        app = object.__new__(WordTemplateInserterApp)
+        app.output_enabled = Value(False)
+        app.output_dir = Value("")
+        app.mode = Value("batch")
+        app.overwrite = Value(False)
+        app.batch_targets = EmptyListbox()
+        app.batch_materials = EmptyTree()
+
+        with self.assertRaisesRegex(ValueError, "至少需要一个目标 Word 文档"):
+            app._build_request()
+
+    def test_gui_batch_request_rejects_empty_material_mapping_before_preview(self):
+        class Value:
+            def __init__(self, value):
+                self.value = value
+
+            def get(self):
+                return self.value
+
+        class TargetListbox:
+            def size(self):
+                return 1
+
+            def get(self, *_args):
+                return ("target.docx",)
+
+        class EmptyTree:
+            def get_children(self):
+                return ()
+
+        app = object.__new__(WordTemplateInserterApp)
+        app.output_enabled = Value(False)
+        app.output_dir = Value("")
+        app.mode = Value("batch")
+        app.overwrite = Value(False)
+        app.batch_targets = TargetListbox()
+        app.batch_materials = EmptyTree()
+
+        with self.assertRaisesRegex(ValueError, "至少需要一个材料文件及 Tag 映射"):
+            app._build_request()
+
+    def test_gui_rejects_missing_required_inputs_before_preview(self):
+        class Value:
+            def __init__(self, value):
+                self.value = value
+
+            def get(self):
+                return self.value
+
+        app = object.__new__(WordTemplateInserterApp)
+        app.output_enabled = Value(False)
+        app.output_dir = Value("")
+        app.overwrite = Value(False)
+        app.single_target = Value("")
+        app.single_material = Value("material.md")
+        app.single_tag = Value("")
+        app.directory_path = Value("")
+        app.directory_material = Value("material.md")
+        app.directory_tag = Value("")
+
+        app.mode = Value("single")
+        with self.assertRaisesRegex(ValueError, "单文件填充至少需要一个目标"):
+            app._build_request()
+
+        app.single_target = Value("target.docx")
+        app.single_material = Value("")
+        with self.assertRaisesRegex(ValueError, "单文件填充至少需要一个材料文件"):
+            app._build_request()
+
+        app.mode = Value("directory")
+        app.directory_path = Value("")
+        with self.assertRaisesRegex(ValueError, "目录自动检索至少需要一个目标目录"):
+            app._build_request()
+
+        app.directory_path = Value("targets")
+        app.directory_material = Value("")
+        with self.assertRaisesRegex(ValueError, "目录自动检索至少需要一个材料文件"):
+            app._build_request()
+
+        app.mode = Value("single")
+        app.single_material = Value("material.md")
+        app.output_enabled = Value(True)
+        with self.assertRaisesRegex(ValueError, "指定输出目录"):
+            app._build_request()
+
     def _paths(self, directory: str):
         root = Path(directory)
         return (

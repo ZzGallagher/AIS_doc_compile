@@ -15,6 +15,7 @@ from tools.word_template_inserter.numbering import (
     find_materialized_parent_number,
     find_parent_heading_number,
     find_template_heading_numbering,
+    find_template_heading_numbering_for_content_control,
     set_paragraph_numbering,
     validate_scoped_heading_numbering,
 )
@@ -28,6 +29,7 @@ def make_numbering_template(
     include_nsid: bool = True,
     include_tmpl: bool = True,
     never_restart_level3: bool = False,
+    numbering_num_id: int = 1,
 ):
     style_ids = style_ids or {
         level: f"Style{level}"
@@ -73,7 +75,7 @@ def make_numbering_template(
         abstract.append(level)
     numbering.append(abstract)
     num = OxmlElement("w:num")
-    num.set(qn("w:numId"), "1")
+    num.set(qn("w:numId"), str(numbering_num_id))
     abstract_reference = OxmlElement("w:abstractNumId")
     abstract_reference.set(qn("w:val"), "8")
     num.append(abstract_reference)
@@ -85,6 +87,7 @@ def install_heading_numbering(
     document: Document,
     *,
     never_restart_level3: bool = False,
+    numbering_num_id: int = 1,
 ) -> None:
     style_ids = {
         level: document.styles[f"Heading {level}"].style_id
@@ -96,6 +99,7 @@ def install_heading_numbering(
     template = make_numbering_template(
         style_ids=style_ids,
         never_restart_level3=never_restart_level3,
+        numbering_num_id=numbering_num_id,
     )
     for child in list(template):
         numbering.append(child)
@@ -113,7 +117,7 @@ def install_heading_numbering(
         ilvl = OxmlElement("w:ilvl")
         ilvl.set(qn("w:val"), str(level - 1))
         num_id = OxmlElement("w:numId")
-        num_id.set(qn("w:val"), "1")
+        num_id.set(qn("w:val"), str(numbering_num_id))
         num_pr.append(ilvl)
         num_pr.append(num_id)
         properties.append(num_pr)
@@ -194,7 +198,12 @@ def append_content_control(document: Document, tag_value: str):
     content.append(OxmlElement("w:p"))
     content_control.append(properties)
     content_control.append(content)
-    document._element.body.append(content_control)
+    body = document._element.body
+    section_properties = body.find(qn("w:sectPr"))
+    if section_properties is None:
+        body.append(content_control)
+    else:
+        body.insert(list(body).index(section_properties), content_control)
     return content_control
 
 
@@ -349,6 +358,183 @@ class ScopedHeadingNumberingTests(unittest.TestCase):
                     for paragraph in heading_blocks[:2]
                 ],
             )
+
+    def test_h2_to_h5_markdown_reuses_dynamic_template_numbering(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory)
+            input_docx = workdir / "input.docx"
+            markdown = workdir / "content.md"
+            output_docx = workdir / "output.docx"
+            document = Document()
+            install_heading_numbering(document, numbering_num_id=17)
+            for index in range(3):
+                document.add_paragraph(
+                    f"Chapter {index + 1}",
+                    style="Heading 1",
+                )
+            content_control = append_content_control(document, "body_slot")
+            document.add_paragraph("Following topic", style="Heading 2")
+            document.save(input_docx)
+            markdown.write_text(
+                "## Level 2\n\n"
+                "### Level 3\n\n"
+                "#### Level 4\n\n"
+                "##### Level 5\n\n"
+                "## Next level 2\n\nBody.\n",
+                encoding="utf-8",
+            )
+
+            fill_generic(
+                input_docx,
+                markdown,
+                output_docx,
+                target_tag="body_slot",
+                normal_style="Normal",
+                figure_caption_style="Normal",
+                table_caption_style="Normal",
+                table_style="Table Grid",
+                table_cell_style="Normal",
+            )
+
+            result = Document(output_docx)
+            self.assertEqual(
+                {2: 17, 3: 17, 4: 17, 5: 17},
+                find_template_heading_numbering(
+                    result,
+                    start_level=2,
+                    max_level=5,
+                ),
+            )
+            result_control = next(
+                item
+                for item in result._element.iter(qn("w:sdt"))
+                if item.find(qn("w:sdtPr") + "/" + qn("w:tag")).get(
+                    qn("w:val")
+                )
+                == "body_slot"
+            )
+            heading_style_ids = {
+                result.styles[f"Heading {level}"].style_id
+                for level in range(2, 6)
+            }
+            heading_paragraphs = [
+                paragraph
+                for paragraph in result_control.iter(qn("w:p"))
+                if (
+                    paragraph.find(qn("w:pPr") + "/" + qn("w:pStyle")) is not None
+                    and paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:pStyle")
+                    ).get(qn("w:val"))
+                    in heading_style_ids
+                )
+            ]
+            self.assertEqual(
+                ["1", "2", "3", "4", "1"],
+                [
+                    paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:ilvl")
+                    ).get(qn("w:val"))
+                    for paragraph in heading_paragraphs
+                ],
+            )
+            self.assertEqual(
+                {"17"},
+                {
+                    paragraph.find(
+                        qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:numId")
+                    ).get(qn("w:val"))
+                    for paragraph in heading_paragraphs
+                },
+            )
+            scoped_abstracts = [
+                abstract
+                for abstract in result.part.numbering_part.element.findall(
+                    qn("w:abstractNum")
+                )
+                if (
+                    (name := abstract.find(qn("w:name"))) is not None
+                    and (name.get(qn("w:val")) or "").startswith(
+                        "word_template_inserter.scoped:"
+                    )
+                )
+            ]
+            self.assertFalse(scoped_abstracts)
+            self.assertEqual(
+                {2: 17, 3: 17, 4: 17, 5: 17},
+                find_template_heading_numbering_for_content_control(
+                    result,
+                    result_control,
+                    start_level=2,
+                    max_level=5,
+                ),
+            )
+
+    def test_child_heading_numbering_falls_back_for_incompatible_template(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workdir = Path(directory)
+            input_docx = workdir / "input.docx"
+            markdown = workdir / "content.md"
+            output_docx = workdir / "output.docx"
+            document = Document()
+            install_heading_numbering(document, numbering_num_id=17)
+            for index in range(3):
+                document.add_paragraph(
+                    f"Chapter {index + 1}",
+                    style="Heading 1",
+                )
+            append_content_control(document, "body_slot")
+            heading5_properties = document.styles["Heading 5"].element.find(
+                qn("w:pPr")
+            )
+            heading5_properties.remove(heading5_properties.find(qn("w:numPr")))
+            document.save(input_docx)
+            markdown.write_text("## Child topic\n\nBody.\n", encoding="utf-8")
+
+            fill_generic(
+                input_docx,
+                markdown,
+                output_docx,
+                target_tag="body_slot",
+                normal_style="Normal",
+                figure_caption_style="Normal",
+                table_caption_style="Normal",
+                table_style="Table Grid",
+                table_cell_style="Normal",
+            )
+
+            result = Document(output_docx)
+            result_control = next(
+                item
+                for item in result._element.iter(qn("w:sdt"))
+                if item.find(qn("w:sdtPr") + "/" + qn("w:tag")).get(
+                    qn("w:val")
+                )
+                == "body_slot"
+            )
+            heading = next(
+                paragraph
+                for paragraph in result_control.iter(qn("w:p"))
+                if paragraph.find(qn("w:pPr") + "/" + qn("w:pStyle")) is not None
+            )
+            self.assertNotEqual(
+                "17",
+                heading.find(
+                    qn("w:pPr") + "/" + qn("w:numPr") + "/" + qn("w:numId")
+                ).get(qn("w:val")),
+            )
+            scoped_abstracts = [
+                abstract
+                for abstract in result.part.numbering_part.element.findall(
+                    qn("w:abstractNum")
+                )
+                if (
+                    (name := abstract.find(qn("w:name"))) is not None
+                    and (name.get(qn("w:val")) or "").startswith(
+                        "word_template_inserter.scoped:"
+                    )
+                )
+            ]
+            self.assertTrue(scoped_abstracts)
 
     def test_h3_to_h5_share_one_id_and_reuse_definition(self):
         style_ids = {3: "Topic3", 4: "Topic4", 5: "Topic5"}
@@ -739,7 +925,7 @@ class ScopedHeadingNumberingTests(unittest.TestCase):
                 )
             self.assertFalse(output_docx.exists())
 
-    def test_generic_profile_isolates_automatic_parent_numbering(self):
+    def test_generic_profile_continues_automatic_parent_numbering(self):
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory)
             input_docx = workdir / "input.docx"
@@ -833,20 +1019,30 @@ class ScopedHeadingNumberingTests(unittest.TestCase):
                     for item in number_properties
                 ],
             )
-            scoped_num_id = int(next(iter(num_ids)))
-            validate_scoped_heading_numbering(
-                result.part.numbering_part.element,
-                scoped_num_id,
-                "4.4",
-                {
-                    level: result.styles[f"Heading {level}"].style_id
-                    for level in range(3, 6)
-                },
-                start_level=3,
-                max_level=5,
+            self.assertEqual({"1"}, num_ids)
+            self.assertEqual(
+                {3: 1, 4: 1, 5: 1},
+                find_template_heading_numbering(
+                    result,
+                    start_level=3,
+                    max_level=5,
+                ),
             )
+            scoped_abstracts = [
+                abstract
+                for abstract in result.part.numbering_part.element.findall(
+                    qn("w:abstractNum")
+                )
+                if (
+                    (name := abstract.find(qn("w:name"))) is not None
+                    and (name.get(qn("w:val")) or "").startswith(
+                        "word_template_inserter.scoped:"
+                    )
+                )
+            ]
+            self.assertFalse(scoped_abstracts)
 
-    def test_generic_profile_reuses_scope_on_repeat_fill(self):
+    def test_generic_profile_reuses_template_numbering_on_repeat_fill(self):
         with tempfile.TemporaryDirectory() as directory:
             workdir = Path(directory)
             input_docx = workdir / "input.docx"
@@ -891,6 +1087,14 @@ class ScopedHeadingNumberingTests(unittest.TestCase):
             observed = []
             for output in (first_output, second_output):
                 result = Document(output)
+                self.assertEqual(
+                    {3: 1, 4: 1, 5: 1},
+                    find_template_heading_numbering(
+                        result,
+                        start_level=3,
+                        max_level=5,
+                    ),
+                )
                 scoped_abstracts = [
                     abstract
                     for abstract in result.part.numbering_part.element.findall(
@@ -899,28 +1103,46 @@ class ScopedHeadingNumberingTests(unittest.TestCase):
                     if (
                         (name := abstract.find(qn("w:name"))) is not None
                         and (name.get(qn("w:val")) or "").startswith(
-                            "word_template_inserter.scoped:4.4:3-5:"
+                            "word_template_inserter.scoped:"
                         )
                     )
                 ]
-                self.assertEqual(1, len(scoped_abstracts))
-                abstract_id = scoped_abstracts[0].get(
-                    qn("w:abstractNumId")
-                )
-                matching_nums = [
-                    num
-                    for num in result.part.numbering_part.element.findall(
-                        qn("w:num")
+                self.assertFalse(scoped_abstracts)
+                control = next(
+                    item
+                    for item in result._element.iter(qn("w:sdt"))
+                    if item.find(qn("w:sdtPr") + "/" + qn("w:tag")).get(
+                        qn("w:val")
                     )
-                    if num.find(qn("w:abstractNumId")).get(qn("w:val"))
-                    == abstract_id
-                ]
-                self.assertEqual(1, len(matching_nums))
+                    == "body_slot"
+                )
                 observed.append(
                     (
-                        abstract_id,
-                        matching_nums[0].get(qn("w:numId")),
-                        etree.tostring(scoped_abstracts[0]),
+                        find_template_heading_numbering(
+                            result,
+                            start_level=3,
+                            max_level=5,
+                        ),
+                        {
+                            paragraph.find(
+                                qn("w:pPr")
+                                + "/"
+                                + qn("w:numPr")
+                                + "/"
+                                + qn("w:numId")
+                            ).get(qn("w:val"))
+                            for paragraph in control.iter(qn("w:p"))
+                            if paragraph.find(
+                                qn("w:pPr") + "/" + qn("w:pStyle")
+                            ) is not None
+                            and paragraph.find(
+                                qn("w:pPr") + "/" + qn("w:pStyle")
+                            ).get(qn("w:val"))
+                            in {
+                                result.styles["Heading 3"].style_id,
+                                result.styles["Heading 4"].style_id,
+                            }
+                        },
                     )
                 )
             self.assertEqual(observed[0], observed[1])

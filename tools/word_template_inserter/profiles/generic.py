@@ -30,6 +30,7 @@ from ..numbering import (
     find_template_heading_numbering,
     find_parent_heading_number,
     set_paragraph_numbering,
+    find_template_heading_numbering_for_content_control,
     validate_scoped_heading_numbering,
 )
 from ..package_io import (
@@ -333,10 +334,12 @@ def audit_output(
         )
 
     if template_heading_num_ids is not None:
+        start_level = min(template_heading_num_ids)
+        max_level = max(template_heading_num_ids)
         resolved_template_num_ids = find_template_heading_numbering(
             document,
-            start_level=1,
-            max_level=5,
+            start_level=start_level,
+            max_level=max_level,
         )
         if resolved_template_num_ids != template_heading_num_ids:
             raise RuntimeError("模板标题编号审计结果与填充时不一致")
@@ -526,7 +529,13 @@ def audit_output_multiple(
             max_level=scoped_heading_max_level,
         )
     if template_heading_num_ids is not None:
-        if find_template_heading_numbering(document, start_level=1, max_level=5) != template_heading_num_ids:
+        start_level = min(template_heading_num_ids)
+        max_level = max(template_heading_num_ids)
+        if find_template_heading_numbering(
+            document,
+            start_level=start_level,
+            max_level=max_level,
+        ) != template_heading_num_ids:
             raise RuntimeError("Template heading numbering audit failed")
 
 
@@ -645,32 +654,44 @@ def fill_generic(
                 content_control,
                 parent_level,
             )
-            # Build the complete supported range up front. If deeper headings are added
-            # in a later fill, the same scoped definition remains reusable.
-            scoped_heading_max_level = 5
-            heading_style_ids = {
-                level: document.styles[f"Heading {level}"].style_id
-                for level in range(
-                    scoped_heading_start_level,
-                    scoped_heading_max_level + 1,
+            try:
+                template_heading_num_ids = (
+                    find_template_heading_numbering_for_content_control(
+                        document,
+                        content_control,
+                        start_level=scoped_heading_start_level,
+                        max_level=5,
+                    )
                 )
-            }
-            scoped_heading_num_id = add_scoped_heading_numbering(
-                document.part.numbering_part.element,
-                scoped_parent_number,
-                heading_style_ids,
-                start_level=scoped_heading_start_level,
-                max_level=scoped_heading_max_level,
-            )
-            heading_num_ids.update(
-                {
-                    level: scoped_heading_num_id
+            except ValueError:
+                # Keep the existing isolated numbering behavior for templates
+                # whose child heading numbering cannot safely continue.
+                scoped_heading_max_level = 5
+                heading_style_ids = {
+                    level: document.styles[f"Heading {level}"].style_id
                     for level in range(
                         scoped_heading_start_level,
                         scoped_heading_max_level + 1,
                     )
                 }
-            )
+                scoped_heading_num_id = add_scoped_heading_numbering(
+                    document.part.numbering_part.element,
+                    scoped_parent_number,
+                    heading_style_ids,
+                    start_level=scoped_heading_start_level,
+                    max_level=scoped_heading_max_level,
+                )
+                heading_num_ids.update(
+                    {
+                        level: scoped_heading_num_id
+                        for level in range(
+                            scoped_heading_start_level,
+                            scoped_heading_max_level + 1,
+                        )
+                    }
+                )
+            else:
+                heading_num_ids.update(template_heading_num_ids)
 
     old_image_relationship_ids = set()
     for content_control in content_controls:
@@ -716,7 +737,9 @@ def fill_generic(
             parent.remove(element)
     for content_control, control_blocks in zip(content_controls, copied_blocks):
         replace_content_control_contents(content_control, control_blocks)
-    drop_unused_scoped_heading_numbering(document)
+    removed_scoped_numbering_count = drop_unused_scoped_heading_numbering(
+        document
+    )
     removed_image_parts = drop_replaced_image_relationships(
         document,
         old_image_relationship_ids,
@@ -728,7 +751,10 @@ def fill_generic(
         input_docx,
         output_docx,
         removed_image_parts=removed_image_parts,
-        include_numbering=scoped_heading_num_id is not None,
+        include_numbering=(
+            scoped_heading_num_id is not None
+            or removed_scoped_numbering_count > 0
+        ),
     )
     audit_function = audit_output_multiple if all_matches else audit_output
     audit_function(

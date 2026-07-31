@@ -372,6 +372,47 @@ def find_template_heading_numbering(
     return {level: num_id for level in range(start_level, max_level + 1)}
 
 
+def find_template_heading_numbering_for_content_control(
+    document: DocumentObject,
+    content_control,
+    *,
+    start_level: int,
+    max_level: int = 5,
+) -> dict[int, int]:
+    """Resolve template numbering when a child-heading block can continue it.
+
+    Child-only Markdown is safe to bind to the template numbering instance
+    only when the template's supported child heading styles share one
+    numbering instance and the immediately preceding parent heading uses that
+    same instance.  The numeric IDs are resolved from the current document;
+    callers must not persist or hard-code them.
+    """
+    if start_level < 2:
+        raise ValueError(
+            "只有 Heading 2 至 Heading 5 需要校验内容控件前的父标题"
+        )
+
+    heading_num_ids = find_template_heading_numbering(
+        document,
+        start_level=start_level,
+        max_level=max_level,
+    )
+    parent = _preceding_parent_heading(
+        document,
+        content_control,
+        start_level - 1,
+    )
+    effective_parent = _effective_paragraph_numbering(document, parent)
+    shared_num_id = next(iter(set(heading_num_ids.values())))
+    expected_parent = (shared_num_id, start_level - 2)
+    if effective_parent != expected_parent:
+        raise ValueError(
+            "内容控件前的父标题未使用模板 Heading 编号实例，"
+            f"期望 {expected_parent}，实际为 {effective_parent}"
+        )
+    return heading_num_ids
+
+
 def _numbering_start_value(numbering, num_id: int, level: int) -> int:
     num = _num_for_num_id(numbering, num_id)
     overrides = [

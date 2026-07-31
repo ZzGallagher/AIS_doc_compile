@@ -86,7 +86,7 @@ python -m tools.word_template_inserter.gui
 PowerShell -ExecutionPolicy Bypass -File .\scripts\build_word_template_inserter.ps1
 ```
 
-生成文件为 `dist\Word_Template_Inserter.exe`。CLI 入口仍保持不变。
+当前版本生成文件为 `dist_V2.03\Word_Template_Inserter_V2.03.exe`。CLI 入口仍保持不变；以后发布新版本时同步更新发布目录、EXE 文件名和快捷方式名称。
 
 ### 人工 Word 材料
 

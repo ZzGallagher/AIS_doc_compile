@@ -34,6 +34,12 @@
 - `evidenced_by`
 - `affected_by`
 
+关系端点方向约定：`from_id` 和 `to_id` 是记录端点，不应直接统一解释为“上游编号”和“下游编号”。
+当前关系中，`realized_by`、`allocated_to`、`implemented_by`、`verified_by`、`evidenced_by`、
+`affected_by` 按上游对象到下游对象记录；`derived_from` 按“派生对象 → 来源对象”记录。
+因此，派生对象的语义下游追踪需要反向读取该关系，评审工作簿的“关系”页使用“起点编号/终点编号”，
+并附带方向语义说明。
+
 ## 首次建立
 
 下列命令确定性解析受控技术要求，按原有条款、列表项、表格行和完整段落保存
@@ -164,4 +170,10 @@ python -m tools.traceability export-xlsx `
 - 关系
 - 正向追踪
 - 反向追踪
+- 关系方向
+- 文档关系（由 `config/traceability/需求追踪关系.md` 确定性读取）
 - 覆盖检查
+
+“文档关系”页只复制权威 Markdown 中的文档/对象、向上追踪和向下追踪关系，
+不将尚未建立的 SRS、SSDD、IDD、DBDD、STP、STD、STR 或测试对象补写进 `registry.jsonl`。
+后续新增对象时，应同时保留其来源文档路径，并按该页的文档链建立可由原文支持的关系。

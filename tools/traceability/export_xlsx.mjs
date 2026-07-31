@@ -77,6 +77,24 @@ function activeRecords(records) {
   return { objects, relations };
 }
 
+// Relation records keep their explicit endpoint semantics.  `derived_from`
+// is stored as derived object -> source object, while the other current
+// relation types are stored upstream -> downstream.  The review views below
+// must traverse the semantic direction, not blindly follow from_id -> to_id.
+const SEMANTIC_REVERSED_RELATIONS = new Set(["derived_from"]);
+
+function semanticEndpoints(relation) {
+  if (SEMANTIC_REVERSED_RELATIONS.has(relation.relation_type)) {
+    return [relation.to_id, relation.from_id];
+  }
+  return [relation.from_id, relation.to_id];
+}
+
+function addEdge(adjacency, source, target) {
+  if (!adjacency.has(source)) adjacency.set(source, []);
+  adjacency.get(source).push(target);
+}
+
 
 function relatedClosure(seedId, adjacency) {
   const selected = new Set();
@@ -106,10 +124,9 @@ function buildDerived(records) {
   const outgoing = new Map();
   const incoming = new Map();
   for (const relation of relations) {
-    if (!outgoing.has(relation.from_id)) outgoing.set(relation.from_id, []);
-    if (!incoming.has(relation.to_id)) incoming.set(relation.to_id, []);
-    outgoing.get(relation.from_id).push(relation.to_id);
-    incoming.get(relation.to_id).push(relation.from_id);
+    const [source, target] = semanticEndpoints(relation);
+    addEdge(outgoing, source, target);
+    addEdge(incoming, target, source);
   }
 
   const requirementIds = [...objects.values()]
@@ -169,6 +186,28 @@ function buildDerived(records) {
   return { objects, relations, forward, reverse, issues };
 }
 
+function parseDocumentRelations(projectRoot) {
+  const markdownPath = path.join(projectRoot, "config", "traceability", "需求追踪关系.md");
+  return fs.readFile(markdownPath, "utf8").then((content) => content
+    .split(/\r?\n/u)
+    .filter((line) => line.trim().startsWith("|") && !/^\|\s*-+\s*\|/u.test(line))
+    .slice(1)
+    .map((line) => line
+      .trim()
+      .replace(/^\||\|$/gu, "")
+      .split("|")
+      .map((cell) => cell.trim().replace(/\*\*/gu, "")))
+    .filter((cells) => cells.length === 3)
+  );
+}
+
+function relationDirectionDescription(relationType) {
+  if (relationType === "derived_from") {
+    return "起点为派生对象，终点为来源对象；语义追踪方向为终点→起点";
+  }
+  return "起点为上游对象，终点为下游对象";
+}
+
 
 function normalizeCell(value) {
   if (value === null || value === undefined) return "";
@@ -223,7 +262,7 @@ function addTableSheet(workbook, {
 }
 
 
-function makeWorkbook(Workbook, records) {
+function makeWorkbook(Workbook, records, documentRelations) {
   const workbook = Workbook.create();
   const derived = buildDerived(records);
   const objectRows = records
@@ -252,6 +291,7 @@ function makeWorkbook(Workbook, records) {
       record.relation_type,
       record.from_id,
       record.to_id,
+      relationDirectionDescription(record.relation_type),
       record.source?.document_code ?? "",
       record.source?.path ?? "",
       record.source?.locator ?? "",
@@ -280,15 +320,15 @@ function makeWorkbook(Workbook, records) {
     name: "关系",
     tableName: "TraceRelations",
     headers: [
-      "关系编号", "状态", "关系类型", "上游编号", "下游编号",
+      "关系编号", "状态", "关系类型", "起点编号", "终点编号", "方向语义",
       "依据文件代号", "依据路径", "依据位置", "创建时间", "更新时间",
     ],
     rows: relationRows,
-    widths: [14, 10, 18, 18, 18, 18, 42, 28, 24, 24],
-    wrapColumns: [6, 7],
+    widths: [14, 10, 18, 18, 18, 44, 18, 42, 28, 24, 24],
+    wrapColumns: [5, 7, 8],
   });
   if (relationRows.length) {
-    relationSheet.getRangeByIndexes(1, 8, relationRows.length, 2).format.numberFormat =
+    relationSheet.getRangeByIndexes(1, 9, relationRows.length, 2).format.numberFormat =
       "yyyy-mm-dd hh:mm:ss";
   }
   addTableSheet(workbook, {
@@ -312,6 +352,32 @@ function makeWorkbook(Workbook, records) {
     rows: derived.reverse,
     widths: [18, 14, 34, 42, 12, 18, 30],
     wrapColumns: [2, 3, 6],
+  });
+
+  addTableSheet(workbook, {
+    name: "关系方向",
+    tableName: "RelationDirection",
+    headers: ["关系类型", "记录端点约定", "语义追踪方向"],
+    rows: [
+      ["derived_from", "起点为派生对象，终点为来源对象", "终点→起点"],
+      ["realized_by", "起点为需求/功能等上游对象，终点为实现对象", "起点→终点"],
+      ["allocated_to", "起点为分配来源对象，终点为被分配对象", "起点→终点"],
+      ["implemented_by", "起点为被实现对象，终点为实现对象", "起点→终点"],
+      ["verified_by", "起点为被验证对象，终点为测试用例", "起点→终点"],
+      ["evidenced_by", "起点为调试/测试对象，终点为记录", "起点→终点"],
+      ["affected_by", "起点为受影响对象，终点为缺陷", "起点→终点"],
+    ],
+    widths: [20, 56, 20],
+    wrapColumns: [1, 2],
+  });
+
+  addTableSheet(workbook, {
+    name: "文档关系",
+    tableName: "DocumentRelations",
+    headers: ["文档/对象", "向上追踪", "向下追踪"],
+    rows: documentRelations,
+    widths: [30, 58, 76],
+    wrapColumns: [0, 1, 2],
   });
 
   const coverage = workbook.worksheets.add("覆盖检查");
@@ -378,7 +444,8 @@ async function main() {
   const { SpreadsheetFile, Workbook } = await loadArtifactTool();
   const content = await fs.readFile(args.registry, "utf8");
   const records = parseJsonl(content);
-  const workbook = makeWorkbook(Workbook, records);
+  const documentRelations = await parseDocumentRelations(args.project_root);
+  const workbook = makeWorkbook(Workbook, records, documentRelations);
 
   if (args.verify) {
     const check = await workbook.inspect({
@@ -400,7 +467,7 @@ async function main() {
 
   if (args.preview_dir) {
     await fs.mkdir(args.preview_dir, { recursive: true });
-    for (const sheetName of ["对象", "关系", "正向追踪", "反向追踪", "覆盖检查"]) {
+    for (const sheetName of ["对象", "关系", "正向追踪", "反向追踪", "关系方向", "文档关系", "覆盖检查"]) {
       const preview = await workbook.render({
         sheetName,
         autoCrop: "all",

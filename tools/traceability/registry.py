@@ -57,6 +57,14 @@ RELATION_TYPES = {
     "evidenced_by",
     "affected_by",
 }
+
+# `from_id` and `to_id` preserve the relation's record-level semantics.  Most
+# relations are recorded from an upstream object to a downstream object, but
+# `derived_from` is intentionally recorded as `derived object -> source
+# object` so that the source object is explicit at the right-hand endpoint.
+# Reports and coverage checks must therefore use this semantic direction
+# instead of assuming that every relation is stored upstream-to-downstream.
+SEMANTIC_REVERSED_RELATIONS = {"derived_from"}
 STATUSES = {"active", "inactive"}
 DESIGN_TYPES = {"FUN", "PER", "IF", "SW-CMP", "SW-UNIT", "CI"}
 
@@ -339,8 +347,7 @@ def _find_cycle(
     adjacency: dict[str, list[str]] = defaultdict(list)
     indegree = {object_id: 0 for object_id in objects}
     for relation in relations:
-        source = relation["from_id"]
-        target = relation["to_id"]
+        source, target = _semantic_endpoints(relation)
         adjacency[source].append(target)
         indegree[target] += 1
     queue = deque(object_id for object_id, degree in indegree.items() if degree == 0)
@@ -357,14 +364,31 @@ def _find_cycle(
     return sorted(object_id for object_id, degree in indegree.items() if degree > 0)
 
 
+def _semantic_endpoints(relation: dict[str, Any]) -> tuple[str, str]:
+    """Return the semantic upstream and downstream endpoints of a relation."""
+    if relation.get("relation_type") in SEMANTIC_REVERSED_RELATIONS:
+        return relation["to_id"], relation["from_id"]
+    return relation["from_id"], relation["to_id"]
+
+
+def _semantic_adjacency(
+    relations: Sequence[dict[str, Any]],
+) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    outgoing: dict[str, list[str]] = defaultdict(list)
+    incoming: dict[str, list[str]] = defaultdict(list)
+    for relation in relations:
+        source, target = _semantic_endpoints(relation)
+        outgoing[source].append(target)
+        incoming[target].append(source)
+    return outgoing, incoming
+
+
 def _require_design_traceability(
     objects: dict[str, dict[str, Any]],
     relations: Sequence[dict[str, Any]],
     errors: list[str],
 ) -> None:
-    adjacency: dict[str, list[str]] = defaultdict(list)
-    for relation in relations:
-        adjacency[relation["from_id"]].append(relation["to_id"])
+    adjacency, _ = _semantic_adjacency(relations)
     reachable: set[str] = set()
     queue = deque(
         object_id
@@ -442,32 +466,32 @@ def validate_records(
 
 def audit_records(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
     objects, relations = _active_graph(records)
-    outgoing: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    incoming: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for relation in relations:
-        outgoing[relation["from_id"]].append(relation)
-        incoming[relation["to_id"]].append(relation)
+    semantic_outgoing, semantic_incoming = _semantic_adjacency(relations)
 
     orphan_requirements = sorted(
         object_id
         for object_id, record in objects.items()
-        if record["object_type"] == "REQ" and not outgoing[object_id]
+        if record["object_type"] == "REQ" and not semantic_outgoing[object_id]
     )
+
+    def reaches_type(object_id: str, object_type: str) -> bool:
+        queue = deque(semantic_outgoing[object_id])
+        visited: set[str] = set()
+        while queue:
+            current = queue.popleft()
+            if current in visited:
+                continue
+            visited.add(current)
+            if objects.get(current, {}).get("object_type") == object_type:
+                return True
+            queue.extend(semantic_outgoing[current])
+        return False
+
     unverified_requirements = sorted(
         object_id
         for object_id, record in objects.items()
-        if record["object_type"] == "REQ"
-        and not any(
-            relation["relation_type"] == "verified_by"
-            for relation in outgoing[object_id]
-        )
+        if record["object_type"] == "REQ" and not reaches_type(object_id, "TC")
     )
-
-    adjacency = defaultdict(list)
-    reverse = defaultdict(list)
-    for relation in relations:
-        adjacency[relation["from_id"]].append(relation["to_id"])
-        reverse[relation["to_id"]].append(relation["from_id"])
 
     def has_upstream_requirement(object_id: str) -> bool:
         queue = deque([object_id])
@@ -483,7 +507,7 @@ def audit_records(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
                 and current != object_id
             ):
                 return True
-            queue.extend(reverse[current])
+            queue.extend(semantic_incoming[current])
         return False
 
     orphan_designs = sorted(
@@ -496,10 +520,7 @@ def audit_records(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
         object_id
         for object_id, record in objects.items()
         if record["object_type"] == "TC"
-        and not any(
-            relation["relation_type"] == "verified_by"
-            for relation in incoming[object_id]
-        )
+        and not semantic_incoming[object_id]
     )
     return {
         "object_count": len(objects),

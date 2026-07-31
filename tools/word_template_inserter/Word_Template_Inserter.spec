@@ -26,7 +26,7 @@ exe = EXE(
     analysis.binaries,
     analysis.datas,
     [],
-    name="Word_Template_Inserter",
+    name="Word_Template_Inserter_V2.03",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

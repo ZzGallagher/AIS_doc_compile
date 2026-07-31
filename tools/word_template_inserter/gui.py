@@ -276,37 +276,65 @@ class WordTemplateInserterApp:
             self.batch_materials.delete(item)
 
     def _build_request(self) -> FillRequest:
-        output_dir = Path(self.output_dir.get().strip()) if self.output_enabled.get() else None
+        output_text = self.output_dir.get().strip()
+        if self.output_enabled.get() and not output_text:
+            raise ValueError("已启用指定输出目录，请填写输出目录")
+        output_dir = Path(output_text) if self.output_enabled.get() else None
         mode = self.mode.get()
         if mode == "single":
+            target_text = self.single_target.get().strip()
+            material_text = self.single_material.get().strip()
+            if not target_text:
+                raise ValueError("单文件填充至少需要一个目标 Word 文档")
+            if not material_text:
+                raise ValueError("单文件填充至少需要一个材料文件")
             return FillRequest(
                 mode="single",
-                target_docs=[Path(self.single_target.get().strip())],
-                materials=[Path(self.single_material.get().strip())],
+                target_docs=[Path(target_text)],
+                materials=[Path(material_text)],
                 target_tags=[self.single_tag.get()],
                 output_dir=output_dir,
                 overwrite=self.overwrite.get(),
             )
         if mode == "directory":
+            target_dir_text = self.directory_path.get().strip()
+            material_text = self.directory_material.get().strip()
+            if not target_dir_text:
+                raise ValueError("目录自动检索至少需要一个目标目录")
+            if not material_text:
+                raise ValueError("目录自动检索至少需要一个材料文件")
             return FillRequest(
                 mode="directory",
-                target_dir=Path(self.directory_path.get().strip()),
-                materials=[Path(self.directory_material.get().strip())],
+                target_dir=Path(target_dir_text),
+                materials=[Path(material_text)],
                 target_tags=[self.directory_tag.get()],
                 output_dir=output_dir,
                 overwrite=self.overwrite.get(),
             )
-        materials = [
-            Path(self.batch_materials.set(item, "material"))
-            for item in self.batch_materials.get_children()
+        if self.batch_targets.size() == 0:
+            raise ValueError("多文件批量填充至少需要一个目标 Word 文档")
+        target_paths = [
+            path.strip()
+            for path in self.batch_targets.get(0, tk.END)
+            if path.strip()
         ]
-        tags = [
-            self.batch_materials.set(item, "tag")
-            for item in self.batch_materials.get_children()
-        ]
+        if not target_paths:
+            raise ValueError("多文件批量填充至少需要一个目标 Word 文档")
+        material_items = self.batch_materials.get_children()
+        if not material_items:
+            raise ValueError("多文件批量填充至少需要一个材料文件及 Tag 映射")
+        materials = []
+        tags = []
+        for item in material_items:
+            material_text = self.batch_materials.set(item, "material").strip()
+            tag_text = self.batch_materials.set(item, "tag").strip()
+            if not material_text or not tag_text:
+                raise ValueError("每个材料文件都必须设置材料路径和 Tag")
+            materials.append(Path(material_text))
+            tags.append(tag_text)
         return FillRequest(
             mode="batch",
-            target_docs=[Path(path) for path in self.batch_targets.get(0, tk.END)],
+            target_docs=[Path(path) for path in target_paths],
             materials=materials,
             target_tags=tags,
             output_dir=output_dir,

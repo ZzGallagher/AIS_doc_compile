@@ -13,6 +13,9 @@ from tools.traceability.bootstrap import (
 from tools.traceability.registry import (
     DEFAULT_REPORT_PATH,
     TraceabilityError,
+    _active_graph,
+    _semantic_adjacency,
+    audit_records,
     apply_delta_to_records,
     build_context,
     commit_delta,
@@ -113,6 +116,48 @@ class TraceabilityValidationTests(unittest.TestCase):
         self.assertIn("FUN-003", object_ids)
         self.assertIn("REQ-FUN-001", object_ids)
         self.assertTrue(context["relations"])
+
+    def test_derived_from_is_traversed_from_source_to_derived_object(self):
+        source = next(
+            record["source"]
+            for record in self.records
+            if record.get("id") == "REQ-DEL-003"
+        )
+        derived_relation = {
+            "record_type": "relation",
+            "schema_version": 1,
+            "id": "REL-9999",
+            "relation_type": "derived_from",
+            "from_id": "REQ-DEL-004",
+            "to_id": "REQ-DEL-003",
+            "source": source,
+            "status": "active",
+        }
+        objects, relations = _active_graph([*self.records, derived_relation])
+        outgoing, incoming = _semantic_adjacency(relations)
+
+        self.assertIn("REQ-DEL-004", outgoing["REQ-DEL-003"])
+        self.assertIn("REQ-DEL-003", incoming["REQ-DEL-004"])
+
+    def test_audit_does_not_mark_requirement_with_derived_children_as_orphan(self):
+        source = next(
+            record["source"]
+            for record in self.records
+            if record.get("id") == "REQ-DEL-003"
+        )
+        derived_relation = {
+            "record_type": "relation",
+            "schema_version": 1,
+            "id": "REL-9999",
+            "relation_type": "derived_from",
+            "from_id": "REQ-DEL-004",
+            "to_id": "REQ-DEL-003",
+            "source": source,
+            "status": "active",
+        }
+        report = audit_records([*self.records, derived_relation])
+
+        self.assertNotIn("REQ-DEL-003", report["orphan_requirements"])
 
 
 class TraceabilityDeltaTests(unittest.TestCase):
