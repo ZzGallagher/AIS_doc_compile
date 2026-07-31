@@ -26,6 +26,8 @@
 
 `config/traceability/registry.jsonl` 是需求、设计、研制、调试和测试对象及其关系的唯一可信来源。
 `config/traceability/AIS全周期追踪矩阵.xlsx` 只是由 JSONL 生成的人工评审视图，不得反向修改 JSONL。
+评审工作簿中的“关系”页使用“起点编号/终点编号”并显示方向语义；“文档关系”页由
+`config/traceability/需求追踪关系.md` 确定性读取，用于表达后续文档链，不反向写入 JSONL。
 
 后续设计、研制、调试或测试任务开始前，先校验追踪库并读取对应阶段上下文：
 
@@ -121,7 +123,7 @@ python -m tools.word_template_inserter fill `
 python -m tools.word_template_inserter.gui
 ```
 
-安装 PyInstaller 后可使用 `scripts\build_word_template_inserter.ps1` 构建 `dist\Word_Template_Inserter.exe`。
+安装 PyInstaller 后可使用 `scripts\build_word_template_inserter.ps1` 构建 `tools\word_template_inserter\dist_V2.03\Word_Template_Inserter_V2.03.exe`。
 完整参数和批量行为见 [`tools/word_template_inserter/README.md`](tools/word_template_inserter/README.md)。
 
 ### 3. 填充封面等纯文字 Tag

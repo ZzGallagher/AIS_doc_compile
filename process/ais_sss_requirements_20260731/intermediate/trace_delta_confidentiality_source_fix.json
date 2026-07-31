@@ -1,0 +1,22 @@
+{
+  "target_kind": "non_word",
+  "validation": {
+    "content_validated": true
+  },
+  "updates": [
+    {
+      "id": "REQ-QUAL-006",
+      "set": {
+        "source": {
+          "document_code": "RSC1.AIS.SSS",
+          "path": "config/SSS_requirements.md",
+          "locator": "保密性需求/需求标识符：AIS_SSS_CONFIDENTIALITY_SCOPE",
+          "text": "需求标识符：AIS_SSS_CONFIDENTIALITY_SCOPE\n现有受控技术要求未规定系统保密等级、加密算法、密钥管理、访问控制或其他独立保密性指标；本章节不新增上述未受控的保密性约束。",
+          "sha256": "0be175a5cc71aa261312dcb3972b0e305285b0b6d1951bddacd9bb82c620fc0b"
+        }
+      }
+    }
+  ],
+  "objects": [],
+  "relations": []
+}

@@ -1,0 +1,40 @@
+{
+  "name": "irs_interface_refinement_relationship",
+  "type": "hardware-software-architecture",
+  "direction": "FREE",
+  "canvas": { "width": 1500, "height": 980 },
+  "groups": [
+    { "id": "G01", "label": "外部交互边界", "x": 40, "y": 40, "width": 340, "height": 820 },
+    { "id": "G02", "label": "串口转接边界", "x": 430, "y": 40, "width": 260, "height": 820 },
+    { "id": "G03", "label": "CSCI 板载软件", "x": 740, "y": 40, "width": 470, "height": 820 },
+    { "id": "G04", "label": "射频处理边界", "x": 1260, "y": 40, "width": 200, "height": 820 }
+  ],
+  "nodes": [
+    { "id": "N01", "label": "上位机侧配套软件", "details": "导航、控制、配置与结果交互", "group": "G01", "x": 90, "y": 160, "width": 230, "height": 90, "ports": [{ "id": "eth", "side": "right", "offset": 0.5, "type": "communication" }] },
+    { "id": "N02", "label": "外部以太网接口", "details": "11项原子接口行为", "group": "G01", "x": 90, "y": 430, "width": 230, "height": 90, "ports": [{ "id": "left", "side": "left", "offset": 0.5, "type": "communication" }, { "id": "right", "side": "right", "offset": 0.5, "type": "communication" }] },
+    { "id": "N03", "label": "串口转接板", "details": "以太网与 TTL 转换及衔接", "group": "G02", "x": 445, "y": 270, "width": 230, "height": 90, "ports": [{ "id": "eth", "side": "left", "offset": 0.35, "type": "communication" }, { "id": "ttl", "side": "right", "offset": 0.65, "type": "communication" }] },
+    { "id": "N04", "label": "内部 TTL 接口", "details": "上行输入与下行结果", "group": "G02", "x": 445, "y": 570, "width": 230, "height": 90, "ports": [{ "id": "left", "side": "left", "offset": 0.5, "type": "communication" }, { "id": "right", "side": "right", "offset": 0.5, "type": "communication" }] },
+    { "id": "N05", "label": "通信数据接入与分发", "details": "输入检查、用途识别与结果汇聚", "group": "G03", "x": 780, "y": 130, "width": 260, "height": 90, "ports": [{ "id": "ttl", "side": "left", "offset": 0.5, "type": "communication" }, { "id": "module", "side": "bottom", "offset": 0.5, "type": "communication" }] },
+    { "id": "N06", "label": "导航数据与 AIS 发射处理", "details": "导航数据检查与发射结果形成", "group": "G03", "x": 760, "y": 350, "width": 220, "height": 90, "ports": [{ "id": "top", "side": "top", "offset": 0.5, "type": "communication" }, { "id": "rf", "side": "right", "offset": 0.35, "type": "communication" }] },
+    { "id": "N07", "label": "发射控制处理", "details": "发射开启或关闭控制结果", "group": "G03", "x": 1000, "y": 350, "width": 180, "height": 90, "ports": [{ "id": "top", "side": "top", "offset": 0.5, "type": "control" }, { "id": "rf", "side": "right", "offset": 0.65, "type": "control" }] },
+    { "id": "N08", "label": "设备配置处理", "details": "配置数据检查与结果形成", "group": "G03", "x": 760, "y": 560, "width": 220, "height": 90, "ports": [{ "id": "top", "side": "top", "offset": 0.5, "type": "communication" }] },
+    { "id": "N09", "label": "AIS 接收处理", "details": "AIS 信息解析与 AIVDM 形成", "group": "G03", "x": 1000, "y": 560, "width": 180, "height": 90, "ports": [{ "id": "bottom", "side": "bottom", "offset": 0.5, "type": "communication" }] },
+    { "id": "N10", "label": "启动与自检处理", "details": "自检结果与异常状态形成", "group": "G03", "x": 880, "y": 740, "width": 220, "height": 80, "ports": [{ "id": "top", "side": "top", "offset": 0.5, "type": "communication" }] },
+    { "id": "N11", "label": "射频处理边界接口", "details": "接收信息、发射结果与通道控制", "group": "G04", "x": 1275, "y": 350, "width": 170, "height": 100, "ports": [{ "id": "left1", "side": "left", "offset": 0.35, "type": "communication" }, { "id": "left2", "side": "left", "offset": 0.7, "type": "control" }] },
+    { "id": "N12", "label": "AIS 核心板射频部分", "details": "物理射频收发由硬件完成", "group": "G04", "x": 1275, "y": 590, "width": 170, "height": 100, "ports": [{ "id": "rf", "side": "left", "offset": 0.5, "type": "rf" }] }
+  ],
+  "edges": [
+    { "from": "N01.eth", "to": "N02.left", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N02.right", "to": "N03.eth", "label": "以太网链路", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N03.ttl", "to": "N04.left", "label": "TTL", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N04.right", "to": "N05.ttl", "label": "业务数据与结果", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N05.module", "to": "N06.top", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N05.module", "to": "N07.top", "kind": "normal", "relation": "control", "route": "orthogonal" },
+    { "from": "N05.module", "to": "N08.top", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.bottom", "to": "N05.module", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N10.top", "to": "N05.module", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N06.rf", "to": "N11.left1", "label": "发射结果", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N07.rf", "to": "N11.left2", "label": "通道控制", "kind": "normal", "relation": "control", "route": "orthogonal" },
+    { "from": "N11.left1", "to": "N12.rf", "label": "射频收发", "kind": "bidirectional", "relation": "rf", "route": "orthogonal" }
+  ]
+}

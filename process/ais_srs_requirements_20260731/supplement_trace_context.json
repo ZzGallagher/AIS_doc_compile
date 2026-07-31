@@ -1,0 +1,2239 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-31T07:10:09+00:00",
+  "filters": {
+    "ids": [],
+    "object_types": [
+      "REQ"
+    ],
+    "document_code": "RSC2.AIS.SRS",
+    "source_path": null,
+    "query": null,
+    "stage": "requirements",
+    "depth": 1
+  },
+  "objects": [
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-005",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SOFTWARE_AUTO_START",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_SOFTWARE_AUTO_START",
+        "text": "AIS_SOFTWARE_AUTO_START",
+        "sha256": "6779f3da07a6fc89c69532596b55f72a6fbfd0bd918d54a43bf67bca9764130d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-006",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_STARTUP_SELF_CHECK",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_STARTUP_SELF_CHECK",
+        "text": "AIS_STARTUP_SELF_CHECK",
+        "sha256": "358d4e4f2a21ba174a12e95a804dade57261f16dc2206931c594528a977b0972"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-007",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_EXTERNAL_INPUT_VALIDATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_EXTERNAL_INPUT_VALIDATION",
+        "text": "AIS_EXTERNAL_INPUT_VALIDATION",
+        "sha256": "e2667743ad415151a297ea102325e92da1e8a57d0cc7b495cab1af861471ff76"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-008",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SELF_CHECK_STATUS_REPORT",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_SELF_CHECK_STATUS_REPORT",
+        "text": "AIS_SELF_CHECK_STATUS_REPORT",
+        "sha256": "1c5480dae92594b7ed4c9078f29e0652187e4a04a9b2f992c4cc81b49a73acc9"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-009",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_POWER_FUNCTION_BOUNDARY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_POWER_FUNCTION_BOUNDARY",
+        "text": "AIS_POWER_FUNCTION_BOUNDARY",
+        "sha256": "4bb9861c34456220ca0c43f2bc4794ad75234f07b99d3a63c6c737bfc5685e98"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-010",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_UPLINK_DATA_RECEIVE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_UPLINK_DATA_RECEIVE",
+        "text": "AIS_UPLINK_DATA_RECEIVE",
+        "sha256": "0831fa732354336cd64db5ea7c130b26a00276b501f256f2f58e830d972a90c5"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-011",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_DATA_PURPOSE_IDENTIFICATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "AIS_DATA_PURPOSE_IDENTIFICATION",
+        "sha256": "62d75f9d5219f0774e079aa73a9ac7a10cb29a00a882dc593708d0d513b49639"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-012",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_DOWNLINK_RESULT_TRANSFER",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_DOWNLINK_RESULT_TRANSFER",
+        "text": "AIS_DOWNLINK_RESULT_TRANSFER",
+        "sha256": "2b28558c1691f686d278083d5aae72759d6ffd69401c48ee99d5d35933167d43"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-013",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_COMMUNICATION_INPUT_FILTER",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_COMMUNICATION_INPUT_FILTER",
+        "text": "AIS_COMMUNICATION_INPUT_FILTER",
+        "sha256": "994eba077a29caf3e3ffea0dd9f75de6a3783d83fb7461e9eeca34b34089ad3a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-014",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_ETHERNET_INTERFACE_BOUNDARY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_ETHERNET_INTERFACE_BOUNDARY",
+        "text": "AIS_ETHERNET_INTERFACE_BOUNDARY",
+        "sha256": "abdceb3ccfa9472d844f21f00514da12ef1be996e56dc22e9d138fa7cf01917e"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-015",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_AIS_SIGNAL_INPUT",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_AIS_SIGNAL_INPUT",
+        "text": "AIS_AIS_SIGNAL_INPUT",
+        "sha256": "64ff3bcd0f01775d97e430303fe83d7dc0dd08092cef1b165835b09c08933e26"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-016",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_AIS_MESSAGE_PARSE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_AIS_MESSAGE_PARSE",
+        "text": "AIS_AIS_MESSAGE_PARSE",
+        "sha256": "4ff995960628167569e1dce183b48c0ae0b8d62e7d9789a304b0a0e42a3d3e3f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-017",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_AIVDM_RESULT_FORM",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_AIVDM_RESULT_FORM",
+        "text": "AIS_AIVDM_RESULT_FORM",
+        "sha256": "b6b7345b6727e03a4ce6ae878cd8da4a12198613ecf6826781fc0a2ecc1db13a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-018",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_AIVDM_UPLINK_REPORT",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_AIVDM_UPLINK_REPORT",
+        "text": "AIS_AIVDM_UPLINK_REPORT",
+        "sha256": "1db1706112d3ef1bee7a9aeeadd9ec94a94f6ad6da66d585dddd31a9a5d11198"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-019",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_RECEIVE_CONTINUITY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_RECEIVE_CONTINUITY",
+        "text": "AIS_RECEIVE_CONTINUITY",
+        "sha256": "5270368542ef4148f10a664fba7516aa1e4d6441acad3dbe87d9f641a54f95d2"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-020",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_NAVIGATION_DATA_RECEIVE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_NAVIGATION_DATA_RECEIVE",
+        "text": "AIS_NAVIGATION_DATA_RECEIVE",
+        "sha256": "7e4d8e63d852d7fd065039220941db87d76d4caa8548093e0bef88c2b578e017"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-021",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+        "text": "AIS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+        "sha256": "a69532f13c81b4b1160f12c21e47bd69677de314d64a029ab4c7667720c15bb7"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-022",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_NAVIGATION_DATA_VALIDATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_NAVIGATION_DATA_VALIDATION",
+        "text": "AIS_NAVIGATION_DATA_VALIDATION",
+        "sha256": "af996ea24f390c612471a51307b58b650ee6382b97e1aa6a2292318079592b12"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-023",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_NAVIGATION_SOURCE_BOUNDARY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_NAVIGATION_SOURCE_BOUNDARY",
+        "text": "AIS_NAVIGATION_SOURCE_BOUNDARY",
+        "sha256": "9d2e3d769469c083b7f83438a5b1b9dab292ba69c6382539a9bc29ba245ec690"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-024",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_RESULT_FORM",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_RESULT_FORM",
+        "text": "AIS_TRANSMIT_RESULT_FORM",
+        "sha256": "7ec73ca4231ee36621d1aa2afbc067ed7fd6e4762b7f821ec7435f38a19e53ce"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-025",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_AIS_SIGNAL_TRANSMIT",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_AIS_SIGNAL_TRANSMIT",
+        "text": "AIS_AIS_SIGNAL_TRANSMIT",
+        "sha256": "709ec5a5c1586b0b3e0ef49e94359fee2429006c11418f0540559439aa5fbf2f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-026",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "AIS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "sha256": "82c73626aec01d1b517aed6bcb371168c6c72c1455fac55f081ee3f8ac0022c7"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-027",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_CONTROL_VALIDATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_CONTROL_VALIDATION",
+        "text": "AIS_TRANSMIT_CONTROL_VALIDATION",
+        "sha256": "a367fb03300a4a2957a8cda5d27b5281564e246af21961e014d6c81a150fcdcf"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-028",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_CHANNEL_ENABLE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_CHANNEL_ENABLE",
+        "text": "AIS_TRANSMIT_CHANNEL_ENABLE",
+        "sha256": "25155a59809b09e8ea7553eaefd3e88f62dd54568c9545fb3d049e0f3d8d4f5f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-029",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_CHANNEL_DISABLE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_CHANNEL_DISABLE",
+        "text": "AIS_TRANSMIT_CHANNEL_DISABLE",
+        "sha256": "e7b07e0dc4c7e7e8dafb9adbbd47d2c021cd2772df27997d5ab42bea6130d23c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-030",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+        "text": "AIS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+        "sha256": "33a96bd97aecf7cfe06a8046463c8eb06cdcefb2833a6bd7ba46b183b891f6b0"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-031",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_DATA_FORM",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_DATA_FORM",
+        "text": "AIS_CONFIGURATION_DATA_FORM",
+        "sha256": "a719a74e2db421ac795b22dfa7aee85e1647024f80f972a4a7908afb2ff1ff3e"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-032",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_DATA_DELIVERY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_DATA_DELIVERY",
+        "text": "AIS_CONFIGURATION_DATA_DELIVERY",
+        "sha256": "8d25e04cfe57c8c35bc3e8fa98a1daee4a29f7b68920a9db42b45c843deaf71f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-033",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_DATA_RECEIVE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_DATA_RECEIVE",
+        "text": "AIS_CONFIGURATION_DATA_RECEIVE",
+        "sha256": "fd0212da7866583a148989f0bf629f1cb53e27df80a279a38b34420505623530"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-034",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_DATA_VALIDATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_DATA_VALIDATION",
+        "text": "AIS_CONFIGURATION_DATA_VALIDATION",
+        "sha256": "42b51bc6c7f28cc171d4ea591a2af72e03d96982b0d346ed7792ff7afb65a51c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-035",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_RESULT_FORM",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_RESULT_FORM",
+        "text": "AIS_CONFIGURATION_RESULT_FORM",
+        "sha256": "b4c07254c316f999d3dbdd6c893687173dd5400288ff6e02d92efdd61f6d0e59"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-036",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_CONFIGURATION_INTERFACE_REUSE",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_CONFIGURATION_INTERFACE_REUSE",
+        "text": "AIS_CONFIGURATION_INTERFACE_REUSE",
+        "sha256": "018419493ee8c68e770d65e6fa4304fceac85cda883edef14227dd613e7c3dfd"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-037",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_EXTERNAL_COMMUNICATION_LINK",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_EXTERNAL_COMMUNICATION_LINK",
+        "text": "AIS_EXTERNAL_COMMUNICATION_LINK",
+        "sha256": "2d056b07b16982cbe8cbd38351acc5337156c1d8dbef1a468c26c9969a8353bf"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-038",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_INTERNAL_TTL_COMMUNICATION",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_INTERNAL_TTL_COMMUNICATION",
+        "text": "AIS_INTERNAL_TTL_COMMUNICATION",
+        "sha256": "cc778c270fc2541d6f9d1c911e0d3aa13645a9826f334abd38a7c3d8833c0cd6"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-039",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_RESULT_FORMAT_CONSTRAINT",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_RESULT_FORMAT_CONSTRAINT",
+        "text": "AIS_RESULT_FORMAT_CONSTRAINT",
+        "sha256": "e8ff081ee8246c47debf175d61d677cdab1cf864a391bf32a5bf1c914b815600"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-040",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_COMMUNICATION_RECOVERY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_COMMUNICATION_RECOVERY",
+        "text": "AIS_COMMUNICATION_RECOVERY",
+        "sha256": "7b5d4a0bdd883a043685b64c7cc1b3c2adfb76b912fbae087cd4fb3ded6cc0f3"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-041",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+      "description": "",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+        "text": "AIS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+        "sha256": "8d8c09edb2d5c31afebff7adb038f611bdf567e96179af9f095d02e150b228d9"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-30T03:57:41+00:00",
+      "updated_at": "2026-07-30T03:57:41+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-131",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_SOFTWARE_AUTO_START",
+      "description": "设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，进入启动与自检处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_SOFTWARE_AUTO_START",
+        "text": "需求标识符：AIS_SRS_SOFTWARE_AUTO_START\n\n设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，进入启动与自检处理。",
+        "sha256": "c9f275a208b16e70116db97893235acacfb12f1b2180b459a51c0b2489832ea8"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-132",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_STARTUP_SELF_CHECK",
+      "description": "软件启动后，应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动和自检处理，形成自检结果或异常状态信息。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_STARTUP_SELF_CHECK",
+        "text": "需求标识符：AIS_SRS_STARTUP_SELF_CHECK\n\n软件启动后，应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动和自检处理，形成自检结果或异常状态信息。",
+        "sha256": "3d895bf26b69bb43787188711478443815e5840c67f735eaf7ce6de13730fb60"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-133",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_EXTERNAL_INPUT_VALIDATION",
+      "description": "软件接收到外部输入数据和控制指令时，应先进行有效性检查；未通过检查的数据和指令不得直接进入相应业务处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_EXTERNAL_INPUT_VALIDATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INPUT_VALIDATION\n\n软件接收到外部输入数据和控制指令时，应先进行有效性检查；未通过检查的数据和指令不得直接进入相应业务处理。",
+        "sha256": "ee8fb85e404469633c9dc18db2ae585bc86d8ff61f7e0497492de1694a4cc7e7"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-134",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_SELF_CHECK_STATUS_REPORT",
+      "description": "启动与自检处理形成的、需要通知上位机的自检结果或异常状态信息，应交给通信数据接入与分发模块，并经 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路发送至上位机。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT",
+        "text": "需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT\n\n启动与自检处理形成的、需要通知上位机的自检结果或异常状态信息，应交给通信数据接入与分发模块，并经 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路发送至上位机。",
+        "sha256": "1cc6917227b370ab962310add9554159416be4be73d7fa64ecc2e0c607e77a04"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-135",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_POWER_FUNCTION_BOUNDARY",
+      "description": "软件应参与工作电源获得后的自动加载、启动和自检处理，但不得承担电源板的供电转换，也不得将硬件接口防护动作描述为软件执行功能。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_POWER_FUNCTION_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_POWER_FUNCTION_BOUNDARY\n\n软件应参与工作电源获得后的自动加载、启动和自检处理，但不得承担电源板的供电转换，也不得将硬件接口防护动作描述为软件执行功能。",
+        "sha256": "cf1ff22fec9a3c9af9d73014c64f512d399a2a89a3a1b0bd934f31ca8db8de0c"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-136",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_UPLINK_DATA_RECEIVE",
+      "description": "软件应接收串口转接板经 TTL 链路送达的上位机数据，接收对象至少包括外部导航数据、发射控制指令和设备配置数据。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_UPLINK_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_UPLINK_DATA_RECEIVE\n\n软件应接收串口转接板经 TTL 链路送达的上位机数据，接收对象至少包括外部导航数据、发射控制指令和设备配置数据。",
+        "sha256": "31065b78db89f71123658aa030eef78615e8e1115755d0806d5455f382677794"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-137",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_DATA_PURPOSE_IDENTIFICATION",
+      "description": "软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION\n\n软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+        "sha256": "c5b9dba0ca83298563135a1649f86c498bfe98a6479c5235f699663c7fa1fa28"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-138",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+      "description": "软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-139",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_COMMUNICATION_INPUT_FILTER",
+      "description": "通信数据接入与分发模块接收到异常或未通过有效性检查的数据时，不得将其分发给相应业务处理模块；通信恢复后，软件应沿既有链路继续传递通过检查的数据。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER",
+        "text": "需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER\n\n通信数据接入与分发模块接收到异常或未通过有效性检查的数据时，不得将其分发给相应业务处理模块；通信恢复后，软件应沿既有链路继续传递通过检查的数据。",
+        "sha256": "cf925bde4164b8af9365a77ab8651328a3aad3156bffc36ac597821ceb6ca304"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-140",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_ETHERNET_INTERFACE_BOUNDARY",
+      "description": "软件应通过串口转接板与外部上位机进行以太网数据交互，不得跨越串口转接板的硬件边界直接操作外部以太网接口。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_ETHERNET_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_ETHERNET_INTERFACE_BOUNDARY\n\n软件应通过串口转接板与外部上位机进行以太网数据交互，不得跨越串口转接板的硬件边界直接操作外部以太网接口。",
+        "sha256": "fc64429058b8fbe64a1c12ea15f36940030cc00427827586166fd195ab906631"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-141",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_AIS_SIGNAL_INPUT",
+      "description": "软件应接收 AIS 核心板射频接收部分从 AIS 天线、天线馈线和射频接口接收链路取得的 AIS 信息，并在 AIS 核心板内参与 AIS 信息接收处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIS_SIGNAL_INPUT",
+        "text": "需求标识符：AIS_SRS_AIS_SIGNAL_INPUT\n\n软件应接收 AIS 核心板射频接收部分从 AIS 天线、天线馈线和射频接口接收链路取得的 AIS 信息，并在 AIS 核心板内参与 AIS 信息接收处理。",
+        "sha256": "a9ddbf4e9342c34af8636ad6d7c485cf1536c94b3bcb24a8ad9c71046bcb84ab"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-142",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_AIS_MESSAGE_PARSE",
+      "description": "软件应对取得的 AIS 信息进行解析，并对解析结果进行检查，以区分通过检查的有效结果和未通过检查的结果。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIS_MESSAGE_PARSE",
+        "text": "需求标识符：AIS_SRS_AIS_MESSAGE_PARSE\n\n软件应对取得的 AIS 信息进行解析，并对解析结果进行检查，以区分通过检查的有效结果和未通过检查的结果。",
+        "sha256": "d561b510cbd1f9611655a4a1410a02ff52d355bd8790ee0e92466ddafa75108d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-143",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_AIVDM_RESULT_FORM",
+      "description": "软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_AIVDM_RESULT_FORM\n\n软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+        "sha256": "60026643840de46a0671fc83e166209f59b83b9ffe8dd99355db826f589720fe"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-144",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_AIVDM_UPLINK_REPORT",
+      "description": "软件应将形成的 AIVDM 数据交给通信数据接入与分发模块，使其沿 TTL 通信、串口转接板和以太网链路传递至上位机；上位机侧传输使用系统既有的 10/100 Mbps 自适应以太网通信接口。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT",
+        "text": "需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT\n\n软件应将形成的 AIVDM 数据交给通信数据接入与分发模块，使其沿 TTL 通信、串口转接板和以太网链路传递至上位机；上位机侧传输使用系统既有的 10/100 Mbps 自适应以太网通信接口。",
+        "sha256": "42347ff796ef0ad1200388273360249b795c20026d7b17b46ee943e19a0686c5"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-145",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_RECEIVE_CONTINUITY",
+      "description": "软件接收到发射通道开启或关闭控制结果时，应仅改变发射通道的启停关系，不得停止 AIS 接收处理模块的接收、解析和上报处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_RECEIVE_CONTINUITY",
+        "text": "需求标识符：AIS_SRS_RECEIVE_CONTINUITY\n\n软件接收到发射通道开启或关闭控制结果时，应仅改变发射通道的启停关系，不得停止 AIS 接收处理模块的接收、解析和上报处理。",
+        "sha256": "6caf1df42b85c58b966c62349c22677ed06158fb3a99e47b59ee3b0f3541a314"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-146",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_NAVIGATION_DATA_RECEIVE",
+      "description": "软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+        "sha256": "4b9b1c49c101170fec69601416828037276ebb76a0095820f1ec475aab0eda48"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-147",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+      "description": "软件应兼容 NMEA-0183 通信协议，并按照双方确认的软件接口协议接收上位机下发的导航数据；未由现有资料规定的接口字段和交互细节不在本章节另行限定。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY\n\n软件应兼容 NMEA-0183 通信协议，并按照双方确认的软件接口协议接收上位机下发的导航数据；未由现有资料规定的接口字段和交互细节不在本章节另行限定。",
+        "sha256": "f2a6ba3ce822bc59c4dc9a5ea8611bbcf143e2a457bea545466ce2b4b95ac808"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-148",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_NAVIGATION_DATA_VALIDATION",
+      "description": "软件应对接收的外部导航数据进行有效性检查；未通过检查的导航数据不得进入相应的 AIS 发射处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_VALIDATION\n\n软件应对接收的外部导航数据进行有效性检查；未通过检查的导航数据不得进入相应的 AIS 发射处理。",
+        "sha256": "c9e712efa8517b121ea77e61e8c2f786e4d2ccbf187994cc98a2c701a45f9894"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-149",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_NAVIGATION_SOURCE_BOUNDARY",
+      "description": "软件应使用来自上位机的外部导航数据参与 AIS 发射处理，不得设置或依赖外接 GNSS 定位天线，不得接收或依赖 PPS 秒脉冲同步信号。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_SOURCE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_SOURCE_BOUNDARY\n\n软件应使用来自上位机的外部导航数据参与 AIS 发射处理，不得设置或依赖外接 GNSS 定位天线，不得接收或依赖 PPS 秒脉冲同步信号。",
+        "sha256": "f3db75dc7db748855517f6e0115199d40c9f416e49783d53135d003687ab83db"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-150",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_RESULT_FORM",
+      "description": "软件应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM\n\n软件应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果。",
+        "sha256": "a719abd022ed82affe158646227d9fd04d5ecfb223267579aaff700387c7e930"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-151",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_AIS_SIGNAL_TRANSMIT",
+      "description": "在发射通道处于开启状态时，软件应将有效 AIS 发射处理结果交给 AIS 核心板射频发射部分，由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成 AIS 信号对外发射；软件不得将射频信号实际发射描述为软件执行动作。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT",
+        "text": "需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT\n\n在发射通道处于开启状态时，软件应将有效 AIS 发射处理结果交给 AIS 核心板射频发射部分，由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成 AIS 信号对外发射；软件不得将射频信号实际发射描述为软件执行动作。",
+        "sha256": "7a58dd0ad50c71a87843a8b807cafc08bda3bf7e63d2dd6a20f6606186bd9102"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-152",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+      "description": "软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+        "sha256": "ea0aa5a6cef30454ea1349de726ed9c7ea5fb32d590e18513d321083a3579225"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-153",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_CONTROL_VALIDATION",
+      "description": "软件应对发射开启或关闭指令进行有效性检查，并将通过检查的指令转换为发射通道启停控制结果。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION\n\n软件应对发射开启或关闭指令进行有效性检查，并将通过检查的指令转换为发射通道启停控制结果。",
+        "sha256": "5afd4eb59bf61b9596d322d440e8f6c633aaff534f74d67cdfc16fd65f9dcb67"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-154",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_CHANNEL_ENABLE",
+      "description": "当有效发射开启指令形成发射通道开启控制结果时，软件应允许导航数据与 AIS 发射处理模块形成的有效 AIS 发射结果进入射频发射链路。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CHANNEL_ENABLE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CHANNEL_ENABLE\n\n当有效发射开启指令形成发射通道开启控制结果时，软件应允许导航数据与 AIS 发射处理模块形成的有效 AIS 发射结果进入射频发射链路。",
+        "sha256": "825c34f1ef06723a4667337f5f5a417d65a2c37d89248aa3f915e9d610a44118"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-155",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_CHANNEL_DISABLE",
+      "description": "当有效发射关闭指令形成发射通道关闭控制结果时，软件应使 AIS 核心板停止 AIS 信号发射。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CHANNEL_DISABLE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CHANNEL_DISABLE\n\n当有效发射关闭指令形成发射通道关闭控制结果时，软件应使 AIS 核心板停止 AIS 信号发射。",
+        "sha256": "513b57f442c30365c9ff29f31ce4c903a8f892c1f19867dc7839ee3f1a11d20f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-156",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+      "description": "发射通道启停控制结果不得作用于 AIS 接收处理模块；在发射通道开启或关闭期间，软件应继续执行 AIS 接收、解析和接收数据上报处理。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE\n\n发射通道启停控制结果不得作用于 AIS 接收处理模块；在发射通道开启或关闭期间，软件应继续执行 AIS 接收、解析和接收数据上报处理。",
+        "sha256": "575784d53bd8f2ba65869e7a9f9acca11ee342154a92dd7f5f1822e45f8e7f06"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-157",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_DATA_FORM",
+      "description": "上位机侧配套配置软件应形成设备 IP 地址、名称等配置数据。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_FORM",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_FORM\n\n上位机侧配套配置软件应形成设备 IP 地址、名称等配置数据。",
+        "sha256": "0db678e7bef03bd758d7d07dbb0b65667800d6ad60eb9d4cff36570234b023c0"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-158",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_DATA_DELIVERY",
+      "description": "上位机侧配套配置软件应按照双方确认的软件接口协议，通过既有以太网通信链路下发设备配置数据；配置数据应经串口转接板完成以太网与 TTL 接口转换后进入板载软件。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY\n\n上位机侧配套配置软件应按照双方确认的软件接口协议，通过既有以太网通信链路下发设备配置数据；配置数据应经串口转接板完成以太网与 TTL 接口转换后进入板载软件。",
+        "sha256": "cdb615ae67a00c7dda8ed84e54271cc136925b08cf8b78aee956e324c0ed92b5"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-159",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_DATA_RECEIVE",
+      "description": "板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE\n\n板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+        "sha256": "872092eeccc98b9f2109da2a27b7c9ffc1e86c4af0db7bc4966ba1d6c863c210"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-160",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_DATA_VALIDATION",
+      "description": "设备配置处理模块应对接收的 IP 地址、名称等配置数据进行有效性检查，并区分通过检查的有效配置数据和异常配置数据。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION\n\n设备配置处理模块应对接收的 IP 地址、名称等配置数据进行有效性检查，并区分通过检查的有效配置数据和异常配置数据。",
+        "sha256": "49dadbbced93b6d870ead56d2d97e7195916481d0e4b35f075271d4606f9e962"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-161",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_RESULT_FORM",
+      "description": "对于通过检查的配置数据，软件应形成相应的设备配置结果；对于异常配置数据，软件不得使用其改变当前设备状态。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM\n\n对于通过检查的配置数据，软件应形成相应的设备配置结果；对于异常配置数据，软件不得使用其改变当前设备状态。",
+        "sha256": "ec29d4774122cd118a318c10cf77e358d43beaae52a4e20b3b8bf2b48c2709b5"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-162",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_CONFIGURATION_INTERFACE_REUSE",
+      "description": "设备配置处理功能应复用既有上位机通信链路，不得增加独立的外部配置接口，也不得绕过串口转接板直接与 AIS 核心板建立外部连接。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_INTERFACE_REUSE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_INTERFACE_REUSE\n\n设备配置处理功能应复用既有上位机通信链路，不得增加独立的外部配置接口，也不得绕过串口转接板直接与 AIS 核心板建立外部连接。",
+        "sha256": "2d11db35186f05c11025c7d718d51412e0794a8ca011eb07a5811b789791035d"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-163",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_EXTERNAL_COMMUNICATION_LINK",
+      "description": "软件参与的外部通信应以系统唯一的 10/100 Mbps 自适应以太网通信接口为对外链路；设备与上位机之间的数据内容和交互规则应以双方确认的软件接口协议为准。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_EXTERNAL_COMMUNICATION_LINK",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_COMMUNICATION_LINK\n\n软件参与的外部通信应以系统唯一的 10/100 Mbps 自适应以太网通信接口为对外链路；设备与上位机之间的数据内容和交互规则应以双方确认的软件接口协议为准。",
+        "sha256": "4d20891b73203acbe64141cf6b1f1f8eff4545e013b7f01c301f3d57f4ea848a"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-164",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_INTERNAL_TTL_COMMUNICATION",
+      "description": "软件应通过 AIS 核心板与串口转接板之间的 TTL 链路双向传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION\n\n软件应通过 AIS 核心板与串口转接板之间的 TTL 链路双向传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态。",
+        "sha256": "b24bf8148fca4a5f612e4b07f745fe7808d11b897993efdfe3ad005322b6d943"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-165",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_RESULT_FORMAT_CONSTRAINT",
+      "description": "软件应按现有资料规定的格式组织输出结果，其中 AIS 接收结果按标准 AIVDM 数据格式传递给上位机；软件不得扩展资料未规定的报文结构、通信状态机、重传、超时、校验方式、缓存或连接管理机制。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_RESULT_FORMAT_CONSTRAINT",
+        "text": "需求标识符：AIS_SRS_RESULT_FORMAT_CONSTRAINT\n\n软件应按现有资料规定的格式组织输出结果，其中 AIS 接收结果按标准 AIVDM 数据格式传递给上位机；软件不得扩展资料未规定的报文结构、通信状态机、重传、超时、校验方式、缓存或连接管理机制。",
+        "sha256": "ec29c19c6e1f258a43d148151e49763e36d3651c6ec687bc4216342e1b799f6f"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-166",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_COMMUNICATION_RECOVERY",
+      "description": "通信出现异常时，软件不得使用不完整或未通过检查的数据；通信恢复后，软件应沿既有 TTL、串口转接板和以太网链路继续进行数据传递。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_COMMUNICATION_RECOVERY",
+        "text": "需求标识符：AIS_SRS_COMMUNICATION_RECOVERY\n\n通信出现异常时，软件不得使用不完整或未通过检查的数据；通信恢复后，软件应沿既有 TTL、串口转接板和以太网链路继续进行数据传递。",
+        "sha256": "946eed4764553e93647d36283ff15ac01476059be3e9c00358727acf94998f78"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "object",
+      "schema_version": 1,
+      "id": "REQ-SW-167",
+      "object_type": "REQ",
+      "category": "SW",
+      "name": "AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+      "description": "软件应通过数据处理结果和控制结果与 AIS 核心板协同完成 AIS 业务；AIS 信号的实际接收与发射由 AIS 核心板射频部分、射频接口、天线馈线和 AIS 天线完成，软件不得替代上述硬件职责。",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY\n\n软件应通过数据处理结果和控制结果与 AIS 核心板协同完成 AIS 业务；AIS 信号的实际接收与发射由 AIS 核心板射频部分、射频接口、天线馈线和 AIS 天线完成，软件不得替代上述硬件职责。",
+        "sha256": "67418f47cc342170e0ec4921566cbd32d236dcc3a8055312e822fb4aa2ddb5e1"
+      },
+      "version": "1.0",
+      "baseline": "未建立",
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    }
+  ],
+  "relations": [
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0320",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-131",
+      "to_id": "REQ-SW-005",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/启动与自检处理功能/需求标识符：AIS_SOFTWARE_AUTO_START",
+        "text": "需求标识符：AIS_SOFTWARE_AUTO_START\n\n设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，进入启动与自检处理。",
+        "sha256": "6681067e57ae6a87c12d5ebf1c22276f4e116a73134f95aeeb9af9db62dd84a8"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0321",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-132",
+      "to_id": "REQ-SW-006",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/启动与自检处理功能/需求标识符：AIS_STARTUP_SELF_CHECK",
+        "text": "需求标识符：AIS_STARTUP_SELF_CHECK\n\n软件启动后，应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动和自检处理，形成自检结果或异常状态信息。",
+        "sha256": "37903647f4d6e418ce351ef0649434ac0758043ce767c983b5e3a923fb8af947"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0322",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-133",
+      "to_id": "REQ-SW-007",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/启动与自检处理功能/需求标识符：AIS_EXTERNAL_INPUT_VALIDATION",
+        "text": "需求标识符：AIS_EXTERNAL_INPUT_VALIDATION\n\n软件接收到外部输入数据和控制指令时，应先进行有效性检查；未通过检查的数据和指令不得直接进入相应业务处理。",
+        "sha256": "ec56db0be8e747119e43015ddeb161b703fae42c56a13ea0b1f704971b65ceee"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0323",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-134",
+      "to_id": "REQ-SW-008",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/启动与自检处理功能/需求标识符：AIS_SELF_CHECK_STATUS_REPORT",
+        "text": "需求标识符：AIS_SELF_CHECK_STATUS_REPORT\n\n启动与自检处理形成的、需要通知上位机的自检结果或异常状态信息，应交给通信数据接入与分发模块，并经 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路发送至上位机。",
+        "sha256": "20fe4b49e4085fa192ba2fbc76d32ac7f6a0372bee2e694b82bd277cda272b93"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0324",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-135",
+      "to_id": "REQ-SW-009",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/启动与自检处理功能/需求标识符：AIS_POWER_FUNCTION_BOUNDARY",
+        "text": "需求标识符：AIS_POWER_FUNCTION_BOUNDARY\n\n软件应参与工作电源获得后的自动加载、启动和自检处理，但不得承担电源板的供电转换，也不得将硬件接口防护动作描述为软件执行功能。",
+        "sha256": "ef44a8d1125adf88b7de3878b6270496380c2057b20c0e88d46923a68e99fa74"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0325",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-136",
+      "to_id": "REQ-SW-010",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信数据接入与分发功能/需求标识符：AIS_UPLINK_DATA_RECEIVE",
+        "text": "需求标识符：AIS_UPLINK_DATA_RECEIVE\n\n软件应接收串口转接板经 TTL 链路送达的上位机数据，接收对象至少包括外部导航数据、发射控制指令和设备配置数据。",
+        "sha256": "dbbad9b30fc895e4f8226b43f458c428032c9adf3cda86bbf2db5f87cfc043ca"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0326",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-137",
+      "to_id": "REQ-SW-011",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信数据接入与分发功能/需求标识符：AIS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "需求标识符：AIS_DATA_PURPOSE_IDENTIFICATION\n\n软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+        "sha256": "9a69e77adb6ed89e890a8d28424d75251af2f21c7bde41240a92be671cbff70c"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0327",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-138",
+      "to_id": "REQ-SW-012",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信数据接入与分发功能/需求标识符：AIS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "ed6a54043c1f503073bee55e2333b051e4265db4807bcc8cc62343e53d53cbac"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0328",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-139",
+      "to_id": "REQ-SW-013",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信数据接入与分发功能/需求标识符：AIS_COMMUNICATION_INPUT_FILTER",
+        "text": "需求标识符：AIS_COMMUNICATION_INPUT_FILTER\n\n通信数据接入与分发模块接收到异常或未通过有效性检查的数据时，不得将其分发给相应业务处理模块；通信恢复后，软件应沿既有链路继续传递通过检查的数据。",
+        "sha256": "76d6b48c87e2b0361b8d82046f6bb2836f43615b5ac3ea4c458a45f396244273"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0329",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-140",
+      "to_id": "REQ-SW-014",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信数据接入与分发功能/需求标识符：AIS_ETHERNET_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_ETHERNET_INTERFACE_BOUNDARY\n\n软件应通过串口转接板与外部上位机进行以太网数据交互，不得跨越串口转接板的硬件边界直接操作外部以太网接口。",
+        "sha256": "9340b5840758caf860d405f391f828c20daeab3a14b1c68d9e382573a86a4966"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0330",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-141",
+      "to_id": "REQ-SW-015",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS 接收处理功能/需求标识符：AIS_AIS_SIGNAL_INPUT",
+        "text": "需求标识符：AIS_AIS_SIGNAL_INPUT\n\n软件应接收 AIS 核心板射频接收部分从 AIS 天线、天线馈线和射频接口接收链路取得的 AIS 信息，并在 AIS 核心板内参与 AIS 信息接收处理。",
+        "sha256": "64f550381442283477330a570eada28eac9fe67dd21743cd9338d7825faa3deb"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0331",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-142",
+      "to_id": "REQ-SW-016",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS 接收处理功能/需求标识符：AIS_AIS_MESSAGE_PARSE",
+        "text": "需求标识符：AIS_AIS_MESSAGE_PARSE\n\n软件应对取得的 AIS 信息进行解析，并对解析结果进行检查，以区分通过检查的有效结果和未通过检查的结果。",
+        "sha256": "650126fccc2c329516df1118791e3e77ca8ffaf6d297029e95a1a6d244794f96"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0332",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-143",
+      "to_id": "REQ-SW-017",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS 接收处理功能/需求标识符：AIS_AIVDM_RESULT_FORM",
+        "text": "需求标识符：AIS_AIVDM_RESULT_FORM\n\n软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+        "sha256": "59695e861ed8f025840a5931cca8e16326f96546bfc6b998ec68f75005b334ee"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0333",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-144",
+      "to_id": "REQ-SW-018",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS 接收处理功能/需求标识符：AIS_AIVDM_UPLINK_REPORT",
+        "text": "需求标识符：AIS_AIVDM_UPLINK_REPORT\n\n软件应将形成的 AIVDM 数据交给通信数据接入与分发模块，使其沿 TTL 通信、串口转接板和以太网链路传递至上位机；上位机侧传输使用系统既有的 10/100 Mbps 自适应以太网通信接口。",
+        "sha256": "d0f988aace302f395d73960facd48822c386c3185b864b504d7c551928800304"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0334",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-145",
+      "to_id": "REQ-SW-019",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/AIS 接收处理功能/需求标识符：AIS_RECEIVE_CONTINUITY",
+        "text": "需求标识符：AIS_RECEIVE_CONTINUITY\n\n软件接收到发射通道开启或关闭控制结果时，应仅改变发射通道的启停关系，不得停止 AIS 接收处理模块的接收、解析和上报处理。",
+        "sha256": "628c8bb432589a840ff6f377a010c575dcdf640b2ee432efbadc9c385fe7334e"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0335",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-146",
+      "to_id": "REQ-SW-020",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_NAVIGATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_NAVIGATION_DATA_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+        "sha256": "ce4e611e356ff893f02c151147b3649dbca7f37c1b5c2d4b2efcc900d15f68a8"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0336",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-147",
+      "to_id": "REQ-SW-021",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+        "text": "需求标识符：AIS_NAVIGATION_PROTOCOL_COMPATIBILITY\n\n软件应兼容 NMEA-0183 通信协议，并按照双方确认的软件接口协议接收上位机下发的导航数据；未由现有资料规定的接口字段和交互细节不在本章节另行限定。",
+        "sha256": "fc35dcf77223ec73747d3e8e036851050a0d7b1de6872416e21ed5ea29302f84"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0337",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-148",
+      "to_id": "REQ-SW-022",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_NAVIGATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_NAVIGATION_DATA_VALIDATION\n\n软件应对接收的外部导航数据进行有效性检查；未通过检查的导航数据不得进入相应的 AIS 发射处理。",
+        "sha256": "a6172040aed6fd16d276c45863750a3fffe883173e8b430be1e65326b2def85b"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0338",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-149",
+      "to_id": "REQ-SW-023",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_NAVIGATION_SOURCE_BOUNDARY",
+        "text": "需求标识符：AIS_NAVIGATION_SOURCE_BOUNDARY\n\n软件应使用来自上位机的外部导航数据参与 AIS 发射处理，不得设置或依赖外接 GNSS 定位天线，不得接收或依赖 PPS 秒脉冲同步信号。",
+        "sha256": "b2eeb41074715056c1aa3153b392876500fc4cc61e08c4aa7f69961069c95010"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0339",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-150",
+      "to_id": "REQ-SW-024",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_TRANSMIT_RESULT_FORM",
+        "text": "需求标识符：AIS_TRANSMIT_RESULT_FORM\n\n软件应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果。",
+        "sha256": "f74e895b24729915a567d25ec43f1b86a85ac7b7986a37512dfda9672f66a777"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0340",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-151",
+      "to_id": "REQ-SW-025",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/导航数据与 AIS 发射处理功能/需求标识符：AIS_AIS_SIGNAL_TRANSMIT",
+        "text": "需求标识符：AIS_AIS_SIGNAL_TRANSMIT\n\n在发射通道处于开启状态时，软件应将有效 AIS 发射处理结果交给 AIS 核心板射频发射部分，由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成 AIS 信号对外发射；软件不得将射频信号实际发射描述为软件执行动作。",
+        "sha256": "efea201495faa02d9416a428ffda65bf7496f252ec9b52e945dd6ae8625b0564"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0341",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-152",
+      "to_id": "REQ-SW-026",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/发射控制处理功能/需求标识符：AIS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "需求标识符：AIS_TRANSMIT_CONTROL_COMMAND_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+        "sha256": "564be89b2051e0aed19fa7aa37e09b9adcbd07090205a66cc76f7838c0a9dd2e"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0342",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-153",
+      "to_id": "REQ-SW-027",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/发射控制处理功能/需求标识符：AIS_TRANSMIT_CONTROL_VALIDATION",
+        "text": "需求标识符：AIS_TRANSMIT_CONTROL_VALIDATION\n\n软件应对发射开启或关闭指令进行有效性检查，并将通过检查的指令转换为发射通道启停控制结果。",
+        "sha256": "80cd8795c493831d735cc861dba97d2977162e054e70451aecff66878f9a62d1"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0343",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-154",
+      "to_id": "REQ-SW-028",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/发射控制处理功能/需求标识符：AIS_TRANSMIT_CHANNEL_ENABLE",
+        "text": "需求标识符：AIS_TRANSMIT_CHANNEL_ENABLE\n\n当有效发射开启指令形成发射通道开启控制结果时，软件应允许导航数据与 AIS 发射处理模块形成的有效 AIS 发射结果进入射频发射链路。",
+        "sha256": "085bb71c3d4445eff51135a1e6fe27e019a5ef13af71cf7857576b6b856312e1"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0344",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-155",
+      "to_id": "REQ-SW-029",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/发射控制处理功能/需求标识符：AIS_TRANSMIT_CHANNEL_DISABLE",
+        "text": "需求标识符：AIS_TRANSMIT_CHANNEL_DISABLE\n\n当有效发射关闭指令形成发射通道关闭控制结果时，软件应使 AIS 核心板停止 AIS 信号发射。",
+        "sha256": "a984776031b00acb83eb1e478809f8d45e335eaa6e154d81d87d1162400d388a"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0345",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-156",
+      "to_id": "REQ-SW-030",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/发射控制处理功能/需求标识符：AIS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+        "text": "需求标识符：AIS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE\n\n发射通道启停控制结果不得作用于 AIS 接收处理模块；在发射通道开启或关闭期间，软件应继续执行 AIS 接收、解析和接收数据上报处理。",
+        "sha256": "496892c7bd3c784b5a353b30581a0de5ae0dbd916f98385d83619e845e803ec1"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0346",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-157",
+      "to_id": "REQ-SW-031",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_DATA_FORM",
+        "text": "需求标识符：AIS_CONFIGURATION_DATA_FORM\n\n上位机侧配套配置软件应形成设备 IP 地址、名称等配置数据。",
+        "sha256": "17fd4882ed9afc966361a4df06e509d06ee97fb0c6d59e79fd68bc3dc24a5ad2"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0347",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-158",
+      "to_id": "REQ-SW-032",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_DATA_DELIVERY",
+        "text": "需求标识符：AIS_CONFIGURATION_DATA_DELIVERY\n\n上位机侧配套配置软件应按照双方确认的软件接口协议，通过既有以太网通信链路下发设备配置数据；配置数据应经串口转接板完成以太网与 TTL 接口转换后进入板载软件。",
+        "sha256": "2f2075b21cbfe981e4189171419cd46c5275e509e36b848d9992682d9ef0e5f2"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0348",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-159",
+      "to_id": "REQ-SW-033",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_CONFIGURATION_DATA_RECEIVE\n\n板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+        "sha256": "4a6d7fe38e7122f9721e81c4618c4252f9e7fde4e9a29a8cb43b0050a986e0c4"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0349",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-160",
+      "to_id": "REQ-SW-034",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_CONFIGURATION_DATA_VALIDATION\n\n设备配置处理模块应对接收的 IP 地址、名称等配置数据进行有效性检查，并区分通过检查的有效配置数据和异常配置数据。",
+        "sha256": "8f5af31879f196278df8452bed1c21e059d1fce226070ecd6a9e41fda549bf61"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0350",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-161",
+      "to_id": "REQ-SW-035",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_RESULT_FORM",
+        "text": "需求标识符：AIS_CONFIGURATION_RESULT_FORM\n\n对于通过检查的配置数据，软件应形成相应的设备配置结果；对于异常配置数据，软件不得使用其改变当前设备状态。",
+        "sha256": "e01ba48b9fdcd7cddeecd1011f0fb1ee898b897f9fb418a4bc577724bff17e0e"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0351",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-162",
+      "to_id": "REQ-SW-036",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/设备配置处理功能/需求标识符：AIS_CONFIGURATION_INTERFACE_REUSE",
+        "text": "需求标识符：AIS_CONFIGURATION_INTERFACE_REUSE\n\n设备配置处理功能应复用既有上位机通信链路，不得增加独立的外部配置接口，也不得绕过串口转接板直接与 AIS 核心板建立外部连接。",
+        "sha256": "0150376948a8e96f136fd71912227209077ae11b633e24450f2b9c177d893ca5"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0352",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-163",
+      "to_id": "REQ-SW-037",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信处理与软硬件边界功能/需求标识符：AIS_EXTERNAL_COMMUNICATION_LINK",
+        "text": "需求标识符：AIS_EXTERNAL_COMMUNICATION_LINK\n\n软件参与的外部通信应以系统唯一的 10/100 Mbps 自适应以太网通信接口为对外链路；设备与上位机之间的数据内容和交互规则应以双方确认的软件接口协议为准。",
+        "sha256": "f88c9bc6eb3b86740f15b38da6455597b1a413720973281a797ae14b87844d06"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0353",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-164",
+      "to_id": "REQ-SW-038",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信处理与软硬件边界功能/需求标识符：AIS_INTERNAL_TTL_COMMUNICATION",
+        "text": "需求标识符：AIS_INTERNAL_TTL_COMMUNICATION\n\n软件应通过 AIS 核心板与串口转接板之间的 TTL 链路双向传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态。",
+        "sha256": "a647c778fceeb5aef9ddd96362d02657394e80955f1e868a8a2b524674859fe7"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0354",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-165",
+      "to_id": "REQ-SW-039",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信处理与软硬件边界功能/需求标识符：AIS_RESULT_FORMAT_CONSTRAINT",
+        "text": "需求标识符：AIS_RESULT_FORMAT_CONSTRAINT\n\n软件应按现有资料规定的格式组织输出结果，其中 AIS 接收结果按标准 AIVDM 数据格式传递给上位机；软件不得扩展资料未规定的报文结构、通信状态机、重传、超时、校验方式、缓存或连接管理机制。",
+        "sha256": "08e6b1816fd85406a39a25a9aa646f8a0446096b15cf5ab41c527243a5791a39"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0355",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-166",
+      "to_id": "REQ-SW-040",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信处理与软硬件边界功能/需求标识符：AIS_COMMUNICATION_RECOVERY",
+        "text": "需求标识符：AIS_COMMUNICATION_RECOVERY\n\n通信出现异常时，软件不得使用不完整或未通过检查的数据；通信恢复后，软件应沿既有 TTL、串口转接板和以太网链路继续进行数据传递。",
+        "sha256": "6976e7596642388b58cb3da8f992da89136aa596f275be24fa783415c63d43c0"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    },
+    {
+      "record_type": "relation",
+      "schema_version": 1,
+      "id": "REL-0356",
+      "relation_type": "derived_from",
+      "from_id": "REQ-SW-167",
+      "to_id": "REQ-SW-041",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_function_task.md",
+        "locator": "软件功能要求/通信处理与软硬件边界功能/需求标识符：AIS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+        "text": "需求标识符：AIS_HARDWARE_RESPONSIBILITY_BOUNDARY\n\n软件应通过数据处理结果和控制结果与 AIS 核心板协同完成 AIS 业务；AIS 信号的实际接收与发射由 AIS 核心板射频部分、射频接口、天线馈线和 AIS 天线完成，软件不得替代上述硬件职责。",
+        "sha256": "c2ca92d2921e823e48f7034895df841be838a9f24c40937653243984a9bfedd2"
+      },
+      "status": "active",
+      "created_at": "2026-07-31T07:02:14+00:00",
+      "updated_at": "2026-07-31T07:02:14+00:00"
+    }
+  ]
+}

@@ -4,6 +4,9 @@
 .qa/
 qa/
 tmp/
+backup/
+build/
+node_modules/
 
 # Microsoft Office lock files
 ~$*
