@@ -7,6 +7,7 @@ tmp/
 backup/
 build/
 node_modules/
+process/
 
 # Microsoft Office lock files
 ~$*
