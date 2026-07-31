@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $spec = Join-Path $projectRoot "tools\word_template_inserter\Word_Template_Inserter.spec"
-$version = "V2.03"
+$version = "V2.04"
 $distributionPath = Join-Path $projectRoot "tools\word_template_inserter\dist_$version"
 $artifactName = "Word_Template_Inserter_$version.exe"
 

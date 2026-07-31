@@ -17,7 +17,9 @@ TABLE_CAPTION_RE = re.compile(
 )
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 IMAGE_RE = re.compile(r"^!\[(.*?)\]\((.*)\)\s*$")
-TABLE_SEPARATOR_CELL_RE = re.compile(r"^:?-{3,}:?$")
+# GFM permits one or more hyphens in a delimiter cell.  Keep the whole-cell
+# match so ordinary pipe-prefixed prose is not promoted to a table.
+TABLE_SEPARATOR_CELL_RE = re.compile(r"^:?-+:?$")
 
 
 def strip_line(value: str) -> str:
