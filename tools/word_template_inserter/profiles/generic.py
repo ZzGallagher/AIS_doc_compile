@@ -48,6 +48,20 @@ from ..rendering import (
 MANUAL_HEADING_NUMBER_RE = re.compile(
     r"^\s*\d+(?:\.\d+)+(?:\u3000|\s)+"
 )
+MARKDOWN_TABLE_BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
+
+
+def add_markdown_table_cell_text(paragraph, text: str) -> None:
+    """Render the limited inline formatting allowed in Markdown table cells."""
+    position = 0
+    for match in MARKDOWN_TABLE_BOLD_RE.finditer(text):
+        if match.start() > position:
+            add_plain_text(paragraph, text[position : match.start()])
+        run = paragraph.add_run(match.group(1))
+        run.bold = True
+        position = match.end()
+    if position < len(text):
+        add_plain_text(paragraph, text[position:])
 
 
 def add_markdown_table(
@@ -71,7 +85,7 @@ def add_markdown_table(
             paragraph = cell.paragraphs[0]
             if cell_style:
                 paragraph.style = cell_style
-            add_plain_text(paragraph, text)
+            add_markdown_table_cell_text(paragraph, text)
     return table
 
 

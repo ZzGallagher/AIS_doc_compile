@@ -1009,6 +1009,92 @@ class WordMaterialTests(unittest.TestCase):
                     "".join(node.text or "" for node in control.iter(qn("w:t"))),
                 )
 
+    def test_markdown_table_cell_bold_markers_create_bold_runs_only_in_tables(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            template_path = root / "template.docx"
+            material_path = root / "table.md"
+            output_path = root / "output.docx"
+            template = Document()
+            for style_name in ("Figure Caption", "Table Caption", "Table Text"):
+                template.styles.add_style(style_name, WD_STYLE_TYPE.PARAGRAPH)
+            append_content_control(template, "table_slot")
+            template.save(template_path)
+            material_path.write_text(
+                "正文 **不应解析**\n\n"
+                "| 普通表头 | **加粗表头** | 混合 |\n"
+                "|---|---|---|\n"
+                "| 普通内容 | 前 **加粗内容** 后 | **第一** 和 **第二** |\n"
+                "| 未闭合 **标记 | **** | 结束 |\n",
+                encoding="utf-8",
+            )
+
+            from tools.word_template_inserter.profiles.generic import fill_generic
+
+            fill_generic(
+                template_path,
+                material_path,
+                output_path,
+                target_tag="table_slot",
+                figure_caption_style="Figure Caption",
+                table_caption_style="Table Caption",
+                table_cell_style="Table Text",
+            )
+
+            output = Document(output_path)
+            control = find_content_control_by_tag(output, "table_slot")
+            self.assertIn("正文 **不应解析**", "".join(
+                node.text or "" for node in control.iter(qn("w:t"))
+            ))
+            table = next(control.iter(qn("w:tbl")))
+            table_rows = table.findall(qn("w:tr"))
+            header_bold = table_rows[0].findall(qn("w:tc"))[1]
+            header_runs = list(header_bold.iter(qn("w:r")))
+            self.assertEqual(["加粗表头"], [
+                "".join(node.text or "" for node in run.iter(qn("w:t")))
+                for run in header_runs
+            ])
+            self.assertIsNotNone(header_runs[0].find(qn("w:rPr")))
+            self.assertIsNotNone(header_runs[0].find("./" + qn("w:rPr") + "/" + qn("w:b")))
+            ordinary_header = table_rows[0].findall(qn("w:tc"))[0]
+            ordinary_header_run = next(ordinary_header.iter(qn("w:r")))
+            self.assertIsNone(
+                ordinary_header_run.find("./" + qn("w:rPr") + "/" + qn("w:b"))
+            )
+
+            mixed = table_rows[1].findall(qn("w:tc"))[1]
+            mixed_runs = list(mixed.iter(qn("w:r")))
+            self.assertEqual(
+                ["前 ", "加粗内容", " 后"],
+                ["".join(node.text or "" for node in run.iter(qn("w:t"))) for run in mixed_runs],
+            )
+            self.assertIsNone(mixed_runs[0].find("./" + qn("w:rPr") + "/" + qn("w:b")))
+            self.assertIsNotNone(mixed_runs[1].find("./" + qn("w:rPr") + "/" + qn("w:b")))
+            self.assertIsNone(mixed_runs[2].find("./" + qn("w:rPr") + "/" + qn("w:b")))
+
+            multiple = table_rows[1].findall(qn("w:tc"))[2]
+            self.assertEqual(
+                "第一 和 第二",
+                "".join(node.text or "" for node in multiple.iter(qn("w:t"))),
+            )
+            bold_texts = [
+                "".join(node.text or "" for node in run.iter(qn("w:t")))
+                for run in multiple.iter(qn("w:r"))
+                if run.find("./" + qn("w:rPr") + "/" + qn("w:b")) is not None
+            ]
+            self.assertEqual(["第一", "第二"], bold_texts)
+
+            unmatched = table_rows[2].findall(qn("w:tc"))[0]
+            self.assertEqual(
+                "未闭合 **标记",
+                "".join(node.text or "" for node in unmatched.iter(qn("w:t"))),
+            )
+            empty_marker = table_rows[2].findall(qn("w:tc"))[1]
+            self.assertEqual(
+                "****",
+                "".join(node.text or "" for node in empty_marker.iter(qn("w:t"))),
+            )
+
     def test_unified_cli_matches_materials_per_target(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

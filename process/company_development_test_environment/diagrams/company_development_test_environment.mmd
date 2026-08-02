@@ -1,0 +1,55 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["开发环境：网络、账号、配置和数据隔离"]
+        direction TB
+        N01(["开发人员<br/>编码、调试和代码提交"])
+        N02["开发机<br/>编码、调试和提交代码"]
+        N03[("代码仓库<br/>版本化保存源代码")]
+        N04["代码及构建服务器<br/>持续集成、自动编译和构建"]
+    end
+    subgraph G02["受控版本传递边界"]
+        direction TB
+        N05[("制品库／受控发布<br/>传递待测软件版本")]
+    end
+    subgraph G03["测试环境：网络、账号、配置和数据隔离"]
+        direction TB
+        N06(["测试人员<br/>组织和执行测试活动"])
+        N07["测试客户端<br/>多配置客户端：功能、性能、接口和兼容性测试"]
+        N08["测试服务器<br/>部署待测软件并提供测试服务"]
+        N09["交换机<br/>测试网络连接中心"]
+        N10[("数据库服务器<br/>测试数据持久化存储")]
+        N11[("文件服务器<br/>测试文件和共享资料")]
+        N12[("日志服务器<br/>测试日志和结果追踪")]
+        N13["模拟外部系统<br/>外部系统接口和数据模拟"]
+        N14["目标设备／样机<br/>嵌入式或软硬件结合产品的被测对象"]
+        N15["接口转换设备<br/>连接目标设备与测试网络"]
+        N16["仿真器<br/>目标设备或外部系统行为仿真"]
+        N17["网络分析设备<br/>网络接口和通信分析"]
+        N18["测试仪器<br/>测试测量和结果采集"]
+    end
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 -.->|"构建版本"| N05
+    N05 -.->|"部署版本"| N08
+    N05 -.->|"受控发布"| N14
+    N06 --> N07
+    N07 --> N09
+    N08 --> N09
+    N09 --> N10
+    N09 --> N11
+    N09 --> N12
+    N09 --> N13
+    N09 --> N15
+    N09 --> N18
+    N09 --> N17
+    N09 --> N14
+    N09 --> N16
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N06 terminal;
+    class N02,N04,N07,N08,N09,N13,N14,N15,N16,N17,N18 process;
+    class N03,N05,N10,N11,N12 database;

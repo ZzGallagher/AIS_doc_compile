@@ -1,0 +1,42 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["软件与接口调试验证环境"]
+        direction TB
+        N01["开关电源<br/>DC 27 V供电"]
+        N02["样机一（AIS主板）<br/>板载软件：启动、自检、通信、AIS处理"]
+        N03["串口转接板<br/>以太网与TTL链路衔接"]
+        N04["上位机侧配套软件<br/>通信、导航数据、发射控制和配置"]
+        N05["AIS天线<br/>AIS信号接收与发射"]
+        N06["接口级测试工具<br/>串口、网络和射频测试工具"]
+    end
+    subgraph G02["整机集成与功能性能联调环境"]
+        direction TB
+        N07["开关电源<br/>DC 27 V供电"]
+        N08["样机二（带机箱整机）<br/>板载软件：整机功能与环境检查"]
+        N09["串口转接板<br/>以太网与TTL链路衔接"]
+        N10["上位机侧配套软件<br/>整机通信、控制和配置"]
+        N11["AIS天线<br/>AIS信号接收与发射"]
+        N12["功能和性能检查<br/>环境试验前后检查"]
+    end
+    subgraph G03["环境试验现场"]
+        direction TB
+        N13["样机二（带机箱整机）<br/>环境试验被测对象"]
+        N14["环境应力筛选及高低温摸底试验<br/>甲方开展的环境试验"]
+        N15["功能和性能检查<br/>环境试验前后检查"]
+    end
+    N01 --> N02
+    N02 <--> N03
+    N03 <--> N04
+    N02 <--> N05
+    N07 --> N08
+    N08 <--> N09
+    N09 <--> N10
+    N08 <--> N11
+    N13 --> N14
+    N14 --> N15
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03,N04,N05,N06,N07,N08,N09,N10,N11,N12,N13,N14,N15 process;

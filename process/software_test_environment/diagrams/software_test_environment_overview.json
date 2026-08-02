@@ -1,0 +1,61 @@
+{
+  "name": "software-test-environment-overview",
+  "type": "hardware-software-architecture",
+  "direction": "FREE",
+  "canvas": { "width": 1380, "height": 960 },
+  "groups": [
+    { "id": "G01", "label": "软件与接口调试验证环境", "layout": "freeform", "x": 30, "y": 30, "width": 1320, "height": 290, "order": 1 },
+    { "id": "G02", "label": "整机集成与功能性能联调环境", "layout": "freeform", "x": 30, "y": 350, "width": 1320, "height": 290, "order": 2 },
+    { "id": "G03", "label": "环境试验现场", "layout": "freeform", "x": 30, "y": 670, "width": 1320, "height": 240, "order": 3 }
+  ],
+  "nodes": [
+    { "id": "N01", "label": "开关电源", "details": "DC 27 V供电", "shape": "process", "group": "G01", "x": 70, "y": 125, "width": 190, "height": 80, "ports": [{ "id": "power", "side": "right", "offset": 0.5, "type": "power" }] },
+    { "id": "N02", "label": "样机一（AIS主板）", "details": "板载软件：启动、自检、通信、AIS处理", "shape": "process", "group": "G01", "x": 330, "y": 115, "width": 250, "height": 100, "ports": [
+      { "id": "power", "side": "left", "offset": 0.5, "type": "power" },
+      { "id": "ttl", "side": "right", "offset": 0.5, "type": "communication" },
+      { "id": "rf", "side": "bottom", "offset": 0.5, "type": "rf" },
+      { "id": "test", "side": "bottom", "offset": 0.2, "type": "test" }
+    ] },
+    { "id": "N03", "label": "串口转接板", "details": "以太网与TTL链路衔接", "shape": "process", "group": "G01", "x": 650, "y": 125, "width": 220, "height": 80, "ports": [
+      { "id": "ttl", "side": "left", "offset": 0.5, "type": "communication" },
+      { "id": "eth", "side": "right", "offset": 0.5, "type": "communication" }
+    ] },
+    { "id": "N04", "label": "上位机侧配套软件", "details": "通信、导航数据、发射控制和配置", "shape": "process", "group": "G01", "x": 940, "y": 115, "width": 280, "height": 100, "ports": [{ "id": "eth", "side": "left", "offset": 0.5, "type": "communication" }] },
+    { "id": "N05", "label": "AIS天线", "details": "AIS信号接收与发射", "shape": "process", "group": "G01", "x": 330, "y": 235, "width": 230, "height": 65, "ports": [{ "id": "rf", "side": "top", "offset": 0.5, "type": "rf" }] },
+    { "id": "N06", "label": "接口级测试工具", "details": "串口、网络和射频测试工具", "shape": "process", "group": "G01", "x": 940, "y": 235, "width": 280, "height": 65, "ports": [{ "id": "test", "side": "left", "offset": 0.5, "type": "test" }] },
+
+    { "id": "N07", "label": "开关电源", "details": "DC 27 V供电", "shape": "process", "group": "G02", "x": 70, "y": 445, "width": 190, "height": 80, "ports": [{ "id": "power", "side": "right", "offset": 0.5, "type": "power" }] },
+    { "id": "N08", "label": "样机二（带机箱整机）", "details": "板载软件：整机功能与环境检查", "shape": "process", "group": "G02", "x": 330, "y": 435, "width": 250, "height": 100, "ports": [
+      { "id": "power", "side": "left", "offset": 0.5, "type": "power" },
+      { "id": "ttl", "side": "right", "offset": 0.5, "type": "communication" },
+      { "id": "rf", "side": "bottom", "offset": 0.5, "type": "rf" },
+      { "id": "test", "side": "bottom", "offset": 0.2, "type": "test" }
+    ] },
+    { "id": "N09", "label": "串口转接板", "details": "以太网与TTL链路衔接", "shape": "process", "group": "G02", "x": 650, "y": 445, "width": 220, "height": 80, "ports": [
+      { "id": "ttl", "side": "left", "offset": 0.5, "type": "communication" },
+      { "id": "eth", "side": "right", "offset": 0.5, "type": "communication" }
+    ] },
+    { "id": "N10", "label": "上位机侧配套软件", "details": "整机通信、控制和配置", "shape": "process", "group": "G02", "x": 940, "y": 435, "width": 280, "height": 100, "ports": [{ "id": "eth", "side": "left", "offset": 0.5, "type": "communication" }] },
+    { "id": "N11", "label": "AIS天线", "details": "AIS信号接收与发射", "shape": "process", "group": "G02", "x": 330, "y": 555, "width": 230, "height": 65, "ports": [{ "id": "rf", "side": "top", "offset": 0.5, "type": "rf" }] },
+    { "id": "N12", "label": "功能和性能检查", "details": "环境试验前后检查", "shape": "process", "group": "G02", "x": 940, "y": 555, "width": 280, "height": 65, "ports": [{ "id": "test", "side": "left", "offset": 0.5, "type": "test" }] },
+
+    { "id": "N13", "label": "样机二（带机箱整机）", "details": "环境试验被测对象", "shape": "process", "group": "G03", "x": 150, "y": 750, "width": 250, "height": 80, "ports": [{ "id": "test", "side": "right", "offset": 0.5, "type": "test" }] },
+    { "id": "N14", "label": "环境应力筛选及高低温摸底试验", "details": "甲方开展的环境试验", "shape": "process", "group": "G03", "x": 510, "y": 750, "width": 330, "height": 80, "ports": [
+      { "id": "in", "side": "left", "offset": 0.5, "type": "test" },
+      { "id": "out", "side": "right", "offset": 0.5, "type": "test" }
+    ] },
+    { "id": "N15", "label": "功能和性能检查", "details": "环境试验前后检查", "shape": "process", "group": "G03", "x": 950, "y": 750, "width": 250, "height": 80, "ports": [{ "id": "test", "side": "left", "offset": 0.5, "type": "test" }] }
+  ],
+  "edges": [
+    { "from": "N01.power", "to": "N02.power", "kind": "normal", "relation": "power", "route": "orthogonal" },
+    { "from": "N02.ttl", "to": "N03.ttl", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N03.eth", "to": "N04.eth", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N02.rf", "to": "N05.rf", "kind": "bidirectional", "relation": "rf", "route": "orthogonal" },
+    { "from": "N07.power", "to": "N08.power", "kind": "normal", "relation": "power", "route": "orthogonal" },
+    { "from": "N08.ttl", "to": "N09.ttl", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.eth", "to": "N10.eth", "kind": "bidirectional", "relation": "communication", "route": "orthogonal" },
+    { "from": "N08.rf", "to": "N11.rf", "kind": "bidirectional", "relation": "rf", "route": "orthogonal" },
+    { "from": "N13.test", "to": "N14.in", "kind": "normal", "relation": "test", "route": "orthogonal" },
+    { "from": "N14.out", "to": "N15.test", "kind": "normal", "relation": "test", "route": "orthogonal" }
+  ]
+}

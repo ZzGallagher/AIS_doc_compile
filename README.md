@@ -123,7 +123,7 @@ python -m tools.word_template_inserter fill `
 python -m tools.word_template_inserter.gui
 ```
 
-安装 PyInstaller 后可使用 `scripts\build_word_template_inserter.ps1` 构建 `tools\word_template_inserter\dist_V2.04\Word_Template_Inserter_V2.04.exe`。
+安装 PyInstaller 后可使用 `scripts\build_word_template_inserter.ps1` 构建 `tools\word_template_inserter\dist_V2.05\Word_Template_Inserter_V2.05.exe`。
 完整参数和批量行为见 [`tools/word_template_inserter/README.md`](tools/word_template_inserter/README.md)。
 
 ### 3. 填充封面等纯文字 Tag

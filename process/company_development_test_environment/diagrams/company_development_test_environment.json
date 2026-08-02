@@ -1,0 +1,333 @@
+{
+  "name": "company-development-test-environment",
+  "type": "hardware-software-architecture",
+  "direction": "FREE",
+  "canvas": { "width": 1550, "height": 1080 },
+  "groups": [
+    {
+      "id": "G01",
+      "label": "开发环境：网络、账号、配置和数据隔离",
+      "layout": "freeform",
+      "x": 30,
+      "y": 50,
+      "width": 500,
+      "height": 850,
+      "order": 1
+    },
+    {
+      "id": "G02",
+      "label": "受控版本传递边界",
+      "layout": "freeform",
+      "x": 570,
+      "y": 50,
+      "width": 340,
+      "height": 850,
+      "order": 2
+    },
+    {
+      "id": "G03",
+      "label": "测试环境：网络、账号、配置和数据隔离",
+      "layout": "freeform",
+      "x": 950,
+      "y": 50,
+      "width": 570,
+      "height": 980,
+      "order": 3
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "开发人员",
+      "details": "编码、调试和代码提交",
+      "shape": "terminal",
+      "group": "G01",
+      "x": 70,
+      "y": 180,
+      "width": 170,
+      "height": 75,
+      "ports": [
+        { "id": "work", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N02",
+      "label": "开发机",
+      "details": "编码、调试和提交代码",
+      "shape": "process",
+      "group": "G01",
+      "x": 285,
+      "y": 165,
+      "width": 190,
+      "height": 105,
+      "ports": [
+        { "id": "user", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "repo", "side": "bottom", "offset": 0.35, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N03",
+      "label": "代码仓库",
+      "details": "版本化保存源代码",
+      "shape": "database",
+      "group": "G01",
+      "x": 100,
+      "y": 390,
+      "width": 200,
+      "height": 95,
+      "ports": [
+        { "id": "commit", "side": "top", "offset": 0.5, "type": "communication" },
+        { "id": "build", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N04",
+      "label": "代码及构建服务器",
+      "details": "持续集成、自动编译和构建",
+      "shape": "process",
+      "group": "G01",
+      "x": 285,
+      "y": 570,
+      "width": 190,
+      "height": 105,
+      "ports": [
+        { "id": "repo", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "artifact", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N05",
+      "label": "制品库／受控发布",
+      "details": "传递待测软件版本",
+      "shape": "database",
+      "group": "G02",
+      "x": 630,
+      "y": 390,
+      "width": 220,
+      "height": 105,
+      "ports": [
+        { "id": "input", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "server", "side": "right", "offset": 0.35, "type": "communication" },
+        { "id": "target", "side": "right", "offset": 0.7, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N06",
+      "label": "测试人员",
+      "details": "组织和执行测试活动",
+      "shape": "terminal",
+      "group": "G03",
+      "x": 985,
+      "y": 155,
+      "width": 170,
+      "height": 75,
+      "ports": [
+        { "id": "work", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N07",
+      "label": "测试客户端",
+      "details": "多配置客户端：功能、性能、接口和兼容性测试",
+      "shape": "process",
+      "group": "G03",
+      "x": 1210,
+      "y": 135,
+      "width": 250,
+      "height": 115,
+      "ports": [
+        { "id": "user", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "network", "side": "bottom", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N08",
+      "label": "测试服务器",
+      "details": "部署待测软件并提供测试服务",
+      "shape": "process",
+      "group": "G03",
+      "x": 985,
+      "y": 320,
+      "width": 230,
+      "height": 105,
+      "ports": [
+        { "id": "release", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "network", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N09",
+      "label": "交换机",
+      "details": "测试网络连接中心",
+      "shape": "process",
+      "group": "G03",
+      "x": 1220,
+      "y": 430,
+      "width": 180,
+      "height": 90,
+      "ports": [
+        { "id": "client", "side": "top", "offset": 0.25, "type": "communication" },
+        { "id": "server", "side": "top", "offset": 0.75, "type": "communication" },
+        { "id": "db", "side": "bottom", "offset": 0.2, "type": "communication" },
+        { "id": "file", "side": "bottom", "offset": 0.4, "type": "communication" },
+        { "id": "log", "side": "bottom", "offset": 0.6, "type": "communication" },
+        { "id": "system", "side": "bottom", "offset": 0.8, "type": "communication" },
+        { "id": "left1", "side": "left", "offset": 0.35, "type": "communication" },
+        { "id": "left2", "side": "left", "offset": 0.65, "type": "communication" },
+        { "id": "right1", "side": "right", "offset": 0.25, "type": "communication" },
+        { "id": "right2", "side": "right", "offset": 0.5, "type": "communication" },
+        { "id": "right3", "side": "right", "offset": 0.75, "type": "communication" },
+        { "id": "top2", "side": "top", "offset": 0.5, "type": "communication" },
+        { "id": "left3", "side": "left", "offset": 0.85, "type": "communication" },
+        { "id": "bottom3", "side": "bottom", "offset": 0.95, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N10",
+      "label": "数据库服务器",
+      "details": "测试数据持久化存储",
+      "shape": "database",
+      "group": "G03",
+      "x": 985,
+      "y": 610,
+      "width": 200,
+      "height": 90,
+      "ports": [
+        { "id": "network", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N11",
+      "label": "文件服务器",
+      "details": "测试文件和共享资料",
+      "shape": "database",
+      "group": "G03",
+      "x": 1240,
+      "y": 610,
+      "width": 200,
+      "height": 90,
+      "ports": [
+        { "id": "network", "side": "top", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N12",
+      "label": "日志服务器",
+      "details": "测试日志和结果追踪",
+      "shape": "database",
+      "group": "G03",
+      "x": 985,
+      "y": 770,
+      "width": 200,
+      "height": 90,
+      "ports": [
+        { "id": "network", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N13",
+      "label": "模拟外部系统",
+      "details": "外部系统接口和数据模拟",
+      "shape": "process",
+      "group": "G03",
+      "x": 1240,
+      "y": 770,
+      "width": 200,
+      "height": 90,
+      "ports": [
+        { "id": "network", "side": "top", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N14",
+      "label": "目标设备／样机",
+      "details": "嵌入式或软硬件结合产品的被测对象",
+      "shape": "process",
+      "group": "G03",
+      "x": 1120,
+      "y": 925,
+      "width": 250,
+      "height": 80,
+      "ports": [
+        { "id": "network", "side": "top", "offset": 0.5, "type": "communication" },
+        { "id": "release", "side": "left", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N15",
+      "label": "接口转换设备",
+      "details": "连接目标设备与测试网络",
+      "shape": "process",
+      "group": "G03",
+      "x": 980,
+      "y": 470,
+      "width": 190,
+      "height": 80,
+      "ports": [
+        { "id": "network", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N16",
+      "label": "仿真器",
+      "details": "目标设备或外部系统行为仿真",
+      "shape": "process",
+      "group": "G03",
+      "x": 1240,
+      "y": 300,
+      "width": 200,
+      "height": 85,
+      "ports": [
+        { "id": "network", "side": "bottom", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N17",
+      "label": "网络分析设备",
+      "details": "网络接口和通信分析",
+      "shape": "process",
+      "group": "G03",
+      "x": 1240,
+      "y": 540,
+      "width": 200,
+      "height": 80,
+      "ports": [
+        { "id": "network", "side": "left", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N18",
+      "label": "测试仪器",
+      "details": "测试测量和结果采集",
+      "shape": "process",
+      "group": "G03",
+      "x": 985,
+      "y": 540,
+      "width": 190,
+      "height": 80,
+      "ports": [
+        { "id": "network", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "N01.work", "to": "N02.user", "kind": "normal", "relation": "control", "route": "orthogonal" },
+    { "from": "N02.repo", "to": "N03.commit", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N03.build", "to": "N04.repo", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N04.artifact", "to": "N05.input", "label": "构建版本", "kind": "normal", "style": "dashed", "relation": "communication", "route": "orthogonal" },
+    { "from": "N05.server", "to": "N08.release", "label": "部署版本", "kind": "normal", "style": "dashed", "relation": "communication", "route": "orthogonal" },
+    { "from": "N05.target", "to": "N14.release", "label": "受控发布", "kind": "normal", "style": "dashed", "relation": "communication", "route": "orthogonal" },
+    { "from": "N06.work", "to": "N07.user", "kind": "normal", "relation": "control", "route": "orthogonal" },
+    { "from": "N07.network", "to": "N09.client", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N08.network", "to": "N09.server", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.db", "to": "N10.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.file", "to": "N11.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.log", "to": "N12.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.system", "to": "N13.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.left1", "to": "N15.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.left3", "to": "N18.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.right1", "to": "N17.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.right2", "to": "N14.network", "kind": "normal", "relation": "communication", "route": "orthogonal" },
+    { "from": "N09.top2", "to": "N16.network", "kind": "normal", "relation": "communication", "route": "orthogonal" }
+  ]
+}

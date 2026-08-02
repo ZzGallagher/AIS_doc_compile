@@ -86,7 +86,7 @@ python -m tools.word_template_inserter.gui
 PowerShell -ExecutionPolicy Bypass -File .\scripts\build_word_template_inserter.ps1
 ```
 
-当前版本生成文件为 `dist_V2.04\Word_Template_Inserter_V2.04.exe`。CLI 入口仍保持不变；以后发布新版本时同步更新发布目录、EXE 文件名和快捷方式名称。
+当前版本生成文件为 `dist_V2.05\Word_Template_Inserter_V2.05.exe`。CLI 入口仍保持不变；以后发布新版本时同步更新发布目录、EXE 文件名和快捷方式名称。
 
 ### 人工 Word 材料
 
@@ -166,6 +166,10 @@ python -m tools.word_template_inserter fill `
 - `((图: 系统架构图))` → `标题_图`
 - `[[表: 设备组成表]]` → `标题_表`
 - GFM 管道表格 → Word 表格
+- GFM 管道表格表头单元格中的成对 `**文字**` → Word 加粗文字；数据行和其他内容保持普通样式。
+
+Markdown 生成约束要求表头每个单元格都使用非空、成对的 ASCII `**` 标记；表头以外不得使用粗体标记。
+工具仍只在表格单元格识别 `**文字**`，未闭合或空标记按原文字保留；该语法不适用于正文、标题、表题、图题或图片，也不支持 `__文字__`、嵌套或跨单元格加粗。
 
 仍兼容 `((系统架构图))` 和 `[[设备组成表]]`。新内容建议使用带
 `图:` / `表:` 前缀的写法。完整生成约束见
