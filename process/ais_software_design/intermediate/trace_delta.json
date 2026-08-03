@@ -1,0 +1,180 @@
+{
+  "target_kind": "word",
+  "validation": {
+    "content_validated": true,
+    "word_structure_audit": true,
+    "incremental_render_check": true
+  },
+  "objects": [
+    {
+      "temp_id": "@startup-selftest",
+      "object_type": "SW-CMP",
+      "name": "启动与自检处理模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/启动与自检处理模块",
+        "text": "#### 启动与自检处理模块",
+        "sha256": "8fe7aaeaf0545e40f701ff834bcabdb2ad9dd0ef7a5aec437e810078d5be63f6"
+      }
+    },
+    {
+      "temp_id": "@communication-routing",
+      "object_type": "SW-CMP",
+      "name": "通信数据接入与分发模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/通信数据接入与分发模块",
+        "text": "#### 通信数据接入与分发模块",
+        "sha256": "1d38cf97fd4234ae6e4d36bdc632a146eaa6279516d257ba36385942c4fdd502"
+      }
+    },
+    {
+      "temp_id": "@ais-receive",
+      "object_type": "SW-CMP",
+      "name": "AIS 接收处理模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/AIS 接收处理模块",
+        "text": "#### AIS 接收处理模块",
+        "sha256": "8034e3870d24b14c2890c3a088a13a8b65413a95d6378d95ca88da9f1e6d3f41"
+      }
+    },
+    {
+      "temp_id": "@navigation-transmit",
+      "object_type": "SW-CMP",
+      "name": "导航数据与 AIS 发射处理模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/导航数据与 AIS 发射处理模块",
+        "text": "#### 导航数据与 AIS 发射处理模块",
+        "sha256": "bf0fe7d2a24376246591d563689f0fed166dc14ff41f8f2f61a0510339fde4b4"
+      }
+    },
+    {
+      "temp_id": "@transmit-control",
+      "object_type": "SW-CMP",
+      "name": "发射控制处理模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/发射控制处理模块",
+        "text": "#### 发射控制处理模块",
+        "sha256": "8d284d04c01f8680ba99976435d145c81c201a2a1ca881afe90ab7417b3801bd"
+      }
+    },
+    {
+      "temp_id": "@device-configuration",
+      "object_type": "SW-CMP",
+      "name": "设备配置处理模块",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/设备配置处理模块",
+        "text": "#### 设备配置处理模块",
+        "sha256": "00feb0355b746d05446838fe49de6774af7a4865e4698d660d3f96e2ef9f1c8a"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-001",
+      "to_id": "@startup-selftest",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-001",
+        "text": "| 启动与自检处理模块 | 电源供给与上电启动；自检、状态上报与异常恢复 |",
+        "sha256": "3123c61c7147722cc4fccd82c8d1e1ac0baf3820b1916c69d1c531bc08436f73"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-008",
+      "to_id": "@startup-selftest",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-001",
+        "text": "| 启动与自检处理模块 | 电源供给与上电启动；自检、状态上报与异常恢复 |",
+        "sha256": "3123c61c7147722cc4fccd82c8d1e1ac0baf3820b1916c69d1c531bc08436f73"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-002",
+      "to_id": "@communication-routing",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-002",
+        "text": "| 通信数据接入与分发模块 | 上位机通信与接口转换 |",
+        "sha256": "4e0cdd853bf8aab364f70cece7c3794d2938d4f6314e50c0981d0228621c30de"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-003",
+      "to_id": "@ais-receive",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-003",
+        "text": "| AIS 接收处理模块 | AIS 信息接收与上报 |",
+        "sha256": "fbf7a0b7eef004542dd071e7a32653e5ff05a306988d5779a6d795bd57dc4e6e"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-004",
+      "to_id": "@navigation-transmit",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-004",
+        "text": "| 导航数据与 AIS 发射处理模块 | 外部导航信息接收；AIS 信息发射 |",
+        "sha256": "bfd7ef7571411316b716313a575b9e171edfb27d7920379db3941893052342f5"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-005",
+      "to_id": "@navigation-transmit",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-004",
+        "text": "| 导航数据与 AIS 发射处理模块 | 外部导航信息接收；AIS 信息发射 |",
+        "sha256": "bfd7ef7571411316b716313a575b9e171edfb27d7920379db3941893052342f5"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-006",
+      "to_id": "@transmit-control",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-005",
+        "text": "| 发射控制处理模块 | AIS 发射远程控制 |",
+        "sha256": "7992be3a68fb6de3bcd2869ef6e7c5474eee2cf206268a4c0e77156f5910e59a"
+      }
+    },
+    {
+      "relation_type": "allocated_to",
+      "from_id": "FUN-007",
+      "to_id": "@device-configuration",
+      "source": {
+        "document_code": "RSC1.AIS.FB",
+        "path": "process/ais_software_design/markdown/software_design.md",
+        "locator": "系统软件设计/软件功能组成与模块划分/软件逻辑模块及功能对应关系/row-006",
+        "text": "| 设备配置处理模块 | 设备参数配置 |",
+        "sha256": "801db44014eb653c1011013ffb767c28e3588b901f4b173a71822557d205e17b"
+      }
+    }
+  ]
+}

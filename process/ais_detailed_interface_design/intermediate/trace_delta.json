@@ -1,0 +1,885 @@
+{
+  "target_kind": "non_word",
+  "validation": {
+    "content_validated": true
+  },
+  "objects": [
+    {
+      "temp_id": "@IFDES-001",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_ETHERNET_INTERFACE",
+      "description": "针对 AIS_IRS_EXTERNAL_ETHERNET_INTERFACE 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_ETHERNET_INTERFACE",
+        "text": "AIS_IRS_EXTERNAL_ETHERNET_INTERFACE",
+        "sha256": "a8f1c0fd7e1c0d45ab4d08b2af6007f014ca2e63188d2a2ce3d1095210d71d18"
+      }
+    },
+    {
+      "temp_id": "@IFDES-002",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_TTL_INTERFACE",
+      "description": "针对 AIS_IRS_INTERNAL_TTL_INTERFACE 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_TTL_INTERFACE",
+        "text": "AIS_IRS_INTERNAL_TTL_INTERFACE",
+        "sha256": "c39bf7f0c8f60aeb4aac7248b005c43d1e87892eb34eca74d8cb3b7f341f1701"
+      }
+    },
+    {
+      "temp_id": "@IFDES-003",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_MODULE_DATA_FLOW",
+      "description": "针对 AIS_IRS_INTERNAL_MODULE_DATA_FLOW 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "AIS_IRS_INTERNAL_MODULE_DATA_FLOW",
+        "sha256": "77d20f4ce452de406c3a2fb8ab4feb22694ef0efb3a4df90ba07aebca332ffe9"
+      }
+    },
+    {
+      "temp_id": "@IFDES-004",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_RF_BOUNDARY",
+      "description": "针对 AIS_IRS_INTERNAL_RF_BOUNDARY 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_RF_BOUNDARY",
+        "text": "AIS_IRS_INTERNAL_RF_BOUNDARY",
+        "sha256": "20cb20f7a05fb74cea74c6289d136dd3ef1ae0860140d30294c30e71424c5bb3"
+      }
+    },
+    {
+      "temp_id": "@IFDES-005",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+      "description": "针对 AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+        "text": "AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+        "sha256": "dc5d91caa1384de1bbb1f9393456dc67be5a5180d84c65fa06e7e47b4ee7bafd"
+      }
+    },
+    {
+      "temp_id": "@IFDES-006",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+      "description": "针对 AIS_IRS_EXTERNAL_NAVIGATION_INPUT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+        "sha256": "7cf3403b8895c579c2a6fe923f4d5ff8aae5b40606135d2a9d477f9da75d7c33"
+      }
+    },
+    {
+      "temp_id": "@IFDES-007",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+      "description": "针对 AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+        "text": "AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+        "sha256": "cfd7f0a34f6731b651364bc82ea1158ae07dd4b21736efa94628ea0dce2640a7"
+      }
+    },
+    {
+      "temp_id": "@IFDES-008",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+      "description": "针对 AIS_IRS_EXTERNAL_CONFIGURATION_INPUT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+        "sha256": "dd4d6f17e828325a9d9d18d946d4f4b7f5383ff84e85f7191406ef20f188c811"
+      }
+    },
+    {
+      "temp_id": "@IFDES-009",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+      "description": "针对 AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+        "text": "AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+        "sha256": "63eb5cf1f935132d2660168fea84a360b76b863f3d82269ca23252dd35da91d5"
+      }
+    },
+    {
+      "temp_id": "@IFDES-010",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+      "description": "针对 AIS_IRS_EXTERNAL_INPUT_VALIDATION 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+        "text": "AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+        "sha256": "5a922e4267bf47e21b938bbe9b2b7a928dca5a93caf764b4510b27b93a603914"
+      }
+    },
+    {
+      "temp_id": "@IFDES-011",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+      "description": "针对 AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+        "sha256": "c755757caa5a5c689490503a89ab1c405635ffb0f316ebb30ebfad2a2bd4305e"
+      }
+    },
+    {
+      "temp_id": "@IFDES-012",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+      "description": "针对 AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+        "sha256": "ef9933b5d66a0f9a73b97ebcd432728e6fffe5011c3ef251aec0ce58a0194eb2"
+      }
+    },
+    {
+      "temp_id": "@IFDES-013",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+      "description": "针对 AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+        "sha256": "75cbee4e5ffe4ee90b180ddebdd281eba0a5af98d18c06897e1c2029a9a7db10"
+      }
+    },
+    {
+      "temp_id": "@IFDES-014",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+      "description": "针对 AIS_IRS_EXTERNAL_CONFIGURATION_REUSE 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+        "sha256": "b9e690db90fd50257e5137a849f0c5fcf8355fffda7d1d3d5c747ef365c1cd13"
+      }
+    },
+    {
+      "temp_id": "@IFDES-015",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+      "description": "针对 AIS_IRS_INTERNAL_TTL_UPLINK_DATA 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+        "sha256": "8df56da8ab8cf9fe8c71f43763d796810af1444a2379a4bd8f58e1e22a7e7390"
+      }
+    },
+    {
+      "temp_id": "@IFDES-016",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+      "description": "针对 AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+        "sha256": "4f09b216a4f77e4f373d1f1273b2c51249dd44d569572e0534db18e18d3d0355"
+      }
+    },
+    {
+      "temp_id": "@IFDES-017",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+      "description": "针对 AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+        "text": "AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+        "sha256": "372c6cfba0141cf3a989699db9848b8579d5181ed2e01443285c3bb57d27594e"
+      }
+    },
+    {
+      "temp_id": "@IFDES-018",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_NAVIGATION_ROUTING",
+      "description": "针对 AIS_IRS_MODULE_NAVIGATION_ROUTING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_NAVIGATION_ROUTING",
+        "text": "AIS_IRS_MODULE_NAVIGATION_ROUTING",
+        "sha256": "8bd69cb7a3699f4aef3acfc40d67dd8c7455cf23bd598b31b8447238b4238e60"
+      }
+    },
+    {
+      "temp_id": "@IFDES-019",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+      "description": "针对 AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+        "text": "AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+        "sha256": "b8abae5343b57816e116b9f04549a27be9d55bb41c56c471e7798a627ce03e11"
+      }
+    },
+    {
+      "temp_id": "@IFDES-020",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+      "description": "针对 AIS_IRS_MODULE_CONFIGURATION_ROUTING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+        "text": "AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+        "sha256": "4e01386432db877bb4a4960531eb40fccfe401c973b78b8bdd25334337517ddb"
+      }
+    },
+    {
+      "temp_id": "@IFDES-021",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+      "description": "针对 AIS_IRS_MODULE_AIVDM_DISTRIBUTION 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+        "sha256": "2e775580acd1bc4bdfe365eb7fa4a71eedc280c4e25e4ab4a22d7b64462eb968"
+      }
+    },
+    {
+      "temp_id": "@IFDES-022",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+      "description": "针对 AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+        "sha256": "faba49f512e0003c323ffdaf1cfed7e15e956af2ed14cdb02f8c2fc6c17decd5"
+      }
+    },
+    {
+      "temp_id": "@IFDES-023",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+      "description": "针对 AIS_IRS_MODULE_STARTUP_SELF_CHECK 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+        "text": "AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+        "sha256": "f3183d32a4ee46056a44ea50d0e928a05d18f7544588a39b7d960965f2ab3656"
+      }
+    },
+    {
+      "temp_id": "@IFDES-024",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+      "description": "针对 AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+        "sha256": "773309c88b33a42b06c2e4dc4fce1de57fc26c9a62179fd426e6d86e3f4f1b50"
+      }
+    },
+    {
+      "temp_id": "@IFDES-025",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+      "description": "针对 AIS_IRS_MODULE_COMMUNICATION_RECOVERY 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+        "text": "AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+        "sha256": "53c1a1655871be7d3bb8b1c22bc1af95cb4865d522f7ec7df096648fd4110ea6"
+      }
+    },
+    {
+      "temp_id": "@IFDES-026",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_RECEIVE_PROCESSING",
+      "description": "针对 AIS_IRS_RF_RECEIVE_PROCESSING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_RECEIVE_PROCESSING",
+        "text": "AIS_IRS_RF_RECEIVE_PROCESSING",
+        "sha256": "ebf44445010d656f53365f28084908d949427246debba021cdd37358a637d3fe"
+      }
+    },
+    {
+      "temp_id": "@IFDES-027",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+      "description": "针对 AIS_IRS_RF_AIVDM_FORMAT_OUTPUT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+        "text": "AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+        "sha256": "f52c91d4d1a85f8d6b66d58fb38335e41f1101caa57c3a78fd91c34724134dfe"
+      }
+    },
+    {
+      "temp_id": "@IFDES-028",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+      "description": "针对 AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+        "text": "AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+        "sha256": "6063ae3c7af7d371ed6767d6fe9ce232fe3e106860ea18d8591c2278a25618fd"
+      }
+    },
+    {
+      "temp_id": "@IFDES-029",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_NAVIGATION_PROCESSING",
+      "description": "针对 AIS_IRS_RF_NAVIGATION_PROCESSING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_NAVIGATION_PROCESSING",
+        "text": "AIS_IRS_RF_NAVIGATION_PROCESSING",
+        "sha256": "48bae9ec6d6cb1bdb82e6f03cd7287e5ff57beb08683a85f6761528469bac01c"
+      }
+    },
+    {
+      "temp_id": "@IFDES-030",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_NAVIGATION_SOURCE",
+      "description": "针对 AIS_IRS_RF_NAVIGATION_SOURCE 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_NAVIGATION_SOURCE",
+        "text": "AIS_IRS_RF_NAVIGATION_SOURCE",
+        "sha256": "ac25df66fd4ed347417741d98586201f44514016783424c43aef25af46e32f74"
+      }
+    },
+    {
+      "temp_id": "@IFDES-031",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_TRANSMIT_RESULT",
+      "description": "针对 AIS_IRS_RF_TRANSMIT_RESULT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_TRANSMIT_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_RESULT",
+        "sha256": "38439c0bf68529cc221564d1a8293eb21e5144d59146e9ccac67f96f7bb2aa4b"
+      }
+    },
+    {
+      "temp_id": "@IFDES-032",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_TRANSMIT_BOUNDARY",
+      "description": "针对 AIS_IRS_RF_TRANSMIT_BOUNDARY 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_TRANSMIT_BOUNDARY",
+        "text": "AIS_IRS_RF_TRANSMIT_BOUNDARY",
+        "sha256": "3be1f2b1e9fec16e1e1f15863fa274b102a41abb2fe9ba16474e41d3911bc805"
+      }
+    },
+    {
+      "temp_id": "@IFDES-033",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+      "description": "针对 AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+        "text": "AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+        "sha256": "290f7f110103f4892f2f5aba84aacae9311f460617f25cbd2fad86cafadc72d6"
+      }
+    },
+    {
+      "temp_id": "@IFDES-034",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+      "description": "针对 AIS_IRS_RF_TRANSMIT_ENABLE_RESULT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+        "sha256": "a9fbeecbdd6a8c1a32f34be7d35ff1157b743a200f16f4e3a1e0e8c27c8a4d16"
+      }
+    },
+    {
+      "temp_id": "@IFDES-035",
+      "object_type": "IF",
+      "name": "详细接口设计/AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+      "description": "针对 AIS_IRS_RF_TRANSMIT_DISABLE_RESULT 的接口详细设计对象。",
+      "source": {
+        "document_code": "RSC1.AIS.IDD",
+        "path": "config/detailed_interface_design.md",
+        "locator": "### AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+        "sha256": "cbfd1a9fe94ab3ffedeae94faac2a76559310260ecbe5d9901dea905f1ff5fb2"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-030",
+      "to_id": "@IFDES-001",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_ETHERNET_INTERFACE",
+        "text": "AIS_IRS_EXTERNAL_ETHERNET_INTERFACE",
+        "sha256": "a8f1c0fd7e1c0d45ab4d08b2af6007f014ca2e63188d2a2ce3d1095210d71d18"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-031",
+      "to_id": "@IFDES-002",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_TTL_INTERFACE",
+        "text": "AIS_IRS_INTERNAL_TTL_INTERFACE",
+        "sha256": "c39bf7f0c8f60aeb4aac7248b005c43d1e87892eb34eca74d8cb3b7f341f1701"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-032",
+      "to_id": "@IFDES-003",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "AIS_IRS_INTERNAL_MODULE_DATA_FLOW",
+        "sha256": "77d20f4ce452de406c3a2fb8ab4feb22694ef0efb3a4df90ba07aebca332ffe9"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-033",
+      "to_id": "@IFDES-004",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_RF_BOUNDARY",
+        "text": "AIS_IRS_INTERNAL_RF_BOUNDARY",
+        "sha256": "20cb20f7a05fb74cea74c6289d136dd3ef1ae0860140d30294c30e71424c5bb3"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-034",
+      "to_id": "@IFDES-005",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+        "text": "AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+        "sha256": "dc5d91caa1384de1bbb1f9393456dc67be5a5180d84c65fa06e7e47b4ee7bafd"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-035",
+      "to_id": "@IFDES-006",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+        "sha256": "7cf3403b8895c579c2a6fe923f4d5ff8aae5b40606135d2a9d477f9da75d7c33"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-036",
+      "to_id": "@IFDES-007",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+        "text": "AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+        "sha256": "cfd7f0a34f6731b651364bc82ea1158ae07dd4b21736efa94628ea0dce2640a7"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-037",
+      "to_id": "@IFDES-008",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+        "sha256": "dd4d6f17e828325a9d9d18d946d4f4b7f5383ff84e85f7191406ef20f188c811"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-038",
+      "to_id": "@IFDES-009",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+        "text": "AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+        "sha256": "63eb5cf1f935132d2660168fea84a360b76b863f3d82269ca23252dd35da91d5"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-039",
+      "to_id": "@IFDES-010",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+        "text": "AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+        "sha256": "5a922e4267bf47e21b938bbe9b2b7a928dca5a93caf764b4510b27b93a603914"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-040",
+      "to_id": "@IFDES-011",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+        "sha256": "c755757caa5a5c689490503a89ab1c405635ffb0f316ebb30ebfad2a2bd4305e"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-041",
+      "to_id": "@IFDES-012",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+        "sha256": "ef9933b5d66a0f9a73b97ebcd432728e6fffe5011c3ef251aec0ce58a0194eb2"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-042",
+      "to_id": "@IFDES-013",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+        "sha256": "75cbee4e5ffe4ee90b180ddebdd281eba0a5af98d18c06897e1c2029a9a7db10"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-043",
+      "to_id": "@IFDES-014",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+        "sha256": "b9e690db90fd50257e5137a849f0c5fcf8355fffda7d1d3d5c747ef365c1cd13"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-044",
+      "to_id": "@IFDES-015",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+        "sha256": "8df56da8ab8cf9fe8c71f43763d796810af1444a2379a4bd8f58e1e22a7e7390"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-045",
+      "to_id": "@IFDES-016",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+        "sha256": "4f09b216a4f77e4f373d1f1273b2c51249dd44d569572e0534db18e18d3d0355"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-046",
+      "to_id": "@IFDES-017",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+        "text": "AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+        "sha256": "372c6cfba0141cf3a989699db9848b8579d5181ed2e01443285c3bb57d27594e"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-047",
+      "to_id": "@IFDES-018",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_NAVIGATION_ROUTING",
+        "text": "AIS_IRS_MODULE_NAVIGATION_ROUTING",
+        "sha256": "8bd69cb7a3699f4aef3acfc40d67dd8c7455cf23bd598b31b8447238b4238e60"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-048",
+      "to_id": "@IFDES-019",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+        "text": "AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+        "sha256": "b8abae5343b57816e116b9f04549a27be9d55bb41c56c471e7798a627ce03e11"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-049",
+      "to_id": "@IFDES-020",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+        "text": "AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+        "sha256": "4e01386432db877bb4a4960531eb40fccfe401c973b78b8bdd25334337517ddb"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-050",
+      "to_id": "@IFDES-021",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+        "sha256": "2e775580acd1bc4bdfe365eb7fa4a71eedc280c4e25e4ab4a22d7b64462eb968"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-051",
+      "to_id": "@IFDES-022",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+        "sha256": "faba49f512e0003c323ffdaf1cfed7e15e956af2ed14cdb02f8c2fc6c17decd5"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-052",
+      "to_id": "@IFDES-023",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+        "text": "AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+        "sha256": "f3183d32a4ee46056a44ea50d0e928a05d18f7544588a39b7d960965f2ab3656"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-053",
+      "to_id": "@IFDES-024",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+        "sha256": "773309c88b33a42b06c2e4dc4fce1de57fc26c9a62179fd426e6d86e3f4f1b50"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-054",
+      "to_id": "@IFDES-025",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+        "text": "AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+        "sha256": "53c1a1655871be7d3bb8b1c22bc1af95cb4865d522f7ec7df096648fd4110ea6"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-055",
+      "to_id": "@IFDES-026",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_RECEIVE_PROCESSING",
+        "text": "AIS_IRS_RF_RECEIVE_PROCESSING",
+        "sha256": "ebf44445010d656f53365f28084908d949427246debba021cdd37358a637d3fe"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-056",
+      "to_id": "@IFDES-027",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+        "text": "AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+        "sha256": "f52c91d4d1a85f8d6b66d58fb38335e41f1101caa57c3a78fd91c34724134dfe"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-057",
+      "to_id": "@IFDES-028",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+        "text": "AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+        "sha256": "6063ae3c7af7d371ed6767d6fe9ce232fe3e106860ea18d8591c2278a25618fd"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-058",
+      "to_id": "@IFDES-029",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_NAVIGATION_PROCESSING",
+        "text": "AIS_IRS_RF_NAVIGATION_PROCESSING",
+        "sha256": "48bae9ec6d6cb1bdb82e6f03cd7287e5ff57beb08683a85f6761528469bac01c"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-059",
+      "to_id": "@IFDES-030",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_NAVIGATION_SOURCE",
+        "text": "AIS_IRS_RF_NAVIGATION_SOURCE",
+        "sha256": "ac25df66fd4ed347417741d98586201f44514016783424c43aef25af46e32f74"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-060",
+      "to_id": "@IFDES-031",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_TRANSMIT_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_RESULT",
+        "sha256": "38439c0bf68529cc221564d1a8293eb21e5144d59146e9ccac67f96f7bb2aa4b"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-061",
+      "to_id": "@IFDES-032",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_TRANSMIT_BOUNDARY",
+        "text": "AIS_IRS_RF_TRANSMIT_BOUNDARY",
+        "sha256": "3be1f2b1e9fec16e1e1f15863fa274b102a41abb2fe9ba16474e41d3911bc805"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-062",
+      "to_id": "@IFDES-033",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+        "text": "AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+        "sha256": "290f7f110103f4892f2f5aba84aacae9311f460617f25cbd2fad86cafadc72d6"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-063",
+      "to_id": "@IFDES-034",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+        "sha256": "a9fbeecbdd6a8c1a32f34be7d35ff1157b743a200f16f4e3a1e0e8c27c8a4d16"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "REQ-IF-064",
+      "to_id": "@IFDES-035",
+      "source": {
+        "document_code": "RSC1.AIS.IRS",
+        "path": "config/IRS_requirements.md",
+        "locator": "需求标识符：AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+        "sha256": "cbfd1a9fe94ab3ffedeae94faac2a76559310260ecbe5d9901dea905f1ff5fb2"
+      }
+    }
+  ]
+}

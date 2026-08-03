@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Codex" version="1">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E001" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N01" target="N02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E002" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N02" target="N03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E003" value="有效" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N03" target="N04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="324" y="469" />
+              <mxPoint x="170" y="469" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E004" value="无效" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N03" target="N07">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="324" y="469" />
+              <mxPoint x="478" y="469" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E005" value="开启" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N04" target="N05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E006" value="关闭" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N04" target="N06">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="623" />
+              <mxPoint x="478" y="623" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E007" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N05" target="N08">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="777" />
+              <mxPoint x="324" y="777" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E008" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N06" target="N08">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="478" y="777" />
+              <mxPoint x="324" y="777" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E009" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="N07" target="N08">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="478" y="777" />
+              <mxPoint x="324" y="777" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="N01" value="上位机下发发射&lt;br&gt;开启或关闭指令" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="194" y="40" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N02" value="以太网与转接板&lt;br&gt;传递控制指令" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="194" y="194" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N03" value="AIS核心板检查&lt;br&gt;控制指令有效性" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="194" y="348" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N04" value="控制目标为开启？" style="rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="502" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N05" value="开启AIS发射通道" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="656" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N06" value="关闭AIS发射通道" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="348" y="656" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N07" value="拒绝无效控制指令" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="348" y="502" width="260" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="N08" value="AIS接收通道&lt;br&gt;持续正常工作" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="194" y="810" width="260" height="88" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,26 @@
+{
+  "name": "self-test-recovery-flow",
+  "type": "flow",
+  "nodes": [
+    { "id": "N01", "label": "设备上电或重新上电", "shape": "process" },
+    { "id": "N02", "label": "板载软件自动加载", "shape": "process" },
+    { "id": "N03", "label": "检查可检测的板卡\n接口与通信状态", "shape": "process" },
+    { "id": "N04", "label": "自检结果正常？", "shape": "decision" },
+    { "id": "N05", "label": "形成正常自检结果", "shape": "process" },
+    { "id": "N06", "label": "形成异常状态信息", "shape": "process" },
+    { "id": "N07", "label": "通信链路可用？", "shape": "decision" },
+    { "id": "N08", "label": "经TTL与以太网\n通知上位机", "shape": "process" },
+    { "id": "N09", "label": "等待通信链路恢复", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05", "label": "正常" },
+    { "from": "N04", "to": "N06", "label": "异常" },
+    { "from": "N05", "to": "N07" },
+    { "from": "N06", "to": "N07" },
+    { "from": "N07", "to": "N08", "label": "可用" },
+    { "from": "N07", "to": "N09", "label": "不可用" }
+  ]
+}

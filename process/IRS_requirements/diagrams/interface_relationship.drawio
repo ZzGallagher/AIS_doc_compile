@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Codex" version="1">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="GROUP_G01" value="AIS船舶自动识别系统" style="rounded=0;whiteSpace=wrap;html=1;container=0;connectable=0;fillColor=#F1F1F1;strokeColor=#929292;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="300" y="50" width="800" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="GROUP_G02" value="AIS核心板" style="rounded=0;whiteSpace=wrap;html=1;container=0;connectable=0;fillColor=#F1F1F1;strokeColor=#929292;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="680" y="130" width="340" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="E001" value="上位机以太网通信接口" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N01" target="N06">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="392" y="170" />
+              <mxPoint x="392" y="435" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E002" value="IF-001" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N02" target="N04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E003" value="电源传递" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N04" target="N05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="392" y="690" />
+              <mxPoint x="392" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E004" value="IF-004" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="N05" target="N06">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E005" value="IF-004" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=none;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N05" target="N09">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="712" y="200" />
+              <mxPoint x="712" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E006" value="IF-005" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N06" target="N07">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="712" y="435" />
+              <mxPoint x="712" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E007" value="IF-007" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="N07" target="N08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="E008" value="IF-006" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="N08" target="N09">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="845" y="610" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="E009" value="IF-003" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#111111;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="N09" target="N03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="N01" value="上位机" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N02" value="外部开关电源" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="650" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N03" value="AIS天线" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="220" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N04" value="系统电源输入端" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="650" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N05" value="电源板" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="410" y="160" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N06" value="串口转接板" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="410" y="390" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="N07" value="&lt;b&gt;通信数据接入与分发模块&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:18px&quot;&gt;承接、分发和汇聚&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="730" y="450" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N08" value="板载软件模块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="730" y="570" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="N09" value="核心板射频收发部分" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#969696;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=22;align=center;verticalAlign=middle;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="730" y="220" width="230" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

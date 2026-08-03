@@ -1,0 +1,32 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":42,"rankSpacing":60},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    subgraph G01["AIS船舶自动识别系统"]
+        direction TB
+        subgraph G02["AIS核心板"]
+            direction TB
+            N07["通信数据接入与分发模块<br/>承接、分发和汇聚"]
+            N08["板载软件模块"]
+            N09["核心板射频收发部分"]
+        end
+        N04["系统电源输入端"]
+        N05["电源板"]
+        N06["串口转接板"]
+    end
+    N01["上位机"]
+    N02["外部开关电源"]
+    N03["AIS天线"]
+    N01 <-->|"上位机以太网通信接口"| N06
+    N02 -->|"IF-001"| N04
+    N04 -->|"电源传递"| N05
+    N05 -->|"IF-004"| N06
+    N05 -->|"IF-004"| N09
+    N06 <-->|"IF-005"| N07
+    N07 <-->|"IF-007"| N08
+    N08 <-->|"IF-006"| N09
+    N09 <-->|"IF-003"| N03
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03,N04,N05,N06,N07,N08,N09 process;

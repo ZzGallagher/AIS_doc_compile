@@ -1,0 +1,217 @@
+{
+  "name": "interface_relationship",
+  "type": "hardware-software-architecture",
+  "direction": "FREE",
+  "canvas": { "width": 1400, "height": 900 },
+  "groups": [
+    {
+      "id": "G01",
+      "label": "AIS船舶自动识别系统",
+      "x": 300,
+      "y": 50,
+      "width": 800,
+      "height": 800
+    },
+    {
+      "id": "G02",
+      "label": "AIS核心板",
+      "parent": "G01",
+      "x": 680,
+      "y": 130,
+      "width": 340,
+      "height": 600
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "上位机",
+      "x": 40,
+      "y": 130,
+      "width": 230,
+      "height": 80,
+      "ports": [
+        { "id": "eth", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N02",
+      "label": "外部开关电源",
+      "x": 40,
+      "y": 650,
+      "width": 230,
+      "height": 80,
+      "ports": [
+        { "id": "power", "side": "right", "offset": 0.5, "type": "power" }
+      ]
+    },
+    {
+      "id": "N03",
+      "label": "AIS天线",
+      "x": 1150,
+      "y": 220,
+      "width": 190,
+      "height": 80,
+      "ports": [
+        { "id": "rf", "side": "left", "offset": 0.5, "type": "rf" }
+      ]
+    },
+    {
+      "id": "N04",
+      "label": "系统电源输入端",
+      "group": "G01",
+      "x": 350,
+      "y": 650,
+      "width": 210,
+      "height": 80,
+      "ports": [
+        { "id": "input", "side": "left", "offset": 0.5, "type": "power" },
+        { "id": "output", "side": "right", "offset": 0.5, "type": "power" }
+      ]
+    },
+    {
+      "id": "N05",
+      "label": "电源板",
+      "group": "G01",
+      "x": 410,
+      "y": 160,
+      "width": 220,
+      "height": 80,
+      "ports": [
+        { "id": "input", "side": "left", "offset": 0.5, "type": "power" },
+        { "id": "output", "side": "right", "offset": 0.5, "type": "power" }
+      ]
+    },
+    {
+      "id": "N06",
+      "label": "串口转接板",
+      "group": "G01",
+      "x": 410,
+      "y": 390,
+      "width": 220,
+      "height": 90,
+      "ports": [
+        { "id": "eth", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "ttl", "side": "right", "offset": 0.5, "type": "communication" },
+        { "id": "power", "side": "bottom", "offset": 0.5, "type": "power" }
+      ]
+    },
+    {
+      "id": "N07",
+      "label": "通信数据接入与分发模块",
+      "details": "承接、分发和汇聚",
+      "group": "G02",
+      "x": 730,
+      "y": 450,
+      "width": 230,
+      "height": 80,
+      "ports": [
+        { "id": "ttl", "side": "left", "offset": 0.5, "type": "communication" },
+        { "id": "software", "side": "bottom", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N08",
+      "label": "其他板载软件模块",
+      "label": "板载软件模块",
+      "group": "G02",
+      "x": 730,
+      "y": 570,
+      "width": 230,
+      "height": 80,
+      "ports": [
+        { "id": "software", "side": "top", "offset": 0.5, "type": "communication" },
+        { "id": "core", "side": "right", "offset": 0.5, "type": "communication" }
+      ]
+    },
+    {
+      "id": "N09",
+      "label": "AIS核心板射频收发部分",
+      "label": "核心板射频收发部分",
+      "group": "G02",
+      "x": 730,
+      "y": 220,
+      "width": 230,
+      "height": 80,
+      "ports": [
+        { "id": "rf", "side": "right", "offset": 0.5, "type": "rf" },
+        { "id": "power", "side": "left", "offset": 0.5, "type": "power" },
+        { "id": "software", "side": "bottom", "offset": 0.5, "type": "communication" }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01.eth",
+      "to": "N06.eth",
+      "label": "上位机以太网通信接口",
+      "kind": "bidirectional",
+      "relation": "communication",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N02.power",
+      "to": "N04.input",
+      "label": "IF-001",
+      "kind": "normal",
+      "relation": "power",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N04.output",
+      "to": "N05.input",
+      "label": "电源传递",
+      "kind": "normal",
+      "relation": "power",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N05.output",
+      "to": "N06.power",
+      "label": "IF-004",
+      "kind": "normal",
+      "relation": "power",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N05.output",
+      "to": "N09.power",
+      "label": "IF-004",
+      "kind": "normal",
+      "relation": "power",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N06.ttl",
+      "to": "N07.ttl",
+      "label": "IF-005",
+      "kind": "bidirectional",
+      "relation": "communication",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N07.software",
+      "to": "N08.software",
+      "label": "IF-007",
+      "kind": "bidirectional",
+      "relation": "communication",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N08.core",
+      "to": "N09.software",
+      "label": "IF-006",
+      "kind": "bidirectional",
+      "relation": "rf",
+      "route": "orthogonal"
+    },
+    {
+      "from": "N09.rf",
+      "to": "N03.rf",
+      "label": "IF-003",
+      "kind": "bidirectional",
+      "relation": "rf",
+      "route": "orthogonal"
+    }
+  ]
+}

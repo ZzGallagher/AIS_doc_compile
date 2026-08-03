@@ -1,0 +1,21 @@
+{
+  "name": "power-startup-flow",
+  "type": "flow",
+  "nodes": [
+    { "id": "N01", "label": "外部输入直流电源\n额定27 V", "shape": "process" },
+    { "id": "N02", "label": "输入处于\n18 V～36 V？", "shape": "decision" },
+    { "id": "N03", "label": "电源板调理并转换\n输出DC 12 V", "shape": "process" },
+    { "id": "N04", "label": "核心板与转接板\n获得工作电源", "shape": "process" },
+    { "id": "N05", "label": "板载Flash软件\n自动加载启动", "shape": "process" },
+    { "id": "N06", "label": "执行上电自检并\n进入工作状态", "shape": "process" },
+    { "id": "N07", "label": "不进入正常工作状态", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03", "label": "符合" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05" },
+    { "from": "N05", "to": "N06" },
+    { "from": "N02", "to": "N07", "label": "不符合" }
+  ]
+}

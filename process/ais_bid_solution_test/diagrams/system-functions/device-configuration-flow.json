@@ -1,0 +1,19 @@
+{
+  "name": "device-configuration-flow",
+  "type": "flow",
+  "nodes": [
+    { "id": "N01", "label": "配置软件提交IP地址\n名称等参数", "shape": "process" },
+    { "id": "N02", "label": "以太网接口接收\n配置数据", "shape": "process" },
+    { "id": "N03", "label": "串口转接板转换并\n经TTL传输", "shape": "process" },
+    { "id": "N04", "label": "AIS核心板检查\n配置数据有效性", "shape": "decision" },
+    { "id": "N05", "label": "应用有效设备配置", "shape": "process" },
+    { "id": "N06", "label": "拒绝异常数据并\n保留原设备配置", "shape": "process" }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02" },
+    { "from": "N02", "to": "N03" },
+    { "from": "N03", "to": "N04" },
+    { "from": "N04", "to": "N05", "label": "有效" },
+    { "from": "N04", "to": "N06", "label": "异常" }
+  ]
+}

@@ -1,0 +1,2004 @@
+{
+  "target_kind": "non_word",
+  "validation": {
+    "content_validated": true
+  },
+  "objects": [
+    {
+      "temp_id": "@irs_atomic_01",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+      "description": "软件与上位机之间应通过系统规定的 1 个 10/100 Mbps 自适应以太网通信接口进行双向数据交互，设备与上位机之间的数据内容和交互规则应以双方确认的软件接口协议为准。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/上位机以太网通信协议接口/AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL",
+        "text": "AIS_IRS_EXTERNAL_ETHERNET_PROTOCOL\n\n软件与上位机之间应通过系统规定的 1 个 10/100 Mbps 自适应以太网通信接口进行双向数据交互，设备与上位机之间的数据内容和交互规则应以双方确认的软件接口协议为准。",
+        "sha256": "ea842b9e6b57b98ee52c2b67f2ce5da4f798649084a59e2350742892beb743d4"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_02",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+      "description": "上位机应通过既有以太网通信链路向系统下发兼容 NMEA-0183 通信协议的位置、航向等外部导航数据，软件应接收该数据并将其作为外部导航信息处理和 AIS 发射处理的输入。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/外部导航数据输入接口/AIS_IRS_EXTERNAL_NAVIGATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_NAVIGATION_INPUT\n\n上位机应通过既有以太网通信链路向系统下发兼容 NMEA-0183 通信协议的位置、航向等外部导航数据，软件应接收该数据并将其作为外部导航信息处理和 AIS 发射处理的输入。",
+        "sha256": "559dc17353fc0ad181d7adbe391b6d6c412f9d44c074d09ac99f684761288995"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_03",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+      "description": "软件应接收上位机经既有以太网通信链路下发的外部导航数据、发射开启或关闭指令以及设备配置数据，并将这些数据沿串口转接板和内部 TTL 通信链路送入板载软件的相应处理边界。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/发射控制指令输入接口/AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT",
+        "text": "AIS_IRS_EXTERNAL_TRANSMIT_CONTROL_INPUT\n\n软件应接收上位机经既有以太网通信链路下发的外部导航数据、发射开启或关闭指令以及设备配置数据，并将这些数据沿串口转接板和内部 TTL 通信链路送入板载软件的相应处理边界。",
+        "sha256": "89fa7847811f0daecb34164840aa6a36d4aa21abb408639f60b8dca557dab405"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_04",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+      "description": "软件应接收上位机经既有以太网通信链路下发的外部导航数据、发射开启或关闭指令以及设备配置数据，并将这些数据沿串口转接板和内部 TTL 通信链路送入板载软件的相应处理边界。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/设备配置数据输入接口/AIS_IRS_EXTERNAL_CONFIGURATION_INPUT",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INPUT\n\n软件应接收上位机经既有以太网通信链路下发的外部导航数据、发射开启或关闭指令以及设备配置数据，并将这些数据沿串口转接板和内部 TTL 通信链路送入板载软件的相应处理边界。",
+        "sha256": "e91335e0c9df6ff53fd503eef59f60b7c412d634e6b49b0dec545c77a6788ec4"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_05",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+      "description": "软件应将 AIS 接收处理模块形成的标准 AIVDM 数据以及启动与自检处理模块形成的、需要通知上位机的自检结果或异常状态信息，沿内部 TTL 通信链路、串口转接板和既有以太网通信链路传递至上位机。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/AIS 接收结果输出接口/AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT",
+        "text": "AIS_IRS_EXTERNAL_AIS_RESULT_OUTPUT\n\n软件应将 AIS 接收处理模块形成的标准 AIVDM 数据以及启动与自检处理模块形成的、需要通知上位机的自检结果或异常状态信息，沿内部 TTL 通信链路、串口转接板和既有以太网通信链路传递至上位机。",
+        "sha256": "7aeb1b07b887f350fcebd32d66f5469f56707856832f2e58d3e8c5e47147e388"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_06",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+      "description": "软件接收外部导航数据、发射控制指令和设备配置数据后，应在进入相应业务处理前进行有效性检查；未通过检查的数据或指令不得用于形成相应业务结果或直接改变当前设备状态。 ### 内部 TTL 通信接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/外部输入有效性检查接口/AIS_IRS_EXTERNAL_INPUT_VALIDATION",
+        "text": "AIS_IRS_EXTERNAL_INPUT_VALIDATION\n\n软件接收外部导航数据、发射控制指令和设备配置数据后，应在进入相应业务处理前进行有效性检查；未通过检查的数据或指令不得用于形成相应业务结果或直接改变当前设备状态。 ### 内部 TTL 通信接口",
+        "sha256": "71385fcae9e724859b328a0f2490d6ccf95da6f0215c81e9b06031f9d99aa217"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_07",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+      "description": "上位机侧配套配置软件应形成 IP 地址、名称等设备配置数据，并按照双方确认的软件接口协议通过既有以太网通信链路下发至系统。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/设备配置数据生成接口/AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_GENERATION\n\n上位机侧配套配置软件应形成 IP 地址、名称等设备配置数据，并按照双方确认的软件接口协议通过既有以太网通信链路下发至系统。",
+        "sha256": "0a127565b86fb0bde96c676f0f5ae9863bbe161e9de3aa5a0ffba05ab46f1b84"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_08",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+      "description": "设备配置处理模块应接收配置数据经以太网通信链路、串口转接板和 TTL 通信链路传递的输入，对 IP 地址、名称等配置数据进行有效性检查，并对通过检查的配置数据形成相应的设备配置结果。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/设备配置处理接口/AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_PROCESSING\n\n设备配置处理模块应接收配置数据经以太网通信链路、串口转接板和 TTL 通信链路传递的输入，对 IP 地址、名称等配置数据进行有效性检查，并对通过检查的配置数据形成相应的设备配置结果。",
+        "sha256": "9c682dee328fddc3768e58399adf116453eb03c17f1bd6a6e09305bf7fc8951d"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_09",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+      "description": "设备配置处理模块对未通过有效性检查的配置数据不得形成用于改变当前设备状态的有效配置结果，异常配置数据的处理应保持既有设备状态不被其直接改变。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/无效配置数据隔离接口/AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_INVALID_DATA\n\n设备配置处理模块对未通过有效性检查的配置数据不得形成用于改变当前设备状态的有效配置结果，异常配置数据的处理应保持既有设备状态不被其直接改变。",
+        "sha256": "467e022a52ea46cde8fd5d2e304448bf9e038882c5ddfb2cf8952cbf5d833e6e"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_10",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+      "description": "设备配置处理应复用既有上位机通信链路，不得增加独立的外部配置接口，不得绕过串口转接板直接与 AIS 核心板建立外部连接。 ### 启动与自检处理模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "外部以太网通信接口/配置接口复用边界/AIS_IRS_EXTERNAL_CONFIGURATION_REUSE",
+        "text": "AIS_IRS_EXTERNAL_CONFIGURATION_REUSE\n\n设备配置处理应复用既有上位机通信链路，不得增加独立的外部配置接口，不得绕过串口转接板直接与 AIS 核心板建立外部连接。 ### 启动与自检处理模块接口",
+        "sha256": "405b8300a54391b599af1ea8434e4b5f84181d05fb91820add4684ccf7245313"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_11",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+      "description": "板载软件应通过 AIS 核心板与串口转接板之间的 TTL 链路接收串口转接板传递的上位机外部导航数据、发射控制指令和设备配置数据，数据方向为串口转接板至 AIS 核心板侧板载软件。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "内部 TTL 通信接口/TTL 上行数据接口/AIS_IRS_INTERNAL_TTL_UPLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_UPLINK_DATA\n\n板载软件应通过 AIS 核心板与串口转接板之间的 TTL 链路接收串口转接板传递的上位机外部导航数据、发射控制指令和设备配置数据，数据方向为串口转接板至 AIS 核心板侧板载软件。",
+        "sha256": "5209b9c1feb38ddace60ad0a2d80bf9e218b675e4942546eaae7400e44e0c025"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_12",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+      "description": "板载软件应通过 AIS 核心板与串口转接板之间的 TTL 链路向串口转接板输出 AIS 接收处理模块形成的标准 AIVDM 数据以及启动与自检处理模块形成的状态信息，数据方向为 AIS 核心板侧板载软件至串口转接板。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "内部 TTL 通信接口/TTL 下行数据接口/AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA",
+        "text": "AIS_IRS_INTERNAL_TTL_DOWNLINK_DATA\n\n板载软件应通过 AIS 核心板与串口转接板之间的 TTL 链路向串口转接板输出 AIS 接收处理模块形成的标准 AIVDM 数据以及启动与自检处理模块形成的状态信息，数据方向为 AIS 核心板侧板载软件至串口转接板。",
+        "sha256": "950691b90554e797a9ffc7bd0fcb1006c6927a090b6e1cb69988fa33098c7a71"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_13",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+      "description": "软件与上位机之间的数据交互应经过串口转接板完成以太网与 TTL 之间的接口转换和链路衔接，板载软件不得绕过串口转接板直接操作外部以太网接口或与上位机建立未规定的直接连接。 ### 通信数据接入与分发模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "内部 TTL 通信接口/串口转接板链路边界/AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY",
+        "text": "AIS_IRS_INTERNAL_TTL_SERIAL_ADAPTER_BOUNDARY\n\n软件与上位机之间的数据交互应经过串口转接板完成以太网与 TTL 之间的接口转换和链路衔接，板载软件不得绕过串口转接板直接操作外部以太网接口或与上位机建立未规定的直接连接。 ### 通信数据接入与分发模块接口",
+        "sha256": "7e67c18018e79ec5932c82c453afc71f06af497329e7c72df2c4b990ba55bb30"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_14",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_NAVIGATION_ROUTING",
+      "description": "通信数据接入与分发模块应将通过内部 TTL 通信链路接收的外部导航数据传递给导航数据与 AIS 发射处理模块，传递方向为通信数据接入与分发模块至导航数据与 AIS 发射处理模块，数据对象为位置、航向等外部导航数据。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/导航数据模块路由接口/AIS_IRS_MODULE_NAVIGATION_ROUTING",
+        "text": "AIS_IRS_MODULE_NAVIGATION_ROUTING\n\n通信数据接入与分发模块应将通过内部 TTL 通信链路接收的外部导航数据传递给导航数据与 AIS 发射处理模块，传递方向为通信数据接入与分发模块至导航数据与 AIS 发射处理模块，数据对象为位置、航向等外部导航数据。",
+        "sha256": "157bd51fcecb9d6eacb9c8e9776d20bbc808965160125156328ae6df343653f9"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_15",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+      "description": "通信数据接入与分发模块应将通过内部 TTL 通信链路接收的发射开启或关闭指令传递给发射控制处理模块，传递方向为通信数据接入与分发模块至发射控制处理模块。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/发射控制指令路由接口/AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING",
+        "text": "AIS_IRS_MODULE_TRANSMIT_CONTROL_ROUTING\n\n通信数据接入与分发模块应将通过内部 TTL 通信链路接收的发射开启或关闭指令传递给发射控制处理模块，传递方向为通信数据接入与分发模块至发射控制处理模块。",
+        "sha256": "555c064296b8f47172d8f520f25503e3b026ef38b492c462c0f9ce16da2052c0"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_16",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+      "description": "通信数据接入与分发模块应将通过内部 TTL 通信链路接收的设备配置数据传递给设备配置处理模块，配置数据包括 IP 地址、名称等现有资料明确的配置内容。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/配置数据模块路由接口/AIS_IRS_MODULE_CONFIGURATION_ROUTING",
+        "text": "AIS_IRS_MODULE_CONFIGURATION_ROUTING\n\n通信数据接入与分发模块应将通过内部 TTL 通信链路接收的设备配置数据传递给设备配置处理模块，配置数据包括 IP 地址、名称等现有资料明确的配置内容。",
+        "sha256": "0aa208480e5ad146d16674249701e29aae7fe58a99c6f64d7e7fa595f8e55cc1"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_17",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+      "description": "通信数据接入与分发模块应接收 AIS 接收处理模块输出的标准 AIVDM 数据，并将其汇聚至上行通信链路，经内部 TTL 通信、串口转接板和以太网通信接口传递给上位机。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/AIVDM 数据上行分发接口/AIS_IRS_MODULE_AIVDM_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_AIVDM_DISTRIBUTION\n\n通信数据接入与分发模块应接收 AIS 接收处理模块输出的标准 AIVDM 数据，并将其汇聚至上行通信链路，经内部 TTL 通信、串口转接板和以太网通信接口传递给上位机。",
+        "sha256": "dbaa8388da0b90ffd1b7c08b27455820d27326843090f7701c0c3036d27f6649"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_18",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+      "description": "通信数据接入与分发模块应接收启动与自检处理模块输出的自检结果或异常状态信息，并将其中需要通知上位机的状态沿内部 TTL 通信、串口转接板和以太网通信链路传递给上位机。 ### AIS 接收处理模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/自检状态上行分发接口/AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_DISTRIBUTION\n\n通信数据接入与分发模块应接收启动与自检处理模块输出的自检结果或异常状态信息，并将其中需要通知上位机的状态沿内部 TTL 通信、串口转接板和以太网通信链路传递给上位机。 ### AIS 接收处理模块接口",
+        "sha256": "5f7be0b503e54ccc6db277d080d0433d96d0351e8ad6ba42e0de2aa182c3a430"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_19",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+      "description": "设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，启动与自检处理模块应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动与自检处理，并形成自检结果或异常状态信息。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/启动与自检处理接口/AIS_IRS_MODULE_STARTUP_SELF_CHECK",
+        "text": "AIS_IRS_MODULE_STARTUP_SELF_CHECK\n\n设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，启动与自检处理模块应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动与自检处理，并形成自检结果或异常状态信息。",
+        "sha256": "da939aa8d0d36a578939349c45396bcdd503f3a11522e7eb3e487050b8cb8dcd"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_20",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+      "description": "启动与自检处理模块形成的、需要通知上位机的自检结果或异常状态信息应输出至通信数据接入与分发模块，并沿内部 TTL 通信、串口转接板和以太网通信链路传递至上位机。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/自检状态报告接口/AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT",
+        "text": "AIS_IRS_MODULE_SELF_CHECK_STATUS_REPORT\n\n启动与自检处理模块形成的、需要通知上位机的自检结果或异常状态信息应输出至通信数据接入与分发模块，并沿内部 TTL 通信、串口转接板和以太网通信链路传递至上位机。",
+        "sha256": "2d883aee187e0f369f2ce3d74ab21ca21f1dc89691d67b54c2c70cc99b1ba94b"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_21",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+      "description": "通信出现异常时，软件不得将不完整或未通过有效性检查的数据送入相应业务接口；通信恢复后，软件应沿既有以太网、串口转接板和 TTL 通信链路继续进行数据接入、分发和结果传递。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "软件模块间数据接口/通信恢复接口/AIS_IRS_MODULE_COMMUNICATION_RECOVERY",
+        "text": "AIS_IRS_MODULE_COMMUNICATION_RECOVERY\n\n通信出现异常时，软件不得将不完整或未通过有效性检查的数据送入相应业务接口；通信恢复后，软件应沿既有以太网、串口转接板和 TTL 通信链路继续进行数据接入、分发和结果传递。",
+        "sha256": "bd4b80eadc67495c74add44c9d5aeac0f43ec30e7fe6fd48514952f6155d8284"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_22",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_RECEIVE_PROCESSING",
+      "description": "AIS 接收处理模块应接收 AIS 核心板射频接收部分取得的 AIS 信息，对接收信息进行解析和解析结果检查，并将通过检查的结果交给通信数据接入与分发模块；AIS 天线、天线馈线、射频接口和射频接收部分取得物理射频信号的过程不属于软件接口处理。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/AIS 接收处理边界接口/AIS_IRS_RF_RECEIVE_PROCESSING",
+        "text": "AIS_IRS_RF_RECEIVE_PROCESSING\n\nAIS 接收处理模块应接收 AIS 核心板射频接收部分取得的 AIS 信息，对接收信息进行解析和解析结果检查，并将通过检查的结果交给通信数据接入与分发模块；AIS 天线、天线馈线、射频接口和射频接收部分取得物理射频信号的过程不属于软件接口处理。",
+        "sha256": "99f10ab8ea0c2c4fc07d6fe96d340a0f63e1a0c68fd77c776e9411dd2eba374b"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_23",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+      "description": "AIS 接收处理模块应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据并输出至通信数据接入与分发模块，未通过检查的解析结果不得作为有效 AIVDM 数据输出。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/AIVDM 结果形成接口/AIS_IRS_RF_AIVDM_FORMAT_OUTPUT",
+        "text": "AIS_IRS_RF_AIVDM_FORMAT_OUTPUT\n\nAIS 接收处理模块应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据并输出至通信数据接入与分发模块，未通过检查的解析结果不得作为有效 AIVDM 数据输出。",
+        "sha256": "979b4ea260ec93315a980f8dee196b61e9deb3a267464eac6b2d9388478614bb"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_24",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+      "description": "发射控制处理模块形成的发射通道开启或关闭控制结果不得停止 AIS 接收处理模块的接收、解析和接收数据上报处理，AIS 接收接口与发射通道启停控制之间应保持既有职责边界。 ### 导航数据与 AIS 发射处理模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/收发处理独立性接口/AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE",
+        "text": "AIS_IRS_RF_RECEIVE_TRANSMIT_INDEPENDENCE\n\n发射控制处理模块形成的发射通道开启或关闭控制结果不得停止 AIS 接收处理模块的接收、解析和接收数据上报处理，AIS 接收接口与发射通道启停控制之间应保持既有职责边界。 ### 导航数据与 AIS 发射处理模块接口",
+        "sha256": "506b01ff11cfab6bccdec0d8f5d4647d790fa15ad5bcb08693b79dbe968688c7"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_25",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_NAVIGATION_PROCESSING",
+      "description": "导航数据与 AIS 发射处理模块应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，对输入进行有效性检查，并将通过检查的导航数据用于 AIS 发射处理。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/导航数据发射处理接口/AIS_IRS_RF_NAVIGATION_PROCESSING",
+        "text": "AIS_IRS_RF_NAVIGATION_PROCESSING\n\n导航数据与 AIS 发射处理模块应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，对输入进行有效性检查，并将通过检查的导航数据用于 AIS 发射处理。",
+        "sha256": "73854840646cf1435b7cb086a3251852003bed806b8d09619526c35a94409aa3"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_26",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_NAVIGATION_SOURCE",
+      "description": "导航数据与 AIS 发射处理模块使用的导航数据应来自上位机，并经既有以太网通信、串口转接板和 TTL 通信链路进入板载软件；系统不设置外接 GNSS 定位天线接口，软件不接收、不依赖 PPS 秒脉冲同步信号。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/导航数据来源边界接口/AIS_IRS_RF_NAVIGATION_SOURCE",
+        "text": "AIS_IRS_RF_NAVIGATION_SOURCE\n\n导航数据与 AIS 发射处理模块使用的导航数据应来自上位机，并经既有以太网通信、串口转接板和 TTL 通信链路进入板载软件；系统不设置外接 GNSS 定位天线接口，软件不接收、不依赖 PPS 秒脉冲同步信号。",
+        "sha256": "c17f4838147338c41a4d2278eb285cfc35dc5dc5e01a3f5714ef1d19906ca9ed"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_27",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_TRANSMIT_RESULT",
+      "description": "导航数据与 AIS 发射处理模块应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果，并将有效结果交给 AIS 核心板射频发射部分。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/AIS 发射处理结果接口/AIS_IRS_RF_TRANSMIT_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_RESULT\n\n导航数据与 AIS 发射处理模块应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果，并将有效结果交给 AIS 核心板射频发射部分。",
+        "sha256": "6f42b1cff6300f30b614e1ff7f8a98219bf264305e2c4be1d5c5ccfd9aa5e155"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_28",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_TRANSMIT_BOUNDARY",
+      "description": "软件输出的应为 AIS 发射处理结果和相关控制结果；AIS 核心板射频发射部分依据这些结果，经射频接口、天线馈线和 AIS 天线完成 AIS 信号的实际发射，软件不得将射频信号实际输出描述为软件接口数据。 ### 发射控制处理模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/射频发射软硬件边界接口/AIS_IRS_RF_TRANSMIT_BOUNDARY",
+        "text": "AIS_IRS_RF_TRANSMIT_BOUNDARY\n\n软件输出的应为 AIS 发射处理结果和相关控制结果；AIS 核心板射频发射部分依据这些结果，经射频接口、天线馈线和 AIS 天线完成 AIS 信号的实际发射，软件不得将射频信号实际输出描述为软件接口数据。 ### 发射控制处理模块接口",
+        "sha256": "91cc54ab4e2e36f2cd1d3f2ffec3d32922bfde4aa182afc4ea0e37790b95bd1c"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_29",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+      "description": "发射控制处理模块应接收通信数据接入与分发模块传递的发射开启或关闭指令，对指令进行有效性检查，并形成发射通道启停控制结果。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/发射控制指令处理接口/AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING",
+        "text": "AIS_IRS_RF_TRANSMIT_COMMAND_PROCESSING\n\n发射控制处理模块应接收通信数据接入与分发模块传递的发射开启或关闭指令，对指令进行有效性检查，并形成发射通道启停控制结果。",
+        "sha256": "05f43bf461444940d6d43ff3775c4ecafce6b9ea9273770d6f51c0baccb311d6"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_30",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+      "description": "当有效发射开启指令形成发射通道开启控制结果时，软件应将该控制结果提供给 AIS 核心板，使导航数据与 AIS 发射处理模块形成的有效 AIS 发射处理结果进入射频发射链路。",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/发射通道开启结果接口/AIS_IRS_RF_TRANSMIT_ENABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_ENABLE_RESULT\n\n当有效发射开启指令形成发射通道开启控制结果时，软件应将该控制结果提供给 AIS 核心板，使导航数据与 AIS 发射处理模块形成的有效 AIS 发射处理结果进入射频发射链路。",
+        "sha256": "393f5ef30a06aaaf6bbc8b012db54b33624572ad73675d69c794de34cbad53ab"
+      }
+    },
+    {
+      "temp_id": "@irs_atomic_31",
+      "object_type": "REQ",
+      "category": "IF",
+      "name": "AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+      "description": "当有效发射关闭指令形成发射通道关闭控制结果时，软件应将该控制结果提供给 AIS 核心板，使 AIS 核心板停止 AIS 信号发射；该控制结果不得停止 AIS 接收处理模块的接收、解析和接收数据上报处理。 ### 设备配置处理模块接口",
+      "source": {
+        "document_code": "RSC2.AIS.IRS",
+        "path": "process/IRS_requirements_atomic_rebuild/intermediate/irs_atomic_source.md",
+        "locator": "射频处理边界接口/发射通道关闭结果接口/AIS_IRS_RF_TRANSMIT_DISABLE_RESULT",
+        "text": "AIS_IRS_RF_TRANSMIT_DISABLE_RESULT\n\n当有效发射关闭指令形成发射通道关闭控制结果时，软件应将该控制结果提供给 AIS 核心板，使 AIS 核心板停止 AIS 信号发射；该控制结果不得停止 AIS 接收处理模块的接收、解析和接收数据上报处理。 ### 设备配置处理模块接口",
+        "sha256": "6769c394d3cc5dfa77477bf19156ff4ea6d0015a70fdba366e60434e22eea047"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_01",
+      "to_id": "REQ-SW-173",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网通信约束/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL\n\n软件与上位机之间应使用系统规定的 1 个 10/100 Mbps 自适应以太网通信接口进行双向数据交互，数据内容和交互规则应遵循双方确认的软件接口协议；导航数据接口应兼容 NMEA-0183 通信协议，未由现有资料规定的字段、报文状态机、端口、频率、缓存、重试、超时和错误码不在本阶段另行规定。",
+        "sha256": "38e3b5d17c4adc5575314503fbf184affe50ba14603b82ce427748af9dc39b97"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_01",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_01",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_UPPER_COMPUTER_PROTOCOL_INTERFACE",
+        "text": "AIS_UPPER_COMPUTER_PROTOCOL_INTERFACE",
+        "sha256": "86cff7b04ab7fda9243766406103cea44989919a359300905615768a6df78aff"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_02",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_02",
+      "to_id": "REQ-SW-173",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网通信约束/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL\n\n软件与上位机之间应使用系统规定的 1 个 10/100 Mbps 自适应以太网通信接口进行双向数据交互，数据内容和交互规则应遵循双方确认的软件接口协议；导航数据接口应兼容 NMEA-0183 通信协议，未由现有资料规定的字段、报文状态机、端口、频率、缓存、重试、超时和错误码不在本阶段另行规定。",
+        "sha256": "38e3b5d17c4adc5575314503fbf184affe50ba14603b82ce427748af9dc39b97"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_02",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_02",
+      "to_id": "REQ-SW-146",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+        "sha256": "4b9b1c49c101170fec69601416828037276ebb76a0095820f1ec475aab0eda48"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_02",
+      "to_id": "REQ-SW-147",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY\n\n软件应兼容 NMEA-0183 通信协议，并按照双方确认的软件接口协议接收上位机下发的导航数据；未由现有资料规定的接口字段和交互细节不在本章节另行限定。",
+        "sha256": "f2a6ba3ce822bc59c4dc9a5ea8611bbcf143e2a457bea545466ce2b4b95ac808"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_02",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_NAVIGATION_NMEA_INTERFACE",
+        "text": "AIS_NAVIGATION_NMEA_INTERFACE",
+        "sha256": "987c667574587240d57e860ad036a5d934a8f4da36d4ce7013efee8ee8c9619e"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_03",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_03",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_03",
+      "to_id": "REQ-SW-152",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+        "sha256": "ea0aa5a6cef30454ea1349de726ed9c7ea5fb32d590e18513d321083a3579225"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_03",
+      "to_id": "REQ-SW-153",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION\n\n软件应对发射开启或关闭指令进行有效性检查，并将通过检查的指令转换为发射通道启停控制结果。",
+        "sha256": "5afd4eb59bf61b9596d322d440e8f6c633aaff534f74d67cdfc16fd65f9dcb67"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_03",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_UPPER_COMPUTER_DOWNLINK_INTERFACE",
+        "text": "AIS_UPPER_COMPUTER_DOWNLINK_INTERFACE",
+        "sha256": "fd0b4d9648995af4cfcf0006fff8ea12e5e3147e4ef0eb63ad5960d03ab95e88"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_04",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_04",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_04",
+      "to_id": "REQ-SW-158",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY\n\n上位机侧配套配置软件应按照双方确认的软件接口协议，通过既有以太网通信链路下发设备配置数据；配置数据应经串口转接板完成以太网与 TTL 接口转换后进入板载软件。",
+        "sha256": "cdb615ae67a00c7dda8ed84e54271cc136925b08cf8b78aee956e324c0ed92b5"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_04",
+      "to_id": "REQ-SW-159",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE\n\n板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+        "sha256": "872092eeccc98b9f2109da2a27b7c9ffc1e86c4af0db7bc4966ba1d6c863c210"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_04",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_UPPER_COMPUTER_DOWNLINK_INTERFACE",
+        "text": "AIS_UPPER_COMPUTER_DOWNLINK_INTERFACE",
+        "sha256": "fd0b4d9648995af4cfcf0006fff8ea12e5e3147e4ef0eb63ad5960d03ab95e88"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_05",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_05",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_05",
+      "to_id": "REQ-SW-138",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_05",
+      "to_id": "REQ-SW-144",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT",
+        "text": "需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT\n\n软件应将形成的 AIVDM 数据交给通信数据接入与分发模块，使其沿 TTL 通信、串口转接板和以太网链路传递至上位机；上位机侧传输使用系统既有的 10/100 Mbps 自适应以太网通信接口。",
+        "sha256": "42347ff796ef0ad1200388273360249b795c20026d7b17b46ee943e19a0686c5"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_05",
+      "to_id": "REQ-SW-143",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_AIVDM_RESULT_FORM\n\n软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+        "sha256": "60026643840de46a0671fc83e166209f59b83b9ffe8dd99355db826f589720fe"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_05",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_UPPER_COMPUTER_UPLINK_INTERFACE",
+        "text": "AIS_UPPER_COMPUTER_UPLINK_INTERFACE",
+        "sha256": "76f304a939b0e11e2d54a6e02108be3c3d547d575d53baaaa398c497c7a3b385"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_06",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_06",
+      "to_id": "REQ-SW-174",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/外部接口边界约束/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY\n\n软件应将外部以太网与内部 TTL 之间的接口转换和链路衔接留在串口转接板完成，仅处理经接口传递的业务数据、状态信息和控制结果，不得跨越串口转接板直接操作外部以太网接口。",
+        "sha256": "bfb2369fd4e3d3cbebd3c82b59938ba4edce7d5158e3a0ecc8cb6ceac2c4685e"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_06",
+      "to_id": "REQ-SW-133",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_EXTERNAL_INPUT_VALIDATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INPUT_VALIDATION\n\n软件接收到外部输入数据和控制指令时，应先进行有效性检查；未通过检查的数据和指令不得直接进入相应业务处理。",
+        "sha256": "ee8fb85e404469633c9dc18db2ae585bc86d8ff61f7e0497492de1694a4cc7e7"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_06",
+      "to_id": "REQ-SW-139",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER",
+        "text": "需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER\n\n通信数据接入与分发模块接收到异常或未通过有效性检查的数据时，不得将其分发给相应业务处理模块；通信恢复后，软件应沿既有链路继续传递通过检查的数据。",
+        "sha256": "cf925bde4164b8af9365a77ab8651328a3aad3156bffc36ac597821ceb6ca304"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_06",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_EXTERNAL_INPUT_VALIDATION_INTERFACE",
+        "text": "AIS_EXTERNAL_INPUT_VALIDATION_INTERFACE",
+        "sha256": "501a08c35dfb9c22415d2e1a6b7293a79a55deac16a93b187f892ec83503e75d"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_07",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_07",
+      "to_id": "REQ-SW-157",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_FORM",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_FORM\n\n上位机侧配套配置软件应形成设备 IP 地址、名称等配置数据。",
+        "sha256": "0db678e7bef03bd758d7d07dbb0b65667800d6ad60eb9d4cff36570234b023c0"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_07",
+      "to_id": "REQ-SW-158",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_DELIVERY\n\n上位机侧配套配置软件应按照双方确认的软件接口协议，通过既有以太网通信链路下发设备配置数据；配置数据应经串口转接板完成以太网与 TTL 接口转换后进入板载软件。",
+        "sha256": "cdb615ae67a00c7dda8ed84e54271cc136925b08cf8b78aee956e324c0ed92b5"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_07",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_CONFIGURATION_DATA_GENERATION_INTERFACE",
+        "text": "AIS_CONFIGURATION_DATA_GENERATION_INTERFACE",
+        "sha256": "e28a9d1c28117edffaca1d5bd6a55b585cb31e01724f6b7af9686e67d67c9b00"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_08",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_08",
+      "to_id": "REQ-SW-159",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE\n\n板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+        "sha256": "872092eeccc98b9f2109da2a27b7c9ffc1e86c4af0db7bc4966ba1d6c863c210"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_08",
+      "to_id": "REQ-SW-160",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION\n\n设备配置处理模块应对接收的 IP 地址、名称等配置数据进行有效性检查，并区分通过检查的有效配置数据和异常配置数据。",
+        "sha256": "49dadbbced93b6d870ead56d2d97e7195916481d0e4b35f075271d4606f9e962"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_08",
+      "to_id": "REQ-SW-161",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM\n\n对于通过检查的配置数据，软件应形成相应的设备配置结果；对于异常配置数据，软件不得使用其改变当前设备状态。",
+        "sha256": "ec29d4774122cd118a318c10cf77e358d43beaae52a4e20b3b8bf2b48c2709b5"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_08",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_CONFIGURATION_PROCESSING_INTERFACE",
+        "text": "AIS_CONFIGURATION_PROCESSING_INTERFACE",
+        "sha256": "16ea82ce43864515c956736162ada197e7e05f399b35155c7f22cb11df458429"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_09",
+      "to_id": "REQ-SW-172",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/上位机以太网数据接口需求/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_DATA\n\n本 CSCI 应通过既有上位机以太网通信链路接收外部导航数据、发射开启或关闭指令以及设备配置数据，并向上位机传递有效 AIS 接收结果、自检结果或异常状态信息。",
+        "sha256": "1f111d59b09165e0002e2d779f96c878729416ecea81dd7b5f00bff06b9a53da"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_09",
+      "to_id": "REQ-SW-160",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_VALIDATION\n\n设备配置处理模块应对接收的 IP 地址、名称等配置数据进行有效性检查，并区分通过检查的有效配置数据和异常配置数据。",
+        "sha256": "49dadbbced93b6d870ead56d2d97e7195916481d0e4b35f075271d4606f9e962"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_09",
+      "to_id": "REQ-SW-161",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_RESULT_FORM\n\n对于通过检查的配置数据，软件应形成相应的设备配置结果；对于异常配置数据，软件不得使用其改变当前设备状态。",
+        "sha256": "ec29d4774122cd118a318c10cf77e358d43beaae52a4e20b3b8bf2b48c2709b5"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_09",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_CONFIGURATION_INVALID_DATA_INTERFACE",
+        "text": "AIS_CONFIGURATION_INVALID_DATA_INTERFACE",
+        "sha256": "570d21512f3b319a86d6f72a096a61a22d93579fe719dc88fc097ac93787c5fb"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_10",
+      "to_id": "REQ-SW-171",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/接口标识/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION\n\n本 CSCI 的外部软件接口为上位机以太网通信接口，接口对端为上位机侧配套软件，外部通信通过串口转接板与板载软件衔接；本 CSCI 不新增独立的外部配置接口。",
+        "sha256": "4fdc296468e9bd7d183d6402955ac37b32b79bdde2d5e2457999ea839579f1f9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_10",
+      "to_id": "REQ-SW-174",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/外部接口边界约束/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY\n\n软件应将外部以太网与内部 TTL 之间的接口转换和链路衔接留在串口转接板完成，仅处理经接口传递的业务数据、状态信息和控制结果，不得跨越串口转接板直接操作外部以太网接口。",
+        "sha256": "bfb2369fd4e3d3cbebd3c82b59938ba4edce7d5158e3a0ecc8cb6ceac2c4685e"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_10",
+      "to_id": "REQ-SW-162",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_INTERFACE_REUSE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_INTERFACE_REUSE\n\n设备配置处理功能应复用既有上位机通信链路，不得增加独立的外部配置接口，也不得绕过串口转接板直接与 AIS 核心板建立外部连接。",
+        "sha256": "2d11db35186f05c11025c7d718d51412e0794a8ca011eb07a5811b789791035d"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_10",
+      "to_id": "SW-CMP-006",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_CONFIGURATION_REUSE_INTERFACE",
+        "text": "AIS_CONFIGURATION_REUSE_INTERFACE",
+        "sha256": "c42f8f082e25524cd8d0710e8038e68cc6bb1e8f8ae2835d681f6399f6cf4f34"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_11",
+      "to_id": "REQ-SW-175",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/内部 TTL 通信接口/需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE\n\n板载软件与串口转接板之间应通过 AIS 核心板与串口转接板之间的双向 TTL 链路传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态信息。",
+        "sha256": "ef641d435a7b16f8634cb28d119d77e33e77bf33b3f16d319ac2d6c06abedc3f"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_11",
+      "to_id": "REQ-SW-164",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION\n\n软件应通过 AIS 核心板与串口转接板之间的 TTL 链路双向传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态。",
+        "sha256": "b24bf8148fca4a5f612e4b07f745fe7808d11b897993efdfe3ad005322b6d943"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_11",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TTL_UPLINK_DATA_INTERFACE",
+        "text": "AIS_TTL_UPLINK_DATA_INTERFACE",
+        "sha256": "9d655d9a4509b0a1e714d3ab347705f1cbc7c25c14b88e3d4133869bb6064bf1"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_12",
+      "to_id": "REQ-SW-175",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/内部 TTL 通信接口/需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE\n\n板载软件与串口转接板之间应通过 AIS 核心板与串口转接板之间的双向 TTL 链路传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态信息。",
+        "sha256": "ef641d435a7b16f8634cb28d119d77e33e77bf33b3f16d319ac2d6c06abedc3f"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_12",
+      "to_id": "REQ-SW-164",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_COMMUNICATION\n\n软件应通过 AIS 核心板与串口转接板之间的 TTL 链路双向传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态。",
+        "sha256": "b24bf8148fca4a5f612e4b07f745fe7808d11b897993efdfe3ad005322b6d943"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_12",
+      "to_id": "REQ-SW-138",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_12",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TTL_DOWNLINK_DATA_INTERFACE",
+        "text": "AIS_TTL_DOWNLINK_DATA_INTERFACE",
+        "sha256": "9f0b064c4bbee7aceaed22c9fd3ac1393fb481687d657b1be667c142fc5781ce"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_13",
+      "to_id": "REQ-SW-175",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/内部 TTL 通信接口/需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE",
+        "text": "需求标识符：AIS_SRS_INTERNAL_TTL_INTERFACE\n\n板载软件与串口转接板之间应通过 AIS 核心板与串口转接板之间的双向 TTL 链路传递上位机业务数据、发射控制指令、设备配置数据、AIS 接收结果和自检状态信息。",
+        "sha256": "ef641d435a7b16f8634cb28d119d77e33e77bf33b3f16d319ac2d6c06abedc3f"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_13",
+      "to_id": "REQ-SW-174",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI外部接口需求/外部接口边界约束/需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY\n\n软件应将外部以太网与内部 TTL 之间的接口转换和链路衔接留在串口转接板完成，仅处理经接口传递的业务数据、状态信息和控制结果，不得跨越串口转接板直接操作外部以太网接口。",
+        "sha256": "bfb2369fd4e3d3cbebd3c82b59938ba4edce7d5158e3a0ecc8cb6ceac2c4685e"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_13",
+      "to_id": "REQ-SW-140",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_ETHERNET_INTERFACE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_ETHERNET_INTERFACE_BOUNDARY\n\n软件应通过串口转接板与外部上位机进行以太网数据交互，不得跨越串口转接板的硬件边界直接操作外部以太网接口。",
+        "sha256": "fc64429058b8fbe64a1c12ea15f36940030cc00427827586166fd195ab906631"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_13",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_SERIAL_ADAPTER_BOUNDARY_INTERFACE",
+        "text": "AIS_SERIAL_ADAPTER_BOUNDARY_INTERFACE",
+        "sha256": "66a6b770c13e16e16d31185edd9d62ea434df9038951dbe274975cf1017daee9"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_14",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_14",
+      "to_id": "REQ-SW-137",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION\n\n软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+        "sha256": "c5b9dba0ca83298563135a1649f86c498bfe98a6479c5235f699663c7fa1fa28"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_14",
+      "to_id": "REQ-SW-146",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+        "sha256": "4b9b1c49c101170fec69601416828037276ebb76a0095820f1ec475aab0eda48"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_14",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_NAVIGATION_ROUTING_INTERFACE",
+        "text": "AIS_NAVIGATION_ROUTING_INTERFACE",
+        "sha256": "8c39f514fb16cc5b7c6e42c80b7112f3b01062beb3eec3598493d75a991bf702"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_15",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_15",
+      "to_id": "REQ-SW-137",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION\n\n软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+        "sha256": "c5b9dba0ca83298563135a1649f86c498bfe98a6479c5235f699663c7fa1fa28"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_15",
+      "to_id": "REQ-SW-152",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+        "sha256": "ea0aa5a6cef30454ea1349de726ed9c7ea5fb32d590e18513d321083a3579225"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_15",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TRANSMIT_CONTROL_ROUTING_INTERFACE",
+        "text": "AIS_TRANSMIT_CONTROL_ROUTING_INTERFACE",
+        "sha256": "f3b5706fb46d6de1bb7250c1c921ef89f7556eb0568c3ab6508829503af71583"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_16",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_16",
+      "to_id": "REQ-SW-137",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION",
+        "text": "需求标识符：AIS_SRS_DATA_PURPOSE_IDENTIFICATION\n\n软件应根据接入数据的用途识别结果，将外部导航数据、发射控制指令和设备配置数据分别交给导航数据与 AIS 发射处理模块、发射控制处理模块或设备配置处理模块。",
+        "sha256": "c5b9dba0ca83298563135a1649f86c498bfe98a6479c5235f699663c7fa1fa28"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_16",
+      "to_id": "REQ-SW-159",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/设备配置处理功能/需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_CONFIGURATION_DATA_RECEIVE\n\n板载软件应由通信数据接入与分发模块接收串口转接板经 TTL 链路传递的设备配置数据，并将其交给设备配置处理模块。",
+        "sha256": "872092eeccc98b9f2109da2a27b7c9ffc1e86c4af0db7bc4966ba1d6c863c210"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_16",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_CONFIGURATION_ROUTING_INTERFACE",
+        "text": "AIS_CONFIGURATION_ROUTING_INTERFACE",
+        "sha256": "1c574e9e8a81a7515115cc3f75a09dfed97b0ec3fc666e1e1982c70227fb15a4"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_17",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_17",
+      "to_id": "REQ-SW-138",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_17",
+      "to_id": "REQ-SW-144",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT",
+        "text": "需求标识符：AIS_SRS_AIVDM_UPLINK_REPORT\n\n软件应将形成的 AIVDM 数据交给通信数据接入与分发模块，使其沿 TTL 通信、串口转接板和以太网链路传递至上位机；上位机侧传输使用系统既有的 10/100 Mbps 自适应以太网通信接口。",
+        "sha256": "42347ff796ef0ad1200388273360249b795c20026d7b17b46ee943e19a0686c5"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_17",
+      "to_id": "REQ-SW-143",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_AIVDM_RESULT_FORM\n\n软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+        "sha256": "60026643840de46a0671fc83e166209f59b83b9ffe8dd99355db826f589720fe"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_17",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_AIVDM_DISTRIBUTION_INTERFACE",
+        "text": "AIS_AIVDM_DISTRIBUTION_INTERFACE",
+        "sha256": "499ab88c3b4d5c3861be8d1d53579007c71305f8429546ea77ce058013dec6fa"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_18",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_18",
+      "to_id": "REQ-SW-134",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT",
+        "text": "需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT\n\n启动与自检处理形成的、需要通知上位机的自检结果或异常状态信息，应交给通信数据接入与分发模块，并经 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路发送至上位机。",
+        "sha256": "1cc6917227b370ab962310add9554159416be4be73d7fa64ecc2e0c607e77a04"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_18",
+      "to_id": "REQ-SW-138",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_18",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_SELF_CHECK_STATUS_DISTRIBUTION_INTERFACE",
+        "text": "AIS_SELF_CHECK_STATUS_DISTRIBUTION_INTERFACE",
+        "sha256": "adaea24f7e099899b1f0981780756c832c85641475ee4a0633e1e2a9fd18877d"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_19",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_19",
+      "to_id": "REQ-SW-131",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_SOFTWARE_AUTO_START",
+        "text": "需求标识符：AIS_SRS_SOFTWARE_AUTO_START\n\n设备获得工作电源后，板载设备软件应从固化于板上 Flash 的软件内容自动加载并启动，进入启动与自检处理。",
+        "sha256": "c9f275a208b16e70116db97893235acacfb12f1b2180b459a51c0b2489832ea8"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_19",
+      "to_id": "REQ-SW-132",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_STARTUP_SELF_CHECK",
+        "text": "需求标识符：AIS_SRS_STARTUP_SELF_CHECK\n\n软件启动后，应根据设备上电触发、可检测的板卡和接口状态以及通信状态组织启动和自检处理，形成自检结果或异常状态信息。",
+        "sha256": "3d895bf26b69bb43787188711478443815e5840c67f735eaf7ce6de13730fb60"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_19",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_STARTUP_SELF_CHECK_INTERFACE",
+        "text": "AIS_STARTUP_SELF_CHECK_INTERFACE",
+        "sha256": "6dfa57afb55f4a6ab9203260e0d8ba7b8d84ba8124a3dec43a5fafebdea3ee9d"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_20",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_20",
+      "to_id": "REQ-SW-134",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/启动与自检处理功能/需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT",
+        "text": "需求标识符：AIS_SRS_SELF_CHECK_STATUS_REPORT\n\n启动与自检处理形成的、需要通知上位机的自检结果或异常状态信息，应交给通信数据接入与分发模块，并经 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路发送至上位机。",
+        "sha256": "1cc6917227b370ab962310add9554159416be4be73d7fa64ecc2e0c607e77a04"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_20",
+      "to_id": "REQ-SW-138",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER",
+        "text": "需求标识符：AIS_SRS_DOWNLINK_RESULT_TRANSFER\n\n软件应接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，并通过 TTL 链路交给串口转接板，由串口转接板转换为以太网数据后发送至上位机。",
+        "sha256": "9f2cbae5b24b3be9357b7486b147a1785b6b140cff3879259135c3d333f7f3f4"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_20",
+      "to_id": "SW-CMP-001",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_SELF_CHECK_STATUS_REPORT_INTERFACE",
+        "text": "AIS_SELF_CHECK_STATUS_REPORT_INTERFACE",
+        "sha256": "d764cd267b44a604fdc903cc916ebd889cb083ba3c713bb03fd7e044910f6a88"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_21",
+      "to_id": "REQ-SW-176",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/软件模块间数据接口/需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW",
+        "text": "需求标识符：AIS_SRS_INTERNAL_MODULE_DATA_FLOW\n\n通信数据接入与分发模块应将外部导航数据、发射控制指令和设备配置数据分别传递至对应的软件处理模块，并接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息后送入上行链路。",
+        "sha256": "b5a6b85668bb162ec9be82d7d1e57d8ce1b087f6a186b03bd3cf715864c75c5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_21",
+      "to_id": "REQ-SW-166",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_COMMUNICATION_RECOVERY",
+        "text": "需求标识符：AIS_SRS_COMMUNICATION_RECOVERY\n\n通信出现异常时，软件不得使用不完整或未通过检查的数据；通信恢复后，软件应沿既有 TTL、串口转接板和以太网链路继续进行数据传递。",
+        "sha256": "946eed4764553e93647d36283ff15ac01476059be3e9c00358727acf94998f78"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_21",
+      "to_id": "REQ-SW-139",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信数据接入与分发功能/需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER",
+        "text": "需求标识符：AIS_SRS_COMMUNICATION_INPUT_FILTER\n\n通信数据接入与分发模块接收到异常或未通过有效性检查的数据时，不得将其分发给相应业务处理模块；通信恢复后，软件应沿既有链路继续传递通过检查的数据。",
+        "sha256": "cf925bde4164b8af9365a77ab8651328a3aad3156bffc36ac597821ceb6ca304"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_21",
+      "to_id": "SW-CMP-002",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_COMMUNICATION_RECOVERY_INTERFACE",
+        "text": "AIS_COMMUNICATION_RECOVERY_INTERFACE",
+        "sha256": "4ec539effba9e481f82c700cf2535178250c9eeef362c7a5d91b537b2bd2ff2d"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_22",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_22",
+      "to_id": "REQ-SW-141",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIS_SIGNAL_INPUT",
+        "text": "需求标识符：AIS_SRS_AIS_SIGNAL_INPUT\n\n软件应接收 AIS 核心板射频接收部分从 AIS 天线、天线馈线和射频接口接收链路取得的 AIS 信息，并在 AIS 核心板内参与 AIS 信息接收处理。",
+        "sha256": "a9ddbf4e9342c34af8636ad6d7c485cf1536c94b3bcb24a8ad9c71046bcb84ab"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_22",
+      "to_id": "REQ-SW-142",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIS_MESSAGE_PARSE",
+        "text": "需求标识符：AIS_SRS_AIS_MESSAGE_PARSE\n\n软件应对取得的 AIS 信息进行解析，并对解析结果进行检查，以区分通过检查的有效结果和未通过检查的结果。",
+        "sha256": "d561b510cbd1f9611655a4a1410a02ff52d355bd8790ee0e92466ddafa75108d"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_22",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_RF_RECEIVE_PROCESSING_INTERFACE",
+        "text": "AIS_RF_RECEIVE_PROCESSING_INTERFACE",
+        "sha256": "d34d419a543a511de1daa72bc5bd68939cb0d9c1299929be0a3f71837947ea7c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_23",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_23",
+      "to_id": "REQ-SW-143",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_AIVDM_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_AIVDM_RESULT_FORM\n\n软件应将通过检查的 AIS 解析结果组织为标准 AIVDM 数据。",
+        "sha256": "60026643840de46a0671fc83e166209f59b83b9ffe8dd99355db826f589720fe"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_23",
+      "to_id": "REQ-SW-165",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_RESULT_FORMAT_CONSTRAINT",
+        "text": "需求标识符：AIS_SRS_RESULT_FORMAT_CONSTRAINT\n\n软件应按现有资料规定的格式组织输出结果，其中 AIS 接收结果按标准 AIVDM 数据格式传递给上位机；软件不得扩展资料未规定的报文结构、通信状态机、重传、超时、校验方式、缓存或连接管理机制。",
+        "sha256": "ec29c19c6e1f258a43d148151e49763e36d3651c6ec687bc4216342e1b799f6f"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_23",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_AIVDM_FORMAT_OUTPUT_INTERFACE",
+        "text": "AIS_AIVDM_FORMAT_OUTPUT_INTERFACE",
+        "sha256": "6c933817054256f36b304781109d32528f98d90747043fe57f31f60ac373dc17"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_24",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_24",
+      "to_id": "REQ-SW-145",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_RECEIVE_CONTINUITY",
+        "text": "需求标识符：AIS_SRS_RECEIVE_CONTINUITY\n\n软件接收到发射通道开启或关闭控制结果时，应仅改变发射通道的启停关系，不得停止 AIS 接收处理模块的接收、解析和上报处理。",
+        "sha256": "6caf1df42b85c58b966c62349c22677ed06158fb3a99e47b59ee3b0f3541a314"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_24",
+      "to_id": "REQ-SW-156",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE\n\n发射通道启停控制结果不得作用于 AIS 接收处理模块；在发射通道开启或关闭期间，软件应继续执行 AIS 接收、解析和接收数据上报处理。",
+        "sha256": "575784d53bd8f2ba65869e7a9f9acca11ee342154a92dd7f5f1822e45f8e7f06"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_24",
+      "to_id": "SW-CMP-003",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_RECEIVE_TRANSMIT_CONTROL_INDEPENDENCE_INTERFACE",
+        "text": "AIS_RECEIVE_TRANSMIT_CONTROL_INDEPENDENCE_INTERFACE",
+        "sha256": "8fbda6a60472fac576ea59611b8665a878717b473daf5815d9eead80a490ad23"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_25",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_25",
+      "to_id": "REQ-SW-146",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的位置、航向等外部导航数据，并将其作为导航数据与 AIS 发射处理模块的输入。",
+        "sha256": "4b9b1c49c101170fec69601416828037276ebb76a0095820f1ec475aab0eda48"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_25",
+      "to_id": "REQ-SW-148",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_DATA_VALIDATION",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_DATA_VALIDATION\n\n软件应对接收的外部导航数据进行有效性检查；未通过检查的导航数据不得进入相应的 AIS 发射处理。",
+        "sha256": "c9e712efa8517b121ea77e61e8c2f786e4d2ccbf187994cc98a2c701a45f9894"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_25",
+      "to_id": "REQ-SW-150",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM\n\n软件应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果。",
+        "sha256": "a719abd022ed82affe158646227d9fd04d5ecfb223267579aaff700387c7e930"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_25",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_NAVIGATION_PROCESSING_INTERFACE",
+        "text": "AIS_NAVIGATION_PROCESSING_INTERFACE",
+        "sha256": "5ec56fcff1411b2d6deb4e01c7d2f722042722b66ef912a77419d368e32afd5c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_26",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_26",
+      "to_id": "REQ-SW-149",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_NAVIGATION_SOURCE_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_NAVIGATION_SOURCE_BOUNDARY\n\n软件应使用来自上位机的外部导航数据参与 AIS 发射处理，不得设置或依赖外接 GNSS 定位天线，不得接收或依赖 PPS 秒脉冲同步信号。",
+        "sha256": "f3db75dc7db748855517f6e0115199d40c9f416e49783d53135d003687ab83db"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_26",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_NAVIGATION_SOURCE_INTERFACE",
+        "text": "AIS_NAVIGATION_SOURCE_INTERFACE",
+        "sha256": "51ede2ca6855ed86b109730714ceb2336a7e405e646d26a00da81b9a86f7c9b6"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_27",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_27",
+      "to_id": "REQ-SW-150",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_RESULT_FORM\n\n软件应根据通过检查的外部导航数据、本机船舶基础信息和发射通道控制结果形成 AIS 发射处理结果。",
+        "sha256": "a719abd022ed82affe158646227d9fd04d5ecfb223267579aaff700387c7e930"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_27",
+      "to_id": "REQ-SW-151",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT",
+        "text": "需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT\n\n在发射通道处于开启状态时，软件应将有效 AIS 发射处理结果交给 AIS 核心板射频发射部分，由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成 AIS 信号对外发射；软件不得将射频信号实际发射描述为软件执行动作。",
+        "sha256": "7a58dd0ad50c71a87843a8b807cafc08bda3bf7e63d2dd6a20f6606186bd9102"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_27",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TRANSMIT_RESULT_INTERFACE",
+        "text": "AIS_TRANSMIT_RESULT_INTERFACE",
+        "sha256": "79aceb57454c56cb09d50fdb30ad5b354300d09bccd04e173442469f7aec88ad"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_28",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_28",
+      "to_id": "REQ-SW-151",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/导航数据与 AIS 发射处理功能/需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT",
+        "text": "需求标识符：AIS_SRS_AIS_SIGNAL_TRANSMIT\n\n在发射通道处于开启状态时，软件应将有效 AIS 发射处理结果交给 AIS 核心板射频发射部分，由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成 AIS 信号对外发射；软件不得将射频信号实际发射描述为软件执行动作。",
+        "sha256": "7a58dd0ad50c71a87843a8b807cafc08bda3bf7e63d2dd6a20f6606186bd9102"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_28",
+      "to_id": "REQ-SW-167",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/通信处理与软硬件边界功能/需求标识符：AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY\n\n软件应通过数据处理结果和控制结果与 AIS 核心板协同完成 AIS 业务；AIS 信号的实际接收与发射由 AIS 核心板射频部分、射频接口、天线馈线和 AIS 天线完成，软件不得替代上述硬件职责。",
+        "sha256": "67418f47cc342170e0ec4921566cbd32d236dcc3a8055312e822fb4aa2ddb5e1"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_28",
+      "to_id": "SW-CMP-004",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_RF_TRANSMIT_BOUNDARY_INTERFACE",
+        "text": "AIS_RF_TRANSMIT_BOUNDARY_INTERFACE",
+        "sha256": "e4bbae05895942595c8fe56142d6bb1d8ffcee970212176c164836b98b4de64d"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_29",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_29",
+      "to_id": "REQ-SW-152",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE\n\n软件应接收通信数据接入与分发模块传递的发射开启或关闭指令。",
+        "sha256": "ea0aa5a6cef30454ea1349de726ed9c7ea5fb32d590e18513d321083a3579225"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_29",
+      "to_id": "REQ-SW-153",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CONTROL_VALIDATION\n\n软件应对发射开启或关闭指令进行有效性检查，并将通过检查的指令转换为发射通道启停控制结果。",
+        "sha256": "5afd4eb59bf61b9596d322d440e8f6c633aaff534f74d67cdfc16fd65f9dcb67"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_29",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TRANSMIT_COMMAND_PROCESSING_INTERFACE",
+        "text": "AIS_TRANSMIT_COMMAND_PROCESSING_INTERFACE",
+        "sha256": "681cbe3d60237d0774b1a5219da5d6238546fa26d4db6e2f4649fda3924b74bb"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_30",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_30",
+      "to_id": "REQ-SW-154",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CHANNEL_ENABLE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CHANNEL_ENABLE\n\n当有效发射开启指令形成发射通道开启控制结果时，软件应允许导航数据与 AIS 发射处理模块形成的有效 AIS 发射结果进入射频发射链路。",
+        "sha256": "825c34f1ef06723a4667337f5f5a417d65a2c37d89248aa3f915e9d610a44118"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_30",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TRANSMIT_ENABLE_RESULT_INTERFACE",
+        "text": "AIS_TRANSMIT_ENABLE_RESULT_INTERFACE",
+        "sha256": "3fb49cf8bec832b02878ee1f6799d51b318781e9e1b94863efbb6bfbbd7080f6"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_31",
+      "to_id": "REQ-SW-177",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI内部接口需求/射频处理边界接口/需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY",
+        "text": "需求标识符：AIS_SRS_INTERNAL_RF_BOUNDARY\n\n软件应在 AIS 接收处理模块与 AIS 核心板射频接收部分之间接收 AIS 信息，在导航数据与 AIS 发射处理模块、发射控制处理模块与 AIS 核心板射频发射部分之间传递发射处理结果和发射通道控制结果；AIS 天线、天线馈线、射频接口及射频部分对物理射频信号的实际收发不属于软件内部接口需求。",
+        "sha256": "c988ae2a7274756082fb2de97baa9ad38e7d3ed082376f65d4618ffb05a8ca0c"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_31",
+      "to_id": "REQ-SW-155",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/发射控制处理功能/需求标识符：AIS_SRS_TRANSMIT_CHANNEL_DISABLE",
+        "text": "需求标识符：AIS_SRS_TRANSMIT_CHANNEL_DISABLE\n\n当有效发射关闭指令形成发射通道关闭控制结果时，软件应使 AIS 核心板停止 AIS 信号发射。",
+        "sha256": "513b57f442c30365c9ff29f31ce4c903a8f892c1f19867dc7839ee3f1a11d20f"
+      }
+    },
+    {
+      "relation_type": "derived_from",
+      "from_id": "@irs_atomic_31",
+      "to_id": "REQ-SW-145",
+      "source": {
+        "document_code": "RSC2.AIS.SRS",
+        "path": "config/SRS_requirements.md",
+        "locator": "CSCI功能需求/AIS 接收处理功能/需求标识符：AIS_SRS_RECEIVE_CONTINUITY",
+        "text": "需求标识符：AIS_SRS_RECEIVE_CONTINUITY\n\n软件接收到发射通道开启或关闭控制结果时，应仅改变发射通道的启停关系，不得停止 AIS 接收处理模块的接收、解析和上报处理。",
+        "sha256": "6caf1df42b85c58b966c62349c22677ed06158fb3a99e47b59ee3b0f3541a314"
+      }
+    },
+    {
+      "relation_type": "realized_by",
+      "from_id": "@irs_atomic_31",
+      "to_id": "SW-CMP-005",
+      "source": {
+        "document_code": "RSC1.AIS.RW",
+        "path": "config/software_interface_task.md",
+        "locator": "软件接口要求/AIS_TRANSMIT_DISABLE_RESULT_INTERFACE",
+        "text": "AIS_TRANSMIT_DISABLE_RESULT_INTERFACE",
+        "sha256": "00d8d3bc1a9d07355930ac3f6445ccfc70cd72e4aa9a366ae4104dbec3e3f555"
+      }
+    }
+  ]
+}
