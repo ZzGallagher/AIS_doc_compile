@@ -1,0 +1,27 @@
+{
+  "name": "communication_distribution_flow",
+  "type": "dataflow",
+  "nodes": [
+    {"id":"N01","label":"上位机输入数据","shape":"process"},
+    {"id":"N02","label":"串口转接板接收以太网数据","shape":"process"},
+    {"id":"N03","label":"通信数据接入与分发模块","shape":"process"},
+    {"id":"N04","label":"识别数据用途","shape":"decision"},
+    {"id":"N05","label":"交付外部导航数据","shape":"process"},
+    {"id":"N06","label":"交付发射控制指令","shape":"process"},
+    {"id":"N07","label":"交付设备配置数据","shape":"process"},
+    {"id":"N08","label":"AIS接收与启动自检模块输出","shape":"process"},
+    {"id":"N09","label":"上位机接收上报数据","shape":"process"},
+    {"id":"N10","label":"串口转接板转换下行结果","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02","label":"以太网数据"},
+    {"from":"N02","to":"N03","label":"TTL上行数据"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05","label":"外部导航数据"},
+    {"from":"N04","to":"N06","label":"发射控制指令"},
+    {"from":"N04","to":"N07","label":"设备配置数据"},
+    {"from":"N08","to":"N03","label":"AIVDM与状态信息"},
+    {"from":"N03","to":"N10","label":"TTL下行数据"},
+    {"from":"N10","to":"N09","label":"以太网数据"}
+  ]
+}

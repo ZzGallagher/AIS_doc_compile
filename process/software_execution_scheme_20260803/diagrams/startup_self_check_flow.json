@@ -1,0 +1,19 @@
+{
+  "name": "startup_self_check_flow",
+  "type": "flow",
+  "nodes": [
+    {"id":"N01","label":"设备获得工作电源","shape":"process"},
+    {"id":"N02","label":"Flash内容自动加载启动","shape":"process"},
+    {"id":"N03","label":"接收上电与状态信息","shape":"process"},
+    {"id":"N04","label":"组织启动与自检处理","shape":"process"},
+    {"id":"N05","label":"形成自检或异常状态","shape":"process"},
+    {"id":"N06","label":"交付通信数据接入与分发模块","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02"},
+    {"from":"N02","to":"N03"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05"},
+    {"from":"N05","to":"N06"}
+  ]
+}

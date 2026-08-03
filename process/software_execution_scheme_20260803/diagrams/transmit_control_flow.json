@@ -1,0 +1,26 @@
+{
+  "name": "transmit_control_flow",
+  "type": "flow",
+  "nodes": [
+    {"id":"N01","label":"上位机下发发射启停指令","shape":"process"},
+    {"id":"N02","label":"串口转接板转换并传递TTL","shape":"process"},
+    {"id":"N03","label":"通信数据接入与分发模块路由","shape":"process"},
+    {"id":"N04","label":"接收发射开启或关闭指令","shape":"process"},
+    {"id":"N05","label":"检查控制指令有效性","shape":"decision"},
+    {"id":"N06","label":"形成发射通道开启控制结果","shape":"process"},
+    {"id":"N07","label":"形成发射通道关闭控制结果","shape":"process"},
+    {"id":"N08","label":"AIS核心板允许或停止射频发射","shape":"process"},
+    {"id":"N09","label":"AIS接收处理继续运行","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02"},
+    {"from":"N02","to":"N03"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05"},
+    {"from":"N05","to":"N06","label":"开启指令通过"},
+    {"from":"N05","to":"N07","label":"关闭指令通过"},
+    {"from":"N06","to":"N08"},
+    {"from":"N07","to":"N08"},
+    {"from":"N04","to":"N09","label":"不停止接收处理","style":"dashed"}
+  ]
+}

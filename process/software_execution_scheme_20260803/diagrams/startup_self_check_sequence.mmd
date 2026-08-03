@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","sequence":{"diagramMarginX":30,"diagramMarginY":20,"actorMargin":60,"messageMargin":32,"noteMargin":12,"mirrorActors":true},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"18px","actorBkg":"#F4F3FF","actorBorder":"#8C8DFF","actorTextColor":"#111111","actorLineColor":"#8586F4","signalColor":"#555555","signalTextColor":"#111111","labelBoxBkgColor":"#FFFFFF","labelBoxBorderColor":"#8586F4","labelTextColor":"#111111","noteBkgColor":"#F4F3FF","noteBorderColor":"#8586F4","noteTextColor":"#111111","activationBkgColor":"#F4F3FF","activationBorderColor":"#8C8DFF"}}}%%
+sequenceDiagram
+    participant P01 as 设备上电状态
+    participant P02 as 板上Flash
+    participant P03 as 启动与自检处理模块
+    participant P04 as 通信数据接入与分发模块
+    participant P05 as 上位机
+    P01->>P03: 触发自动加载与启动
+    P03->>P02: 读取固化软件内容
+    P02-->>P03: 返回软件内容
+    P03->>P03: 组织启动与自检处理
+    P03->>P04: 交付自检结果或异常状态
+    P04->>P05: 沿既有链路传递状态信息

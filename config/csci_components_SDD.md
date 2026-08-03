@@ -1,0 +1,83 @@
+## 启动与自检处理模块
+
+唯一标识符：SW-CMP-001。该模块在板载设备软件自动加载后组织启动与自检处理，依据设备上电触发、可检测的板卡和接口状态以及通信状态形成自检结果或异常状态信息；对进入软件处理边界的外部输入数据和控制指令执行有效性检查，未通过检查的内容不进入相应业务处理。模块只负责软件处理，不承担电源板的供电转换或硬件接口防护动作。
+
+该模块将需要通知上位机的自检结果或异常状态信息交给通信数据接入与分发模块，并沿 AIS 核心板与串口转接板之间的 TTL 链路、串口转接板和以太网链路向上位机传递。其与其他模块的协同限于已明确的状态信息分发和输入检查，不改变 AIS 接收处理、AIS 发射处理或串口转接板的既有职责。
+
+分配的 SRS 软件需求包括 AIS_SRS_SOFTWARE_AUTO_START、AIS_SRS_STARTUP_SELF_CHECK、AIS_SRS_EXTERNAL_INPUT_VALIDATION、AIS_SRS_SELF_CHECK_STATUS_REPORT、AIS_SRS_POWER_FUNCTION_BOUNDARY、AIS_SRS_DOWNLINK_RESULT_TRANSFER、AIS_SRS_INTERNAL_MODULE_DATA_FLOW、AIS_SRS_INTERNAL_DATA_STORAGE_BOUNDARY、AIS_SRS_OPERATING_TEMPERATURE、AIS_SRS_STORAGE_ENVIRONMENT_RECOVERY、AIS_SRS_RELIABILITY、AIS_SRS_MAINTAINABILITY 和 AIS_SRS_TESTABILITY。相关设计决定是由板上 Flash 中固化的软件自动加载后执行启动与自检，将状态信息交由既有通信链路分发，并保持软件处理与供电及硬件防护职责的边界。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块属于固化于板上 Flash 的板载设备软件，并使用既有通信链路传递需要上报的状态信息；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。
+
+## 通信数据接入与分发模块
+
+唯一标识符：SW-CMP-002。该模块位于板载设备软件与串口转接板之间的软件处理边界，接收经串口转接板和 TTL 链路送达的上位机数据，包括外部导航数据、发射控制指令和设备配置数据，并按数据用途分别传递给导航数据与 AIS 发射处理模块、发射控制处理模块和设备配置处理模块。该模块还接收 AIS 接收处理模块形成的 AIVDM 数据以及启动与自检处理模块形成的状态信息，送入上行链路。
+
+模块通过 AIS 核心板与串口转接板之间的 TTL 链路与串口转接板双向传递软件可见的数据和状态；串口转接板负责以太网与 TTL 的接口转换，模块不直接操作外部以太网接口。它与其余五个软件模块之间的关系是按已确定用途分发上行输入，并汇集 AIS 接收结果和自检状态用于上报。
+
+分配的 SRS 软件需求包括 AIS_SRS_EXTERNAL_INPUT_VALIDATION、AIS_SRS_SELF_CHECK_STATUS_REPORT、AIS_SRS_UPLINK_DATA_RECEIVE、AIS_SRS_DATA_PURPOSE_IDENTIFICATION、AIS_SRS_DOWNLINK_RESULT_TRANSFER、AIS_SRS_COMMUNICATION_INPUT_FILTER、AIS_SRS_ETHERNET_INTERFACE_BOUNDARY、AIS_SRS_AIVDM_RESULT_FORM、AIS_SRS_AIVDM_UPLINK_REPORT、AIS_SRS_NAVIGATION_DATA_RECEIVE、AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE、AIS_SRS_TRANSMIT_CONTROL_VALIDATION、AIS_SRS_CONFIGURATION_DATA_DELIVERY、AIS_SRS_CONFIGURATION_DATA_RECEIVE、AIS_SRS_EXTERNAL_COMMUNICATION_LINK、AIS_SRS_INTERNAL_TTL_COMMUNICATION、AIS_SRS_RESULT_FORMAT_CONSTRAINT、AIS_SRS_COMMUNICATION_RECOVERY、AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION、AIS_SRS_EXTERNAL_INTERFACE_DATA、AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL、AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY、AIS_SRS_INTERNAL_TTL_INTERFACE、AIS_SRS_INTERNAL_MODULE_DATA_FLOW、AIS_SRS_SAFETY_INPUT_VALIDATION、AIS_SRS_SAFETY_HARDWARE_BOUNDARY、AIS_SRS_RELIABILITY、AIS_SRS_MAINTAINABILITY 和 AIS_SRS_TESTABILITY。相关设计决定是复用既有上位机通信链路，按数据用途组织分发和上报，并将以太网与 TTL 的接口转换限定为串口转接板职责。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块使用板载软件所在的既有 TTL 通信链路，并通过串口转接板衔接上位机以太网通信；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。
+
+## AIS 接收处理模块
+
+唯一标识符：SW-CMP-003。该模块使用 AIS 核心板射频接收部分取得的 AIS 信息参与接收处理和解析，对解析结果进行检查，并将有效结果形成标准 AIVDM 数据。形成的 AIVDM 数据交给通信数据接入与分发模块后，经既有 TTL、串口转接板和以太网链路传递至上位机。
+
+该模块与通信数据接入与分发模块之间存在 AIS 接收结果的交付关系，与 AIS 核心板射频接收部分之间存在已定义的接收处理边界。发射控制处理模块仅形成发射通道启停控制结果，不停止本模块的接收、解析和上报处理；AIS 天线、天线馈线、射频接口和实际射频接收不属于本模块的软件职责。
+
+分配的 SRS 软件需求包括 AIS_SRS_AIS_SIGNAL_INPUT、AIS_SRS_AIS_MESSAGE_PARSE、AIS_SRS_AIVDM_RESULT_FORM、AIS_SRS_AIVDM_UPLINK_REPORT、AIS_SRS_RECEIVE_CONTINUITY、AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE、AIS_SRS_RESULT_FORMAT_CONSTRAINT、AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY、AIS_SRS_INTERNAL_RF_BOUNDARY 和 AIS_SRS_TESTABILITY。相关设计决定是由本模块完成软件边界内的 AIS 接收信息解析、结果检查和 AIVDM 结果组织，由 AIS 核心板射频部分及相关射频链路完成实际信号接收，并保持接收处理不受发射启停控制影响。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块使用 AIS 核心板射频接收部分提供的 AIS 信息，并通过通信数据接入与分发模块输出 AIVDM 数据；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。
+
+## 导航数据与 AIS 发射处理模块
+
+唯一标识符：SW-CMP-004。该模块接收通信数据接入与分发模块传递的位置、航向等外部导航数据，执行有效性检查，并将有效数据作为本机船舶基础信息的一部分用于 AIS 发射处理。该模块形成的发射处理结果由 AIS 核心板射频发射部分、射频接口、天线馈线和 AIS 天线完成对外实际发射。
+
+该模块与通信数据接入与分发模块之间存在外部导航数据接入关系，与发射控制处理模块之间以发射通道启停控制结果为边界协同，与 AIS 核心板射频发射部分之间存在发射处理结果交付关系。系统不设置外接 GNSS 定位天线，也不接收或依赖 PPS 秒脉冲同步信号；本模块使用的导航数据来自上位机，并经以太网、串口转接板和 TTL 链路进入 AIS 核心板。
+
+分配的 SRS 软件需求包括 AIS_SRS_NAVIGATION_DATA_RECEIVE、AIS_SRS_NAVIGATION_PROTOCOL_COMPATIBILITY、AIS_SRS_NAVIGATION_DATA_VALIDATION、AIS_SRS_NAVIGATION_SOURCE_BOUNDARY、AIS_SRS_TRANSMIT_RESULT_FORM、AIS_SRS_AIS_SIGNAL_TRANSMIT、AIS_SRS_HARDWARE_RESPONSIBILITY_BOUNDARY、AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION、AIS_SRS_EXTERNAL_INTERFACE_DATA、AIS_SRS_EXTERNAL_INTERFACE_PROTOCOL、AIS_SRS_INTERNAL_RF_BOUNDARY 和 AIS_SRS_TESTABILITY。相关设计决定是将导航数据有效性检查和 AIS 发射处理组织在同一模块内，复用上位机侧既有数据链路，并将实际射频发射限定为 AIS 核心板及射频链路的职责。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块从既有上位机通信链路获得导航数据，并向 AIS 核心板射频发射部分提供发射处理结果；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。
+
+## 发射控制处理模块
+
+唯一标识符：SW-CMP-005。该模块接收通信数据接入与分发模块传递的发射开启或关闭指令，对指令执行有效性检查并形成发射通道启停控制结果。发射通道开启时，控制结果允许导航数据与 AIS 发射处理模块形成的有效 AIS 发射处理结果进入射频发射链路；发射通道关闭时，控制结果使 AIS 核心板停止 AIS 信号发射。
+
+该模块通过通信数据接入与分发模块接收上位机发射控制指令，并向 AIS 核心板射频发射部分提供发射通道控制结果。控制关系仅作用于发射通道，不作用于 AIS 接收处理模块，AIS 接收、解析和接收数据上报处理保持运行。
+
+分配的 SRS 软件需求包括 AIS_SRS_RECEIVE_CONTINUITY、AIS_SRS_TRANSMIT_CONTROL_COMMAND_RECEIVE、AIS_SRS_TRANSMIT_CONTROL_VALIDATION、AIS_SRS_TRANSMIT_CHANNEL_ENABLE、AIS_SRS_TRANSMIT_CHANNEL_DISABLE、AIS_SRS_TRANSMIT_CONTROL_RECEIVE_INDEPENDENCE、AIS_SRS_INTERNAL_RF_BOUNDARY、AIS_SRS_SAFETY_INPUT_VALIDATION、AIS_SRS_SAFETY_TRANSMIT_CONTROL、AIS_SRS_SAFETY_HARDWARE_BOUNDARY 和 AIS_SRS_TESTABILITY。相关设计决定是将指令检查与发射通道启停控制集中在本模块中，并限定其影响范围为 AIS 发射通道，不将射频实际发射或接收处理作为软件控制职责。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块经既有 TTL 通信链路接收发射控制指令，并向 AIS 核心板射频发射部分提供发射通道控制结果；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。
+
+## 设备配置处理模块
+
+唯一标识符：SW-CMP-006。该模块由上位机侧配套配置软件和板载设备配置处理共同参与：配套配置软件形成设备 IP 地址、名称等配置数据，板载处理对配置数据进行有效性检查，对通过检查的数据形成相应的设备配置结果；异常配置数据不用于改变当前设备状态。
+
+配置数据按双方确认的软件接口协议经既有以太网通信链路送至串口转接板，由串口转接板完成以太网与 TTL 接口转换后，经通信数据接入与分发模块送至本模块。该模块复用既有上位机通信链路，不增加独立外部配置接口，也不绕过串口转接板直接与 AIS 核心板建立外部连接。
+
+分配的 SRS 软件需求包括 AIS_SRS_CONFIGURATION_DATA_FORM、AIS_SRS_CONFIGURATION_DATA_DELIVERY、AIS_SRS_CONFIGURATION_DATA_RECEIVE、AIS_SRS_CONFIGURATION_DATA_VALIDATION、AIS_SRS_CONFIGURATION_RESULT_FORM、AIS_SRS_CONFIGURATION_INTERFACE_REUSE、AIS_SRS_EXTERNAL_INTERFACE_IDENTIFICATION、AIS_SRS_EXTERNAL_INTERFACE_DATA、AIS_SRS_EXTERNAL_INTERFACE_BOUNDARY、AIS_SRS_INSTALLATION_CONFIGURATION、AIS_SRS_RUNTIME_CONFIGURATION、AIS_SRS_SAFETY_INPUT_VALIDATION、AIS_SRS_SAFETY_HARDWARE_BOUNDARY、AIS_SRS_SUPPORTABILITY 和 AIS_SRS_TESTABILITY。相关设计决定是由上位机侧配套配置软件形成配置数据，由板载处理进行检查并形成配置结果，复用既有以太网、串口转接板和 TTL 通信链路，同时保持接口转换和设备配置处理的职责边界。
+
+开发状态/类型：TBD：待确认。
+
+资源信息：已知该模块使用上位机侧配套配置软件形成的配置数据，并经串口转接板和既有 TTL 链路与板载处理衔接；处理能力、内存、输入输出配额、存储容量和组织、资源分配、数据量假设或条件、特殊使用考虑、调度单位及度量级别均未提供。TBD：待确认。
+
+代码库位置：TBD：待确认。

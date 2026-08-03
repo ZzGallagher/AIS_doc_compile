@@ -1,0 +1,22 @@
+{
+  "name": "communication_distribution_sequence",
+  "type": "uml-sequence",
+  "direction": "LR",
+  "mirror_participants": true,
+  "participants": [
+    {"id":"P01","label":"上位机","kind":"boundary"},
+    {"id":"P02","label":"串口转接板","kind":"boundary"},
+    {"id":"P03","label":"通信数据接入与分发模块","kind":"control"},
+    {"id":"P04","label":"导航数据与AIS发射处理模块","kind":"participant"},
+    {"id":"P05","label":"AIS接收处理模块","kind":"participant"}
+  ],
+  "events": [
+    {"type":"message","from":"P01","to":"P02","label":"下发外部导航数据","kind":"sync"},
+    {"type":"message","from":"P02","to":"P03","label":"经TTL传递导航数据","kind":"sync"},
+    {"type":"message","from":"P03","to":"P03","label":"识别数据用途","kind":"sync"},
+    {"type":"message","from":"P03","to":"P04","label":"传递位置与航向数据","kind":"sync"},
+    {"type":"message","from":"P05","to":"P03","label":"交付标准AIVDM数据","kind":"sync"},
+    {"type":"message","from":"P03","to":"P02","label":"经TTL交付AIVDM数据","kind":"sync"},
+    {"type":"message","from":"P02","to":"P01","label":"转换为以太网数据并发送","kind":"sync"}
+  ]
+}

@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","sequence":{"diagramMarginX":30,"diagramMarginY":20,"actorMargin":60,"messageMargin":32,"noteMargin":12,"mirrorActors":true},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"18px","actorBkg":"#F4F3FF","actorBorder":"#8C8DFF","actorTextColor":"#111111","actorLineColor":"#8586F4","signalColor":"#555555","signalTextColor":"#111111","labelBoxBkgColor":"#FFFFFF","labelBoxBorderColor":"#8586F4","labelTextColor":"#111111","noteBkgColor":"#F4F3FF","noteBorderColor":"#8586F4","noteTextColor":"#111111","activationBkgColor":"#F4F3FF","activationBorderColor":"#8C8DFF"}}}%%
+sequenceDiagram
+    participant P01 as 上位机配置软件
+    participant P02 as 串口转接板
+    participant P03 as 通信数据接入与分发模块
+    participant P04 as 设备配置处理模块
+    participant P05 as 设备配置结果
+    P01->>P02: 形成并下发IP地址名称等配置数据
+    P02->>P03: 经TTL传递设备配置数据
+    P03->>P04: 交付设备配置数据
+    P04->>P04: 检查配置数据有效性
+    alt [配置数据通过检查]
+    P04->>P04: 形成设备配置结果
+    P04->>P05: 输出有效设备配置结果
+    else [配置数据未通过检查]
+    P04->>P04: 不形成改变状态的有效结果
+    end

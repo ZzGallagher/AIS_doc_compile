@@ -1,0 +1,23 @@
+{
+  "name": "ais_receive_flow",
+  "type": "flow",
+  "nodes": [
+    {"id":"N01","label":"AIS天线接收链路取得信息","shape":"process"},
+    {"id":"N02","label":"AIS核心板射频接收部分交付信息","shape":"process"},
+    {"id":"N03","label":"AIS接收处理模块接收信息","shape":"process"},
+    {"id":"N04","label":"解析AIS信息","shape":"process"},
+    {"id":"N05","label":"检查解析结果","shape":"decision"},
+    {"id":"N06","label":"组织标准AIVDM数据","shape":"process"},
+    {"id":"N07","label":"交付通信数据接入与分发模块","shape":"process"},
+    {"id":"N08","label":"未形成有效AIVDM输出","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02"},
+    {"from":"N02","to":"N03"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05"},
+    {"from":"N05","to":"N06","label":"通过"},
+    {"from":"N06","to":"N07"},
+    {"from":"N05","to":"N08","label":"未通过"}
+  ]
+}

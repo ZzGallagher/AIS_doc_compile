@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Codex" version="1">
+  <diagram id="page-1" name="Page-1">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1264" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LIFELINE_P01" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8586F4;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="110" as="sourcePoint" />
+            <mxPoint x="132" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LIFELINE_P02" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8586F4;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="110" as="sourcePoint" />
+            <mxPoint x="382" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LIFELINE_P03" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8586F4;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="632" y="110" as="sourcePoint" />
+            <mxPoint x="632" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LIFELINE_P04" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8586F4;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="882" y="110" as="sourcePoint" />
+            <mxPoint x="882" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LIFELINE_P05" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#8586F4;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132" y="110" as="sourcePoint" />
+            <mxPoint x="1132" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_001" value="触发自动加载与启动" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="132" y="174" as="sourcePoint" />
+            <mxPoint x="632" y="174" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_002" value="读取固化软件内容" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="632" y="238" as="sourcePoint" />
+            <mxPoint x="382" y="238" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_003" value="返回软件内容" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;dashed=1;dashPattern=8 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="382" y="302" as="sourcePoint" />
+            <mxPoint x="632" y="302" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_004" value="组织启动与自检处理" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="632" y="366" as="sourcePoint" />
+            <mxPoint x="632" y="394" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="686" y="366" />
+              <mxPoint x="686" y="394" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_005" value="交付自检结果或异常状态" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="632" y="430" as="sourcePoint" />
+            <mxPoint x="882" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MESSAGE_006" value="沿既有链路传递状态信息" style="edgeStyle=none;rounded=0;html=1;strokeColor=#555555;strokeWidth=2;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=18;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="882" y="494" as="sourcePoint" />
+            <mxPoint x="1132" y="494" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P01" value="设备上电状态" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="42" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="BOTTOM_P01" value="设备上电状态" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="558" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P02" value="板上Flash" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="42" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="BOTTOM_P02" value="板上Flash" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="292" y="558" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P03" value="启动与自检处理模块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="542" y="42" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="BOTTOM_P03" value="启动与自检处理模块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="542" y="558" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P04" value="通信数据接入与分发模块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="792" y="42" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="BOTTOM_P04" value="通信数据接入与分发模块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="792" y="558" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="P05" value="上位机" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="42" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="BOTTOM_P05" value="上位机" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F3FF;strokeColor=#8C8DFF;fontColor=#111111;fontFamily=Microsoft YaHei;fontSize=20;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="558" width="180" height="68" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

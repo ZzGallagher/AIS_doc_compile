@@ -1,0 +1,24 @@
+%%{init: {"theme":"base","flowchart":{"curve":"linear","htmlLabels":true,"nodeSpacing":30,"rankSpacing":36},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"22px","primaryColor":"#F7F7F7","primaryBorderColor":"#969696","primaryTextColor":"#111111","lineColor":"#111111","clusterBkg":"#F1F1F1","clusterBorder":"#929292","tertiaryColor":"#F1F1F1"}}}%%
+flowchart TB
+    N01["上位机下发位置航向数据"]
+    N02["串口转接板转换并传递TTL"]
+    N03["通信数据接入与分发模块路由"]
+    N04["接收外部导航数据"]
+    N05{"检查导航数据有效性"}
+    N06["结合基础信息与控制结果形成发射处理结果"]
+    N07["交给AIS核心板射频发射部分"]
+    N08["射频链路完成AIS信号实际发射"]
+    N01 --> N02
+    N02 --> N03
+    N03 --> N04
+    N04 --> N05
+    N05 -->|"通过"| N06
+    N06 --> N07
+    N07 --> N08
+    classDef process fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef rounded fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef database fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef decision fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    classDef terminal fill:#F7F7F7,stroke:#969696,color:#111111,stroke-width:1.5px;
+    class N01,N02,N03,N04,N06,N07,N08 process;
+    class N05 decision;

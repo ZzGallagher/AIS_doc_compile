@@ -1,0 +1,23 @@
+{
+  "name": "navigation_transmit_flow",
+  "type": "flow",
+  "nodes": [
+    {"id":"N01","label":"上位机下发位置航向数据","shape":"process"},
+    {"id":"N02","label":"串口转接板转换并传递TTL","shape":"process"},
+    {"id":"N03","label":"通信数据接入与分发模块路由","shape":"process"},
+    {"id":"N04","label":"接收外部导航数据","shape":"process"},
+    {"id":"N05","label":"检查导航数据有效性","shape":"decision"},
+    {"id":"N06","label":"结合基础信息与控制结果形成发射处理结果","shape":"process"},
+    {"id":"N07","label":"交给AIS核心板射频发射部分","shape":"process"},
+    {"id":"N08","label":"射频链路完成AIS信号实际发射","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02"},
+    {"from":"N02","to":"N03"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05"},
+    {"from":"N05","to":"N06","label":"通过"},
+    {"from":"N06","to":"N07"},
+    {"from":"N07","to":"N08"}
+  ]
+}

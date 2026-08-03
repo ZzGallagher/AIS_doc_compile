@@ -1,0 +1,25 @@
+{
+  "name": "device_configuration_sequence",
+  "type": "uml-sequence",
+  "direction": "LR",
+  "mirror_participants": true,
+  "participants": [
+    {"id":"P01","label":"上位机配置软件","kind":"boundary"},
+    {"id":"P02","label":"串口转接板","kind":"boundary"},
+    {"id":"P03","label":"通信数据接入与分发模块","kind":"participant"},
+    {"id":"P04","label":"设备配置处理模块","kind":"control"},
+    {"id":"P05","label":"设备配置结果","kind":"entity"}
+  ],
+  "events": [
+    {"type":"message","from":"P01","to":"P02","label":"形成并下发IP地址名称等配置数据","kind":"sync"},
+    {"type":"message","from":"P02","to":"P03","label":"经TTL传递设备配置数据","kind":"sync"},
+    {"type":"message","from":"P03","to":"P04","label":"交付设备配置数据","kind":"sync"},
+    {"type":"message","from":"P04","to":"P04","label":"检查配置数据有效性","kind":"sync"},
+    {"type":"fragment-start","id":"F01","kind":"alt","label":"配置数据通过检查"},
+    {"type":"message","from":"P04","to":"P04","label":"形成设备配置结果","kind":"sync"},
+    {"type":"message","from":"P04","to":"P05","label":"输出有效设备配置结果","kind":"sync"},
+    {"type":"fragment-branch","id":"F01","label":"配置数据未通过检查"},
+    {"type":"message","from":"P04","to":"P04","label":"不形成改变状态的有效结果","kind":"sync"},
+    {"type":"fragment-end","id":"F01"}
+  ]
+}

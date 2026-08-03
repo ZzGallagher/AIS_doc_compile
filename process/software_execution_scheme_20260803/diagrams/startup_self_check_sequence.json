@@ -1,0 +1,21 @@
+{
+  "name": "startup_self_check_sequence",
+  "type": "uml-sequence",
+  "direction": "LR",
+  "mirror_participants": true,
+  "participants": [
+    {"id":"P01","label":"设备上电状态","kind":"boundary"},
+    {"id":"P02","label":"板上Flash","kind":"entity"},
+    {"id":"P03","label":"启动与自检处理模块","kind":"control"},
+    {"id":"P04","label":"通信数据接入与分发模块","kind":"participant"},
+    {"id":"P05","label":"上位机","kind":"boundary"}
+  ],
+  "events": [
+    {"type":"message","from":"P01","to":"P03","label":"触发自动加载与启动","kind":"sync"},
+    {"type":"message","from":"P03","to":"P02","label":"读取固化软件内容","kind":"sync"},
+    {"type":"message","from":"P02","to":"P03","label":"返回软件内容","kind":"return"},
+    {"type":"message","from":"P03","to":"P03","label":"组织启动与自检处理","kind":"sync"},
+    {"type":"message","from":"P03","to":"P04","label":"交付自检结果或异常状态","kind":"sync"},
+    {"type":"message","from":"P04","to":"P05","label":"沿既有链路传递状态信息","kind":"sync"}
+  ]
+}

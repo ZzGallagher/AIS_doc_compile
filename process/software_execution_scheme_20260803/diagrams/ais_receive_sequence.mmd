@@ -1,0 +1,13 @@
+%%{init: {"theme":"base","sequence":{"diagramMarginX":30,"diagramMarginY":20,"actorMargin":60,"messageMargin":32,"noteMargin":12,"mirrorActors":true},"themeVariables":{"fontFamily":"Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif","fontSize":"18px","actorBkg":"#F4F3FF","actorBorder":"#8C8DFF","actorTextColor":"#111111","actorLineColor":"#8586F4","signalColor":"#555555","signalTextColor":"#111111","labelBoxBkgColor":"#FFFFFF","labelBoxBorderColor":"#8586F4","labelTextColor":"#111111","noteBkgColor":"#F4F3FF","noteBorderColor":"#8586F4","noteTextColor":"#111111","activationBkgColor":"#F4F3FF","activationBorderColor":"#8C8DFF"}}}%%
+sequenceDiagram
+    participant P01 as AIS天线与射频接收链路
+    participant P02 as AIS核心板射频接收部分
+    participant P03 as AIS接收处理模块
+    participant P04 as 通信数据接入与分发模块
+    participant P05 as 发射控制处理模块
+    P01->>P02: 取得AIS信息
+    P02->>P03: 交付接收AIS信息
+    P03->>P03: 解析AIS信息并检查结果
+    P03->>P04: 交付通过检查的标准AIVDM数据
+    P05->>P03: 传递发射通道控制结果
+    P03->>P03: 保持接收解析与上报处理

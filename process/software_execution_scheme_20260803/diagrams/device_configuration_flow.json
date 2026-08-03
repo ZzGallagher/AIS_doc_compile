@@ -1,0 +1,23 @@
+{
+  "name": "device_configuration_flow",
+  "type": "flow",
+  "nodes": [
+    {"id":"N01","label":"上位机配置软件形成配置数据","shape":"process"},
+    {"id":"N02","label":"既有以太网链路下发配置数据","shape":"process"},
+    {"id":"N03","label":"串口转接板完成接口转换","shape":"process"},
+    {"id":"N04","label":"通信数据接入与分发模块转交配置数据","shape":"process"},
+    {"id":"N05","label":"设备配置处理模块接收数据","shape":"process"},
+    {"id":"N06","label":"检查配置数据有效性","shape":"decision"},
+    {"id":"N07","label":"形成设备配置结果","shape":"process"},
+    {"id":"N08","label":"异常数据不改变当前设备状态","shape":"process"}
+  ],
+  "edges": [
+    {"from":"N01","to":"N02"},
+    {"from":"N02","to":"N03"},
+    {"from":"N03","to":"N04"},
+    {"from":"N04","to":"N05"},
+    {"from":"N05","to":"N06"},
+    {"from":"N06","to":"N07","label":"通过"},
+    {"from":"N06","to":"N08","label":"未通过"}
+  ]
+}

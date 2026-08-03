@@ -1,0 +1,22 @@
+{
+  "name": "navigation_transmit_sequence",
+  "type": "uml-sequence",
+  "direction": "LR",
+  "mirror_participants": true,
+  "participants": [
+    {"id":"P01","label":"上位机","kind":"boundary"},
+    {"id":"P02","label":"通信数据接入与分发模块","kind":"participant"},
+    {"id":"P03","label":"导航数据与AIS发射处理模块","kind":"control"},
+    {"id":"P04","label":"发射控制处理模块","kind":"participant"},
+    {"id":"P05","label":"AIS核心板射频发射部分","kind":"entity"}
+  ],
+  "events": [
+    {"type":"message","from":"P01","to":"P02","label":"经既有链路传递位置与航向数据","kind":"sync"},
+    {"type":"message","from":"P02","to":"P03","label":"交付外部导航数据","kind":"sync"},
+    {"type":"message","from":"P03","to":"P03","label":"检查导航数据有效性","kind":"sync"},
+    {"type":"message","from":"P04","to":"P03","label":"提供发射通道控制结果","kind":"sync"},
+    {"type":"message","from":"P03","to":"P03","label":"结合基础信息形成发射处理结果","kind":"sync"},
+    {"type":"message","from":"P03","to":"P05","label":"交付有效AIS发射处理结果","kind":"sync"},
+    {"type":"message","from":"P05","to":"P05","label":"依据结果完成AIS信号实际发射","kind":"sync"}
+  ]
+}

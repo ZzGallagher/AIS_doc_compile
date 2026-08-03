@@ -1,0 +1,21 @@
+{
+  "name": "ais_receive_sequence",
+  "type": "uml-sequence",
+  "direction": "LR",
+  "mirror_participants": true,
+  "participants": [
+    {"id":"P01","label":"AIS天线与射频接收链路","kind":"boundary"},
+    {"id":"P02","label":"AIS核心板射频接收部分","kind":"entity"},
+    {"id":"P03","label":"AIS接收处理模块","kind":"control"},
+    {"id":"P04","label":"通信数据接入与分发模块","kind":"participant"},
+    {"id":"P05","label":"发射控制处理模块","kind":"participant"}
+  ],
+  "events": [
+    {"type":"message","from":"P01","to":"P02","label":"取得AIS信息","kind":"sync"},
+    {"type":"message","from":"P02","to":"P03","label":"交付接收AIS信息","kind":"sync"},
+    {"type":"message","from":"P03","to":"P03","label":"解析AIS信息并检查结果","kind":"sync"},
+    {"type":"message","from":"P03","to":"P04","label":"交付通过检查的标准AIVDM数据","kind":"sync"},
+    {"type":"message","from":"P05","to":"P03","label":"传递发射通道控制结果","kind":"sync"},
+    {"type":"message","from":"P03","to":"P03","label":"保持接收解析与上报处理","kind":"sync"}
+  ]
+}
