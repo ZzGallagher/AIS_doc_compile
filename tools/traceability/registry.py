@@ -888,7 +888,6 @@ def commit_delta(
 ) -> ValidationResult:
     with registry_lock(registry_path):
         current = load_registry(registry_path)
-        validate_records(current, project_root=project_root)
         prospective = apply_delta_to_records(current, delta)
         result = validate_records(prospective, project_root=project_root)
         temp_registry = _write_temp_text(registry_path, serialize_records(prospective))

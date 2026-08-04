@@ -1,0 +1,154 @@
+{
+  "target_kind": "non_word",
+  "validation": {
+    "content_validated": true
+  },
+  "objects": [
+    {
+      "temp_id": "@test_01",
+      "object_type": "TC",
+      "name": "样机组成、物理特性与外部接口检查",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/样机组成、物理特性与外部接口检查",
+        "text": "### 样机组成、物理特性与外部接口检查",
+        "sha256": "2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"
+      }
+    },
+    {
+      "temp_id": "@test_02",
+      "object_type": "TC",
+      "name": "供电、上电启动与异常掉电恢复试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/供电、上电启动与异常掉电恢复试验",
+        "text": "### 供电、上电启动与异常掉电恢复试验",
+        "sha256": "9dd5dd2ff66d4f25b4ad714d99f286bb21584a96aa3f773be12b9e590a7c1d3b"
+      }
+    },
+    {
+      "temp_id": "@test_03",
+      "object_type": "TC",
+      "name": "上位机通信与内部数据链路试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/上位机通信与内部数据链路试验",
+        "text": "### 上位机通信与内部数据链路试验",
+        "sha256": "f7ef19c910bb0568c6a093b4319276ed73a6065402d8ea07783438d922e3f950"
+      }
+    },
+    {
+      "temp_id": "@test_04",
+      "object_type": "TC",
+      "name": "AIS 信号接收、解析与上报试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/AIS 信号接收、解析与上报试验",
+        "text": "### AIS 信号接收、解析与上报试验",
+        "sha256": "e23953c6f933cdd51d078966b1f48fdbe5fdc10381e5b695d0e33aec8f0619bd"
+      }
+    },
+    {
+      "temp_id": "@test_05",
+      "object_type": "TC",
+      "name": "外部导航数据输入与 AIS 信息发射试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/外部导航数据输入与 AIS 信息发射试验",
+        "text": "### 外部导航数据输入与 AIS 信息发射试验",
+        "sha256": "d594d19e4672b00b07185892e260a8ec5ac8f7746f2eb88896d70466b4a1f59b"
+      }
+    },
+    {
+      "temp_id": "@test_06",
+      "object_type": "TC",
+      "name": "AIS 发射远程控制与接收连续性试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/AIS 发射远程控制与接收连续性试验",
+        "text": "### AIS 发射远程控制与接收连续性试验",
+        "sha256": "55ccec706cb03a77fe1489d54e3e9b0bd19c9778c020772fb69c86ab1a95c897"
+      }
+    },
+    {
+      "temp_id": "@test_07",
+      "object_type": "TC",
+      "name": "设备配置、自检与状态通知试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/设备配置、自检与状态通知试验",
+        "text": "### 设备配置、自检与状态通知试验",
+        "sha256": "30547f4f6505be619e16fcc48d022d11cf36b91b9560b90f2a00c69f63ea76c7"
+      }
+    },
+    {
+      "temp_id": "@test_08",
+      "object_type": "TC",
+      "name": "可靠性、安全性、维修性与测试性试验",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/可靠性、安全性、维修性与测试性试验",
+        "text": "### 可靠性、安全性、维修性与测试性试验",
+        "sha256": "bc8fd236bcc7dfed38c47197a6176a43f41ff5e721d826a433d55118ee75a93a"
+      }
+    },
+    {
+      "temp_id": "@test_09",
+      "object_type": "TC",
+      "name": "样机二环境试验及前后功能性能检查",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/样机二环境试验及前后功能性能检查",
+        "text": "### 样机二环境试验及前后功能性能检查",
+        "sha256": "1b226391e8cee480d3e0705ff42cf8508bdf328179ddf8f6bccfbea3f9f260de"
+      }
+    }
+  ],
+  "relations": [
+    {"relation_type":"verified_by","from_id":"REQ-GEN-002","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-GEN-003","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-GEN-004","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-001","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-002","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-003","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-004","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-005","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-006","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-007","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-008","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-010","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-IF-011","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-PHY-001","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-PHY-002","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-PHY-003","to_id":"@test_01","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机组成、物理特性与外部接口检查","text":"### 样机组成、物理特性与外部接口检查","sha256":"2ab6b029cc08c64411746f7e3e96d3ccdd241c7e654d1e37ac7ff27d1723c201"}},
+    {"relation_type":"verified_by","from_id":"REQ-PER-002","to_id":"@test_02","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/供电、上电启动与异常掉电恢复试验","text":"### 供电、上电启动与异常掉电恢复试验","sha256":"9dd5dd2ff66d4f25b4ad714d99f286bb21584a96aa3f773be12b9e590a7c1d3b"}},
+    {"relation_type":"verified_by","from_id":"REQ-PER-003","to_id":"@test_02","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/供电、上电启动与异常掉电恢复试验","text":"### 供电、上电启动与异常掉电恢复试验","sha256":"9dd5dd2ff66d4f25b4ad714d99f286bb21584a96aa3f773be12b9e590a7c1d3b"}},
+    {"relation_type":"verified_by","from_id":"REQ-SW-001","to_id":"@test_02","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/供电、上电启动与异常掉电恢复试验","text":"### 供电、上电启动与异常掉电恢复试验","sha256":"9dd5dd2ff66d4f25b4ad714d99f286bb21584a96aa3f773be12b9e590a7c1d3b"}},
+    {"relation_type":"verified_by","from_id":"REQ-PER-004","to_id":"@test_03","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/上位机通信与内部数据链路试验","text":"### 上位机通信与内部数据链路试验","sha256":"f7ef19c910bb0568c6a093b4319276ed73a6065402d8ea07783438d922e3f950"}},
+    {"relation_type":"verified_by","from_id":"REQ-SW-004","to_id":"@test_03","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/上位机通信与内部数据链路试验","text":"### 上位机通信与内部数据链路试验","sha256":"f7ef19c910bb0568c6a093b4319276ed73a6065402d8ea07783438d922e3f950"}},
+    {"relation_type":"verified_by","from_id":"REQ-FUN-001","to_id":"@test_04","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/AIS 信号接收、解析与上报试验","text":"### AIS 信号接收、解析与上报试验","sha256":"e23953c6f933cdd51d078966b1f48fdbe5fdc10381e5b695d0e33aec8f0619bd"}},
+    {"relation_type":"verified_by","from_id":"REQ-PER-001","to_id":"@test_04","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/AIS 信号接收、解析与上报试验","text":"### AIS 信号接收、解析与上报试验","sha256":"e23953c6f933cdd51d078966b1f48fdbe5fdc10381e5b695d0e33aec8f0619bd"}},
+    {"relation_type":"verified_by","from_id":"REQ-FUN-003","to_id":"@test_05","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/外部导航数据输入与 AIS 信息发射试验","text":"### 外部导航数据输入与 AIS 信息发射试验","sha256":"d594d19e4672b00b07185892e260a8ec5ac8f7746f2eb88896d70466b4a1f59b"}},
+    {"relation_type":"verified_by","from_id":"REQ-FUN-004","to_id":"@test_05","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/外部导航数据输入与 AIS 信息发射试验","text":"### 外部导航数据输入与 AIS 信息发射试验","sha256":"d594d19e4672b00b07185892e260a8ec5ac8f7746f2eb88896d70466b4a1f59b"}},
+    {"relation_type":"verified_by","from_id":"REQ-FUN-002","to_id":"@test_06","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/AIS 发射远程控制与接收连续性试验","text":"### AIS 发射远程控制与接收连续性试验","sha256":"55ccec706cb03a77fe1489d54e3e9b0bd19c9778c020772fb69c86ab1a95c897"}},
+    {"relation_type":"verified_by","from_id":"REQ-SW-002","to_id":"@test_07","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/设备配置、自检与状态通知试验","text":"### 设备配置、自检与状态通知试验","sha256":"30547f4f6505be619e16fcc48d022d11cf36b91b9560b90f2a00c69f63ea76c7"}},
+    {"relation_type":"verified_by","from_id":"REQ-SW-003","to_id":"@test_07","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/设备配置、自检与状态通知试验","text":"### 设备配置、自检与状态通知试验","sha256":"30547f4f6505be619e16fcc48d022d11cf36b91b9560b90f2a00c69f63ea76c7"}},
+    {"relation_type":"verified_by","from_id":"REQ-QUAL-001","to_id":"@test_08","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/可靠性、安全性、维修性与测试性试验","text":"### 可靠性、安全性、维修性与测试性试验","sha256":"bc8fd236bcc7dfed38c47197a6176a43f41ff5e721d826a433d55118ee75a93a"}},
+    {"relation_type":"verified_by","from_id":"REQ-QUAL-002","to_id":"@test_08","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/可靠性、安全性、维修性与测试性试验","text":"### 可靠性、安全性、维修性与测试性试验","sha256":"bc8fd236bcc7dfed38c47197a6176a43f41ff5e721d826a433d55118ee75a93a"}},
+    {"relation_type":"verified_by","from_id":"REQ-QUAL-004","to_id":"@test_08","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/可靠性、安全性、维修性与测试性试验","text":"### 可靠性、安全性、维修性与测试性试验","sha256":"bc8fd236bcc7dfed38c47197a6176a43f41ff5e721d826a433d55118ee75a93a"}},
+    {"relation_type":"verified_by","from_id":"REQ-QUAL-005","to_id":"@test_08","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/可靠性、安全性、维修性与测试性试验","text":"### 可靠性、安全性、维修性与测试性试验","sha256":"bc8fd236bcc7dfed38c47197a6176a43f41ff5e721d826a433d55118ee75a93a"}},
+    {"relation_type":"verified_by","from_id":"REQ-ENV-001","to_id":"@test_09","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机二环境试验及前后功能性能检查","text":"### 样机二环境试验及前后功能性能检查","sha256":"1b226391e8cee480d3e0705ff42cf8508bdf328179ddf8f6bccfbea3f9f260de"}},
+    {"relation_type":"verified_by","from_id":"REQ-ENV-002","to_id":"@test_09","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机二环境试验及前后功能性能检查","text":"### 样机二环境试验及前后功能性能检查","sha256":"1b226391e8cee480d3e0705ff42cf8508bdf328179ddf8f6bccfbea3f9f260de"}},
+    {"relation_type":"verified_by","from_id":"REQ-ENV-003","to_id":"@test_09","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机二环境试验及前后功能性能检查","text":"### 样机二环境试验及前后功能性能检查","sha256":"1b226391e8cee480d3e0705ff42cf8508bdf328179ddf8f6bccfbea3f9f260de"}},
+    {"relation_type":"verified_by","from_id":"REQ-ENV-004","to_id":"@test_09","source":{"document_code":"RSC1.AIS.SY","path":"config/system_test.md","locator":"试验项目/样机二环境试验及前后功能性能检查","text":"### 样机二环境试验及前后功能性能检查","sha256":"1b226391e8cee480d3e0705ff42cf8508bdf328179ddf8f6bccfbea3f9f260de"}}
+  ]
+}

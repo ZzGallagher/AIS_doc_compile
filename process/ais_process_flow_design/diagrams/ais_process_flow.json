@@ -1,0 +1,64 @@
+{
+  "name": "ais_process_flow",
+  "type": "flow",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "N01",
+      "label": "确认技术要求与设计输入",
+      "details": "技术要求、接口协议、设计方案",
+      "shape": "process"
+    },
+    {
+      "id": "N02",
+      "label": "完成总体与实施设计",
+      "details": "硬件、软件、结构和接口设计",
+      "shape": "process"
+    },
+    {
+      "id": "N03",
+      "label": "方案评审形成设计终稿",
+      "details": "客户评审、讨论修改、指导研制",
+      "shape": "process"
+    },
+    {
+      "id": "N04",
+      "label": "开展样机研制与系统集成",
+      "details": "主板、机箱、天线、馈线、连接线及软件",
+      "shape": "process"
+    },
+    {
+      "id": "N05",
+      "label": "完成软件固化与装配调试",
+      "details": "Flash 固化、上电自检、接口联调",
+      "shape": "process"
+    },
+    {
+      "id": "N06",
+      "label": "执行功能与接口验证",
+      "details": "样机一和样机二功能验证",
+      "shape": "process"
+    },
+    {
+      "id": "N07",
+      "label": "配合样机二环境试验",
+      "details": "环境应力筛选、高低温摸底",
+      "shape": "process"
+    },
+    {
+      "id": "N08",
+      "label": "验收、资料编制与交付",
+      "details": "检验报告、合格证、随机文件、包装发运",
+      "shape": "process"
+    }
+  ],
+  "edges": [
+    { "from": "N01", "to": "N02", "relation": "dependency" },
+    { "from": "N02", "to": "N03", "relation": "dependency" },
+    { "from": "N03", "to": "N04", "relation": "dependency" },
+    { "from": "N04", "to": "N05", "relation": "dependency" },
+    { "from": "N05", "to": "N06", "relation": "dependency" },
+    { "from": "N06", "to": "N07", "relation": "dependency" },
+    { "from": "N07", "to": "N08", "relation": "dependency" }
+  ]
+}
