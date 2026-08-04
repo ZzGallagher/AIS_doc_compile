@@ -1,0 +1,33 @@
+{
+  "target_kind": "non_word",
+  "validation": {
+    "content_validated": true
+  },
+  "objects": [],
+  "relations": [
+    {
+      "relation_type": "verified_by",
+      "from_id": "REQ-IF-009",
+      "to_id": "TC-001",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/样机组成、物理特性与外部接口检查",
+        "text": "## 样机组成、物理特性与外部接口检查",
+        "sha256": "de15475687d8f5a584533603e5e6c5f6d5a812b24dc3ccd622aef17790bf076e"
+      }
+    },
+    {
+      "relation_type": "verified_by",
+      "from_id": "REQ-QUAL-003",
+      "to_id": "TC-001",
+      "source": {
+        "document_code": "RSC1.AIS.SY",
+        "path": "config/system_test.md",
+        "locator": "试验项目/样机组成、物理特性与外部接口检查",
+        "text": "## 样机组成、物理特性与外部接口检查",
+        "sha256": "de15475687d8f5a584533603e5e6c5f6d5a812b24dc3ccd622aef17790bf076e"
+      }
+    }
+  ]
+}
