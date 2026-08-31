@@ -1,0 +1,1356 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-31T17:14:57.455729+00:00",
+  "component_root": "config",
+  "excluded_roots": [
+    "agent",
+    "traceability"
+  ],
+  "count": 100,
+  "components": [
+    {
+      "path": "config/AIS船舶自动识别系统技术要求.md",
+      "root_relative_path": "AIS船舶自动识别系统技术要求.md",
+      "name": "AIS船舶自动识别系统技术要求.md",
+      "stem": "AIS船舶自动识别系统技术要求",
+      "size_bytes": 8844,
+      "sha256": "1eb2394fb6c1173961ea05e6fc5db6a48675bc8e8336a11174f27edb2bf6ec97",
+      "component_id": "AIS船舶自动识别系统技术要求",
+      "component_type": "markdown",
+      "match_keys": [
+        "ais船舶自动识别系统技术要求"
+      ]
+    },
+    {
+      "path": "config/config_manage_team.docx",
+      "root_relative_path": "config_manage_team.docx",
+      "name": "config_manage_team.docx",
+      "stem": "config_manage_team",
+      "size_bytes": 18408,
+      "sha256": "98f7ad2b2a32fd1e100d79dacc7c036c77f86d02035816b0f4c11c5395d08a0f",
+      "component_id": "config_manage_team",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "config_manage_team"
+      ]
+    },
+    {
+      "path": "config/config_plan_form.docx",
+      "root_relative_path": "config_plan_form.docx",
+      "name": "config_plan_form.docx",
+      "stem": "config_plan_form",
+      "size_bytes": 19171,
+      "sha256": "f37c29bd132c615778182dd41bfde67cead709919c62ad9d1f55500ffe0a654f",
+      "component_id": "config_plan_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "config_plan_form"
+      ]
+    },
+    {
+      "path": "config/configuration_item_code_form.docx",
+      "root_relative_path": "configuration_item_code_form.docx",
+      "name": "configuration_item_code_form.docx",
+      "stem": "configuration_item_code_form",
+      "size_bytes": 16098,
+      "sha256": "f5dc5c8e78a876f0de0d0285b29f146608dbb57cbeb203da0365fe01ee8cdbb6",
+      "component_id": "configuration_item_code_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "configuration_item_code_form"
+      ]
+    },
+    {
+      "path": "config/configuration_item_docs_form.docx",
+      "root_relative_path": "configuration_item_docs_form.docx",
+      "name": "configuration_item_docs_form.docx",
+      "stem": "configuration_item_docs_form",
+      "size_bytes": 20547,
+      "sha256": "faa5d1999fe759cdd7a51e743723a24b8c17be68810407eedd06ede1b73e4af8",
+      "component_id": "configuration_item_docs_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "configuration_item_docs_form"
+      ]
+    },
+    {
+      "path": "config/configuration_item_exe_form.docx",
+      "root_relative_path": "configuration_item_exe_form.docx",
+      "name": "configuration_item_exe_form.docx",
+      "stem": "configuration_item_exe_form",
+      "size_bytes": 16141,
+      "sha256": "eb2aa6d72f921851a98f92aebad0e0016ce22f7e59a31f71564a4994d25f8e71",
+      "component_id": "configuration_item_exe_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "configuration_item_exe_form"
+      ]
+    },
+    {
+      "path": "config/configuration_item_form.docx",
+      "root_relative_path": "configuration_item_form.docx",
+      "name": "configuration_item_form.docx",
+      "stem": "configuration_item_form",
+      "size_bytes": 19350,
+      "sha256": "3f0091b2715e0ffcca614cade63a239db6aa219f7b11e3b1d485815f3d94e1cc",
+      "component_id": "configuration_item_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "configuration_item_form"
+      ]
+    },
+    {
+      "path": "config/cover_data.json",
+      "root_relative_path": "cover_data.json",
+      "name": "cover_data.json",
+      "stem": "cover_data",
+      "size_bytes": 601,
+      "sha256": "7b07992c92bfa51c23a59cdaf5aba19642c399c3e1ec6d643b755abe56c45aa3",
+      "component_id": "cover_data",
+      "component_type": "json_data",
+      "top_level_keys": [
+        "approve_date",
+        "approver_name",
+        "check_date",
+        "checker_name",
+        "company_name",
+        "cosign_date",
+        "cosigner_name",
+        "doc_name",
+        "doc_no",
+        "draft_date",
+        "drafter_name",
+        "product_code",
+        "project_name",
+        "review_date",
+        "reviewer_name",
+        "security_level",
+        "software_no",
+        "stage",
+        "std_review_date",
+        "std_reviewer_name",
+        "version"
+      ],
+      "match_keys": [
+        "approve_date",
+        "approver_name",
+        "check_date",
+        "checker_name",
+        "company_name",
+        "cosign_date",
+        "cosigner_name",
+        "cover_data",
+        "doc_name",
+        "doc_no",
+        "draft_date",
+        "drafter_name",
+        "product_code",
+        "project_name",
+        "review_date",
+        "reviewer_name",
+        "security_level",
+        "software_no",
+        "stage",
+        "std_review_date",
+        "std_reviewer_name",
+        "version"
+      ]
+    },
+    {
+      "path": "config/csci_components_SDD.md",
+      "root_relative_path": "csci_components_SDD.md",
+      "name": "csci_components_SDD.md",
+      "stem": "csci_components_SDD",
+      "size_bytes": 12069,
+      "sha256": "923d004f176e13f351c8f80b22581ff1070ab27cb370ea551e4184c6604830c4",
+      "component_id": "csci_components_SDD",
+      "component_type": "markdown",
+      "match_keys": [
+        "csci_components_sdd"
+      ]
+    },
+    {
+      "path": "config/csci_detailed_design.md",
+      "root_relative_path": "csci_detailed_design.md",
+      "name": "csci_detailed_design.md",
+      "stem": "csci_detailed_design",
+      "size_bytes": 51087,
+      "sha256": "29ec3c1fb185bf3d1efa1e1b70c22c703973c964c9f007af9affa167bcaa4167",
+      "component_id": "csci_detailed_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "csci_detailed_design"
+      ]
+    },
+    {
+      "path": "config/debug_item_TSDG.md",
+      "root_relative_path": "debug_item_TSDG.md",
+      "name": "debug_item_TSDG.md",
+      "stem": "debug_item_TSDG",
+      "size_bytes": 40768,
+      "sha256": "9d9385969473af91b69fdeeb7f26ad19a430ffea17b41abeb1ca908b7c292b1a",
+      "component_id": "debug_item_TSDG",
+      "component_type": "markdown",
+      "match_keys": [
+        "debug_item_tsdg"
+      ]
+    },
+    {
+      "path": "config/debug_item_TSXZ.md",
+      "root_relative_path": "debug_item_TSXZ.md",
+      "name": "debug_item_TSXZ.md",
+      "stem": "debug_item_TSXZ",
+      "size_bytes": 65117,
+      "sha256": "85d1d448d71ad55115cf80479d246611884d90f2be319c1e7d4019dbd06856c1",
+      "component_id": "debug_item_TSXZ",
+      "component_type": "markdown",
+      "match_keys": [
+        "debug_item_tsxz"
+      ]
+    },
+    {
+      "path": "config/deliverables.docx",
+      "root_relative_path": "deliverables.docx",
+      "name": "deliverables.docx",
+      "stem": "deliverables",
+      "size_bytes": 17354,
+      "sha256": "d2c38141916672ac565bd9029871695cc6c89a5c6fb61ec8676babe56c68a170",
+      "component_id": "deliverables",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "deliverables"
+      ]
+    },
+    {
+      "path": "config/design_decision.md",
+      "root_relative_path": "design_decision.md",
+      "name": "design_decision.md",
+      "stem": "design_decision",
+      "size_bytes": 29410,
+      "sha256": "d35244a16036dfb85ad74c6db1f37b50fedb66560ddd616cd88e8bca89f66586",
+      "component_id": "design_decision",
+      "component_type": "markdown",
+      "match_keys": [
+        "design_decision"
+      ]
+    },
+    {
+      "path": "config/design_principles.md",
+      "root_relative_path": "design_principles.md",
+      "name": "design_principles.md",
+      "stem": "design_principles",
+      "size_bytes": 4578,
+      "sha256": "66b94a5b5951c98bc1f0eb779a84982305f536ac95a68d0e1b0db11c1b426d65",
+      "component_id": "design_principles",
+      "component_type": "markdown",
+      "match_keys": [
+        "design_principles"
+      ]
+    },
+    {
+      "path": "config/detailed_hardware_design.md",
+      "root_relative_path": "detailed_hardware_design.md",
+      "name": "detailed_hardware_design.md",
+      "stem": "detailed_hardware_design",
+      "size_bytes": 16268,
+      "sha256": "c7ff58fbaa1bb09ab7cd394e3161dcc4881997d58049af470dafbbd3171cfe1c",
+      "component_id": "detailed_hardware_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "detailed_hardware_design"
+      ]
+    },
+    {
+      "path": "config/detailed_interface_design.md",
+      "root_relative_path": "detailed_interface_design.md",
+      "name": "detailed_interface_design.md",
+      "stem": "detailed_interface_design",
+      "size_bytes": 87666,
+      "sha256": "62b285e9477967729eb55766c2d9f4e2c53a0e41c529c0737e36a94f20853353",
+      "component_id": "detailed_interface_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "detailed_interface_design"
+      ]
+    },
+    {
+      "path": "config/develop_resources_hardware.docx",
+      "root_relative_path": "develop_resources_hardware.docx",
+      "name": "develop_resources_hardware.docx",
+      "stem": "develop_resources_hardware",
+      "size_bytes": 13385,
+      "sha256": "489e950aeae2724da25f6fa13e067ced4c2ceebd3280bb5f673f13544fc2a91d",
+      "component_id": "develop_resources_hardware",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "develop_resources_hardware"
+      ]
+    },
+    {
+      "path": "config/develop_resources_software.docx",
+      "root_relative_path": "develop_resources_software.docx",
+      "name": "develop_resources_software.docx",
+      "stem": "develop_resources_software",
+      "size_bytes": 13333,
+      "sha256": "a38c6d1d08bff6d22708cf3c51acb39c92a979a5126ff26d6846c22782c85afa",
+      "component_id": "develop_resources_software",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "develop_resources_software"
+      ]
+    },
+    {
+      "path": "config/exe_config_plan.docx",
+      "root_relative_path": "exe_config_plan.docx",
+      "name": "exe_config_plan.docx",
+      "stem": "exe_config_plan",
+      "size_bytes": 16066,
+      "sha256": "65cd7281cdbf256e90cd57cb1c0ac11c300a83094f0d6492562ac7ae2ffd225b",
+      "component_id": "exe_config_plan",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "exe_config_plan"
+      ]
+    },
+    {
+      "path": "config/external_interface_table.md",
+      "root_relative_path": "external_interface_table.md",
+      "name": "external_interface_table.md",
+      "stem": "external_interface_table",
+      "size_bytes": 800,
+      "sha256": "bcabd12c94d6e40fb54078ec823a7cf4b863e593d534dc74ad7cc4d6f2f7d12f",
+      "component_id": "external_interface_table",
+      "component_type": "markdown",
+      "match_keys": [
+        "external_interface_table"
+      ]
+    },
+    {
+      "path": "config/feature_analysis.md",
+      "root_relative_path": "feature_analysis.md",
+      "name": "feature_analysis.md",
+      "stem": "feature_analysis",
+      "size_bytes": 15928,
+      "sha256": "40f2cd7b174b3e5ae0a8331809a15b5d9a31c23426e1ad54771a89ab2dc21e53",
+      "component_id": "feature_analysis",
+      "component_type": "markdown",
+      "match_keys": [
+        "feature_analysis"
+      ]
+    },
+    {
+      "path": "config/function_check.md",
+      "root_relative_path": "function_check.md",
+      "name": "function_check.md",
+      "stem": "function_check",
+      "size_bytes": 4537,
+      "sha256": "d6c2e54c757f7e531dacf301aed47d54a88fe579dc3053e8268a19f1270ee023",
+      "component_id": "function_check",
+      "component_type": "markdown",
+      "match_keys": [
+        "function_check"
+      ]
+    },
+    {
+      "path": "config/function_design.md",
+      "root_relative_path": "function_design.md",
+      "name": "function_design.md",
+      "stem": "function_design",
+      "size_bytes": 11304,
+      "sha256": "cd368b1fde2a12c50e7a70a5c7b5dc55eda991b5d9bea076236a524d8548afcb",
+      "component_id": "function_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "function_design"
+      ]
+    },
+    {
+      "path": "config/function_design_JQ.md",
+      "root_relative_path": "function_design_JQ.md",
+      "name": "function_design_JQ.md",
+      "stem": "function_design_JQ",
+      "size_bytes": 11296,
+      "sha256": "654d9b173fb0a284071d739216658591bc2c1a3f4fd8ec03d9ceb7c663ca39f8",
+      "component_id": "function_design_JQ",
+      "component_type": "markdown",
+      "match_keys": [
+        "function_design_jq"
+      ]
+    },
+    {
+      "path": "config/function_design_OCD.md",
+      "root_relative_path": "function_design_OCD.md",
+      "name": "function_design_OCD.md",
+      "stem": "function_design_OCD",
+      "size_bytes": 11312,
+      "sha256": "5ea673bce5b4956cb3fa070824813533f05fd3e5288c942f9a753d8b783c9099",
+      "component_id": "function_design_OCD",
+      "component_type": "markdown",
+      "match_keys": [
+        "function_design_ocd"
+      ]
+    },
+    {
+      "path": "config/hardware_composition_table.md",
+      "root_relative_path": "hardware_composition_table.md",
+      "name": "hardware_composition_table.md",
+      "stem": "hardware_composition_table",
+      "size_bytes": 1721,
+      "sha256": "01e184f4bf4405f21d82ac0ee94199c8a377762cc1ed93e904b6b0aaa500592c",
+      "component_id": "hardware_composition_table",
+      "component_type": "markdown",
+      "match_keys": [
+        "hardware_composition_table"
+      ]
+    },
+    {
+      "path": "config/human_position_form.docx",
+      "root_relative_path": "human_position_form.docx",
+      "name": "human_position_form.docx",
+      "stem": "human_position_form",
+      "size_bytes": 17385,
+      "sha256": "9b15f622ba23a6daa379ed3f4971f924d4bf524957ba9b6dfdbcec805d746bf7",
+      "component_id": "human_position_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "human_position_form"
+      ]
+    },
+    {
+      "path": "config/human_resources.docx",
+      "root_relative_path": "human_resources.docx",
+      "name": "human_resources.docx",
+      "stem": "human_resources",
+      "size_bytes": 16300,
+      "sha256": "edb7688eb269385d5d2971ef29a738a05ce1fbc36bc38e905a008bf6392e0cd4",
+      "component_id": "human_resources",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "human_resources"
+      ]
+    },
+    {
+      "path": "config/implementation_plan.md",
+      "root_relative_path": "implementation_plan.md",
+      "name": "implementation_plan.md",
+      "stem": "implementation_plan",
+      "size_bytes": 708,
+      "sha256": "49fa68e2b5c38249b81009f3f8582a13c0605c8628f18e607f0ca08546d32295",
+      "component_id": "implementation_plan",
+      "component_type": "markdown",
+      "match_keys": [
+        "implementation_plan"
+      ]
+    },
+    {
+      "path": "config/interface_check.md",
+      "root_relative_path": "interface_check.md",
+      "name": "interface_check.md",
+      "stem": "interface_check",
+      "size_bytes": 4048,
+      "sha256": "43cbd4d16b8dd22b0dda7a5016e866bf57d43f84afcc38af85fd2dbf1ee8e355",
+      "component_id": "interface_check",
+      "component_type": "markdown",
+      "match_keys": [
+        "interface_check"
+      ]
+    },
+    {
+      "path": "config/io_by_module.md",
+      "root_relative_path": "io_by_module.md",
+      "name": "io_by_module.md",
+      "stem": "io_by_module",
+      "size_bytes": 2280,
+      "sha256": "ffbababe1a8fbdab82e7e01a9effd02b9e401c5286344af7080318721c57b81f",
+      "component_id": "io_by_module",
+      "component_type": "markdown",
+      "match_keys": [
+        "io_by_module"
+      ]
+    },
+    {
+      "path": "config/IRS_requirements.md",
+      "root_relative_path": "IRS_requirements.md",
+      "name": "IRS_requirements.md",
+      "stem": "IRS_requirements",
+      "size_bytes": 54168,
+      "sha256": "8fc6b6c823a3cbfd9b8ccabb007d739983fc6aa8ef0452c8e22cf592ce780cfe",
+      "component_id": "IRS_requirements",
+      "component_type": "markdown",
+      "match_keys": [
+        "irs_requirements"
+      ]
+    },
+    {
+      "path": "config/IRS_requirements_criticality.md",
+      "root_relative_path": "IRS_requirements_criticality.md",
+      "name": "IRS_requirements_criticality.md",
+      "stem": "IRS_requirements_criticality",
+      "size_bytes": 2832,
+      "sha256": "1b90e4b0547388323d8f096baeecdb1c59a383a25502f34a3c369d84af2493da",
+      "component_id": "IRS_requirements_criticality",
+      "component_type": "markdown",
+      "match_keys": [
+        "irs_requirements_criticality"
+      ]
+    },
+    {
+      "path": "config/IRS_requirements_qualification.md",
+      "root_relative_path": "IRS_requirements_qualification.md",
+      "name": "IRS_requirements_qualification.md",
+      "stem": "IRS_requirements_qualification",
+      "size_bytes": 2652,
+      "sha256": "66a5ad09ef9dba85eba4cd853f9584d823c1ff521f60765254101625404087ac",
+      "component_id": "IRS_requirements_qualification",
+      "component_type": "markdown",
+      "match_keys": [
+        "irs_requirements_qualification"
+      ]
+    },
+    {
+      "path": "config/IRS_requirements_traceability.md",
+      "root_relative_path": "IRS_requirements_traceability.md",
+      "name": "IRS_requirements_traceability.md",
+      "stem": "IRS_requirements_traceability",
+      "size_bytes": 4467,
+      "sha256": "9d188ad21373d0043b4b7332b63b130cd95ba3d59561d406a40f6dfba337eed0",
+      "component_id": "IRS_requirements_traceability",
+      "component_type": "markdown",
+      "match_keys": [
+        "irs_requirements_traceability"
+      ]
+    },
+    {
+      "path": "config/name_rule_table.docx",
+      "root_relative_path": "name_rule_table.docx",
+      "name": "name_rule_table.docx",
+      "stem": "name_rule_table",
+      "size_bytes": 20999,
+      "sha256": "c8eee56d5d8321aa3427005b0955d4b603e124fe8ad1aea918d08e87908fe4f5",
+      "component_id": "name_rule_table",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "name_rule_table"
+      ]
+    },
+    {
+      "path": "config/notes.docx",
+      "root_relative_path": "notes.docx",
+      "name": "notes.docx",
+      "stem": "notes",
+      "size_bytes": 16397,
+      "sha256": "a398f91576809479a695878653862cf913cf4b02f2bd4cc9536f594349e377e2",
+      "component_id": "notes",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "notes"
+      ]
+    },
+    {
+      "path": "config/operation_and_build.md",
+      "root_relative_path": "operation_and_build.md",
+      "name": "operation_and_build.md",
+      "stem": "operation_and_build",
+      "size_bytes": 17372,
+      "sha256": "2042f3d957474e3174b1e1c5ca1beabec4519d20123ec2053d39b38e6cd00190",
+      "component_id": "operation_and_build",
+      "component_type": "markdown",
+      "match_keys": [
+        "operation_and_build"
+      ]
+    },
+    {
+      "path": "config/performance_check.md",
+      "root_relative_path": "performance_check.md",
+      "name": "performance_check.md",
+      "stem": "performance_check",
+      "size_bytes": 4625,
+      "sha256": "ae928cb41ca57cc712f4f453ba16df6eaabd9f8703d3a1d3dda964b567edc0d0",
+      "component_id": "performance_check",
+      "component_type": "markdown",
+      "match_keys": [
+        "performance_check"
+      ]
+    },
+    {
+      "path": "config/performance_design.md",
+      "root_relative_path": "performance_design.md",
+      "name": "performance_design.md",
+      "stem": "performance_design",
+      "size_bytes": 18118,
+      "sha256": "d01abd60cfeae70ef821b4a72e9ef4415f7692235ec6517ea86008d05d424d12",
+      "component_id": "performance_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "performance_design"
+      ]
+    },
+    {
+      "path": "config/performance_design_OCD.md",
+      "root_relative_path": "performance_design_OCD.md",
+      "name": "performance_design_OCD.md",
+      "stem": "performance_design_OCD",
+      "size_bytes": 18126,
+      "sha256": "18d614f2330a23f14327578e2def8e1945f4ae2a2f9e2655faf9d4da21f2a79b",
+      "component_id": "performance_design_OCD",
+      "component_type": "markdown",
+      "match_keys": [
+        "performance_design_ocd"
+      ]
+    },
+    {
+      "path": "config/planned_test.md",
+      "root_relative_path": "planned_test.md",
+      "name": "planned_test.md",
+      "stem": "planned_test",
+      "size_bytes": 12383,
+      "sha256": "2b5fdce984ee4aca8097e279841fce2056dc6e842a34722e03f48f4c56ed5c3e",
+      "component_id": "planned_test",
+      "component_type": "markdown",
+      "match_keys": [
+        "planned_test"
+      ]
+    },
+    {
+      "path": "config/process_flow.md",
+      "root_relative_path": "process_flow.md",
+      "name": "process_flow.md",
+      "stem": "process_flow",
+      "size_bytes": 1505,
+      "sha256": "52b22f5e6624f4ff45043b2dc2689aa7b53ab0725f8b240de7fc09acfd45e2bb",
+      "component_id": "process_flow",
+      "component_type": "markdown",
+      "match_keys": [
+        "process_flow"
+      ]
+    },
+    {
+      "path": "config/product_quantity.docx",
+      "root_relative_path": "product_quantity.docx",
+      "name": "product_quantity.docx",
+      "stem": "product_quantity",
+      "size_bytes": 13207,
+      "sha256": "e8b3e46ba706cf1d27f3f87be7bd9957c2d75c4effe66d42acdf5fdf96a8a0a9",
+      "component_id": "product_quantity",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "product_quantity"
+      ]
+    },
+    {
+      "path": "config/production_resources.docx",
+      "root_relative_path": "production_resources.docx",
+      "name": "production_resources.docx",
+      "stem": "production_resources",
+      "size_bytes": 13154,
+      "sha256": "8a39f309c36719c491b28628d0dadc18094c84d62c7b8d2374d78f9cdccafe06",
+      "component_id": "production_resources",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "production_resources"
+      ]
+    },
+    {
+      "path": "config/project_content.md",
+      "root_relative_path": "project_content.md",
+      "name": "project_content.md",
+      "stem": "project_content",
+      "size_bytes": 848,
+      "sha256": "48408b99cffeaa5a83082ffc7aa9012b9341c650f9a3794e797eb658ab85c437",
+      "component_id": "project_content",
+      "component_type": "markdown",
+      "match_keys": [
+        "project_content"
+      ]
+    },
+    {
+      "path": "config/project_milestones.docx",
+      "root_relative_path": "project_milestones.docx",
+      "name": "project_milestones.docx",
+      "stem": "project_milestones",
+      "size_bytes": 17427,
+      "sha256": "c6d28b7428b5b92d05006ade7bd03a86e7e418210378add7561acd084ad564f6",
+      "component_id": "project_milestones",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "project_milestones"
+      ]
+    },
+    {
+      "path": "config/project_objectives.md",
+      "root_relative_path": "project_objectives.md",
+      "name": "project_objectives.md",
+      "stem": "project_objectives",
+      "size_bytes": 786,
+      "sha256": "b6d0acc75a31ae39707cb748e66780834da3d45f7d1a7512026682c4760a1770",
+      "component_id": "project_objectives",
+      "component_type": "markdown",
+      "match_keys": [
+        "project_objectives"
+      ]
+    },
+    {
+      "path": "config/project_schedule.docx",
+      "root_relative_path": "project_schedule.docx",
+      "name": "project_schedule.docx",
+      "stem": "project_schedule",
+      "size_bytes": 13336,
+      "sha256": "ada1154f015fb9be55b060bc395a3f8b9b53883588436cfe454f3ee6dabf30e8",
+      "component_id": "project_schedule",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "project_schedule"
+      ]
+    },
+    {
+      "path": "config/reference_standards.docx",
+      "root_relative_path": "reference_standards.docx",
+      "name": "reference_standards.docx",
+      "stem": "reference_standards",
+      "size_bytes": 19606,
+      "sha256": "c9566e1cb598a0c9093797c5ed1a3d161e50575844f06cccbe09435820063f9e",
+      "component_id": "reference_standards",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "reference_standards"
+      ]
+    },
+    {
+      "path": "config/review_list.docx",
+      "root_relative_path": "review_list.docx",
+      "name": "review_list.docx",
+      "stem": "review_list",
+      "size_bytes": 18432,
+      "sha256": "4867fdbef92cc9de7df0497cf34a756c158a7e74fc72b84a65887a7c4f3927b7",
+      "component_id": "review_list",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "review_list"
+      ]
+    },
+    {
+      "path": "config/risk_control_form.docx",
+      "root_relative_path": "risk_control_form.docx",
+      "name": "risk_control_form.docx",
+      "stem": "risk_control_form",
+      "size_bytes": 19114,
+      "sha256": "7e10c460735ee84822647469e900e0df9997f3b59a00afb35aaa895a150cbf70",
+      "component_id": "risk_control_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "risk_control_form"
+      ]
+    },
+    {
+      "path": "config/risk_identification_form.docx",
+      "root_relative_path": "risk_identification_form.docx",
+      "name": "risk_identification_form.docx",
+      "stem": "risk_identification_form",
+      "size_bytes": 16292,
+      "sha256": "448ff3598aa35d01e19bf6b1d9edddda7bdf0c89f4e1d067c5d047391c77f60c",
+      "component_id": "risk_identification_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "risk_identification_form"
+      ]
+    },
+    {
+      "path": "config/risk_management_team.docx",
+      "root_relative_path": "risk_management_team.docx",
+      "name": "risk_management_team.docx",
+      "stem": "risk_management_team",
+      "size_bytes": 13570,
+      "sha256": "f46026e34c6c133c7af63f94307e30f7053890e932301722e5764d51f1e914e0",
+      "component_id": "risk_management_team",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "risk_management_team"
+      ]
+    },
+    {
+      "path": "config/risk_response_form.docx",
+      "root_relative_path": "risk_response_form.docx",
+      "name": "risk_response_form.docx",
+      "stem": "risk_response_form",
+      "size_bytes": 16950,
+      "sha256": "f0e0429b49b25bf2555246db4b8e06a74c45dbf1678ec9a93a049f7ddd69deb8",
+      "component_id": "risk_response_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "risk_response_form"
+      ]
+    },
+    {
+      "path": "config/risk_tracking_form.docx",
+      "root_relative_path": "risk_tracking_form.docx",
+      "name": "risk_tracking_form.docx",
+      "stem": "risk_tracking_form",
+      "size_bytes": 18508,
+      "sha256": "8d98b779998b0c28b7e31a171ca1ed0d42192c9669b49cdd7b7d52823173af6c",
+      "component_id": "risk_tracking_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "risk_tracking_form"
+      ]
+    },
+    {
+      "path": "config/risks_and_measures.md",
+      "root_relative_path": "risks_and_measures.md",
+      "name": "risks_and_measures.md",
+      "stem": "risks_and_measures",
+      "size_bytes": 15126,
+      "sha256": "0e36280c7b4653644c9c7487164a8cf7d5a54dac9ca7bb8ba484a95ebbdddfbd",
+      "component_id": "risks_and_measures",
+      "component_type": "markdown",
+      "match_keys": [
+        "risks_and_measures"
+      ]
+    },
+    {
+      "path": "config/run_resources_hardware.docx",
+      "root_relative_path": "run_resources_hardware.docx",
+      "name": "run_resources_hardware.docx",
+      "stem": "run_resources_hardware",
+      "size_bytes": 16521,
+      "sha256": "e420576aec777313b2650eeb77da5b4e48742aa9dd3707c97bbc87f97399dc84",
+      "component_id": "run_resources_hardware",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "run_resources_hardware"
+      ]
+    },
+    {
+      "path": "config/six_dim_check.md",
+      "root_relative_path": "six_dim_check.md",
+      "name": "six_dim_check.md",
+      "stem": "six_dim_check",
+      "size_bytes": 7179,
+      "sha256": "64955d12ad2769c812dbae111b97c4a4f1cbc6531777a2639bd12d4e30510805",
+      "component_id": "six_dim_check",
+      "component_type": "markdown",
+      "match_keys": [
+        "six_dim_check"
+      ]
+    },
+    {
+      "path": "config/six_dimension_design.md",
+      "root_relative_path": "six_dimension_design.md",
+      "name": "six_dimension_design.md",
+      "stem": "six_dimension_design",
+      "size_bytes": 15298,
+      "sha256": "7acb8c5f85dfb4a3955e3d7a9cb5f67cbd01b7a7fc775f42a7b055ae237983dd",
+      "component_id": "six_dimension_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "six_dimension_design"
+      ]
+    },
+    {
+      "path": "config/six_dimension_design_OCD.md",
+      "root_relative_path": "six_dimension_design_OCD.md",
+      "name": "six_dimension_design_OCD.md",
+      "stem": "six_dimension_design_OCD",
+      "size_bytes": 15306,
+      "sha256": "2051303499c88067ab24edababc51dda861e993e01d3c35954d1481aaef6578e",
+      "component_id": "six_dimension_design_OCD",
+      "component_type": "markdown",
+      "match_keys": [
+        "six_dimension_design_ocd"
+      ]
+    },
+    {
+      "path": "config/six_dimension_design_XS.md",
+      "root_relative_path": "six_dimension_design_XS.md",
+      "name": "six_dimension_design_XS.md",
+      "stem": "six_dimension_design_XS",
+      "size_bytes": 15290,
+      "sha256": "fac17ad74133e1a7ee556de699e362e5fbe0f14449cb5441adf926db1a488d7a",
+      "component_id": "six_dimension_design_XS",
+      "component_type": "markdown",
+      "match_keys": [
+        "six_dimension_design_xs"
+      ]
+    },
+    {
+      "path": "config/six_dimension_requirements_LXSJ.md",
+      "root_relative_path": "six_dimension_requirements_LXSJ.md",
+      "name": "six_dimension_requirements_LXSJ.md",
+      "stem": "six_dimension_requirements_LXSJ",
+      "size_bytes": 2288,
+      "sha256": "a44c56ed7286cc52b8f004481641ec07572c753d37f93eb6901a7ffd1e5f7af4",
+      "component_id": "six_dimension_requirements_LXSJ",
+      "component_type": "markdown",
+      "match_keys": [
+        "six_dimension_requirements_lxsj"
+      ]
+    },
+    {
+      "path": "config/software_burning_discs.docx",
+      "root_relative_path": "software_burning_discs.docx",
+      "name": "software_burning_discs.docx",
+      "stem": "software_burning_discs",
+      "size_bytes": 16325,
+      "sha256": "3d99c54eedb8f1de6a2499e9bd375c1defa09f238fc91235a4506cb1ec3da426",
+      "component_id": "software_burning_discs",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "software_burning_discs"
+      ]
+    },
+    {
+      "path": "config/software_design.md",
+      "root_relative_path": "software_design.md",
+      "name": "software_design.md",
+      "stem": "software_design",
+      "size_bytes": 11524,
+      "sha256": "70839185be91fa12b16326750bd140f38dc5f879b2d4d2afb157f5cc3bfa1045",
+      "component_id": "software_design",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_design"
+      ]
+    },
+    {
+      "path": "config/software_execution_scheme.md",
+      "root_relative_path": "software_execution_scheme.md",
+      "name": "software_execution_scheme.md",
+      "stem": "software_execution_scheme",
+      "size_bytes": 23822,
+      "sha256": "219f4adcac334e511a3c0912ecb563b357d3d2f93f33a7d8ef0dd13d3bb04862",
+      "component_id": "software_execution_scheme",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_execution_scheme"
+      ]
+    },
+    {
+      "path": "config/software_function_list.md",
+      "root_relative_path": "software_function_list.md",
+      "name": "software_function_list.md",
+      "stem": "software_function_list",
+      "size_bytes": 3167,
+      "sha256": "b915224d320a91cbc4175e765d8a147d5a5718d2404fb678029699d1e0d2335c",
+      "component_id": "software_function_list",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_function_list"
+      ]
+    },
+    {
+      "path": "config/software_function_task.md",
+      "root_relative_path": "software_function_task.md",
+      "name": "software_function_task.md",
+      "stem": "software_function_task",
+      "size_bytes": 8833,
+      "sha256": "4cfbfba9cfbc132a215dfdee2d2d0b45a6269228192a8ea10193ca1fce747446",
+      "component_id": "software_function_task",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_function_task"
+      ]
+    },
+    {
+      "path": "config/software_interface_task.md",
+      "root_relative_path": "software_interface_task.md",
+      "name": "software_interface_task.md",
+      "stem": "software_interface_task",
+      "size_bytes": 11087,
+      "sha256": "c3c731a2e8031fb81bd6d368ec73e7ca61c313b2e5d0a2179ff46212dcd95a17",
+      "component_id": "software_interface_task",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_interface_task"
+      ]
+    },
+    {
+      "path": "config/software_io_task.md",
+      "root_relative_path": "software_io_task.md",
+      "name": "software_io_task.md",
+      "stem": "software_io_task",
+      "size_bytes": 8646,
+      "sha256": "0d81ecb13ac9fa6bf7ef2bea5c869415564c7cb0583b853485220543e6ce6518",
+      "component_id": "software_io_task",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_io_task"
+      ]
+    },
+    {
+      "path": "config/software_performance_task.md",
+      "root_relative_path": "software_performance_task.md",
+      "name": "software_performance_task.md",
+      "stem": "software_performance_task",
+      "size_bytes": 7666,
+      "sha256": "2432d7a65251c5b43492bbe86e1c821a4cf5c1e36403f91dd66da54a117f80b2",
+      "component_id": "software_performance_task",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_performance_task"
+      ]
+    },
+    {
+      "path": "config/software_six_dim_task.md",
+      "root_relative_path": "software_six_dim_task.md",
+      "name": "software_six_dim_task.md",
+      "stem": "software_six_dim_task",
+      "size_bytes": 3790,
+      "sha256": "9b9c3ca647b3a611873d9a137ca3e427e7ae1eb67599e626961aef2df81f495c",
+      "component_id": "software_six_dim_task",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_six_dim_task"
+      ]
+    },
+    {
+      "path": "config/software_test.md",
+      "root_relative_path": "software_test.md",
+      "name": "software_test.md",
+      "stem": "software_test",
+      "size_bytes": 88984,
+      "sha256": "4f37f0fb13559083ce83b73a390b3c54c4ee12721642cfcc999af1602af73614",
+      "component_id": "software_test",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_test"
+      ]
+    },
+    {
+      "path": "config/software_test_environment.md",
+      "root_relative_path": "software_test_environment.md",
+      "name": "software_test_environment.md",
+      "stem": "software_test_environment",
+      "size_bytes": 23040,
+      "sha256": "de46ec703cf9ee4abab24cc120eb2980b1ad57be994789b86bdbb9568caa4b9a",
+      "component_id": "software_test_environment",
+      "component_type": "markdown",
+      "match_keys": [
+        "software_test_environment"
+      ]
+    },
+    {
+      "path": "config/source_code_config_plan.docx",
+      "root_relative_path": "source_code_config_plan.docx",
+      "name": "source_code_config_plan.docx",
+      "stem": "source_code_config_plan",
+      "size_bytes": 15934,
+      "sha256": "1b62195df2f6c5596599f202e579e81968372d86b4f0017977653a36db817b6a",
+      "component_id": "source_code_config_plan",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "source_code_config_plan"
+      ]
+    },
+    {
+      "path": "config/source_file_list.md",
+      "root_relative_path": "source_file_list.md",
+      "name": "source_file_list.md",
+      "stem": "source_file_list",
+      "size_bytes": 1960,
+      "sha256": "6da4039334f7b1fa3fb62426b1187fd1ce4b63ccdaff40a2d1e0fb1f6bfa1a71",
+      "component_id": "source_file_list",
+      "component_type": "markdown",
+      "match_keys": [
+        "source_file_list"
+      ]
+    },
+    {
+      "path": "config/SRS_requirements.md",
+      "root_relative_path": "SRS_requirements.md",
+      "name": "SRS_requirements.md",
+      "stem": "SRS_requirements",
+      "size_bytes": 18326,
+      "sha256": "0fb78c14e5316d81642387ef75b591945150a3a67fe070d673ce75e7d0b720d2",
+      "component_id": "SRS_requirements",
+      "component_type": "markdown",
+      "match_keys": [
+        "srs_requirements"
+      ]
+    },
+    {
+      "path": "config/SRS_requirements_criticality.md",
+      "root_relative_path": "SRS_requirements_criticality.md",
+      "name": "SRS_requirements_criticality.md",
+      "stem": "SRS_requirements_criticality",
+      "size_bytes": 5236,
+      "sha256": "2574d9b891beb8efdb7202455bbd33d539677a2f014dc0c2b542fe6527897dd5",
+      "component_id": "SRS_requirements_criticality",
+      "component_type": "markdown",
+      "match_keys": [
+        "srs_requirements_criticality"
+      ]
+    },
+    {
+      "path": "config/SRS_requirements_qualification.md",
+      "root_relative_path": "SRS_requirements_qualification.md",
+      "name": "SRS_requirements_qualification.md",
+      "stem": "SRS_requirements_qualification",
+      "size_bytes": 4864,
+      "sha256": "a50981ff765618a1ee1a5dbe22fbf611dcb4ee3ca8c430d7b3b3a299198752d1",
+      "component_id": "SRS_requirements_qualification",
+      "component_type": "markdown",
+      "match_keys": [
+        "srs_requirements_qualification"
+      ]
+    },
+    {
+      "path": "config/SRS_requirements_traceability.md",
+      "root_relative_path": "SRS_requirements_traceability.md",
+      "name": "SRS_requirements_traceability.md",
+      "stem": "SRS_requirements_traceability",
+      "size_bytes": 8402,
+      "sha256": "46b5e7faff782a41b8fd0786f8e1a086ed14170b42e5dddd81b9088387c0dbb0",
+      "component_id": "SRS_requirements_traceability",
+      "component_type": "markdown",
+      "match_keys": [
+        "srs_requirements_traceability"
+      ]
+    },
+    {
+      "path": "config/SSDD_requirements_traceability.md",
+      "root_relative_path": "SSDD_requirements_traceability.md",
+      "name": "SSDD_requirements_traceability.md",
+      "stem": "SSDD_requirements_traceability",
+      "size_bytes": 3357,
+      "sha256": "8a9fb5d4a994f4e6242133c65e125b6c23634c648dcd4a08c004073d3f5f80b3",
+      "component_id": "SSDD_requirements_traceability",
+      "component_type": "markdown",
+      "match_keys": [
+        "ssdd_requirements_traceability"
+      ]
+    },
+    {
+      "path": "config/SSS_requirements.md",
+      "root_relative_path": "SSS_requirements.md",
+      "name": "SSS_requirements.md",
+      "stem": "SSS_requirements",
+      "size_bytes": 15565,
+      "sha256": "ddcbcabe1ec10ad2012edf90e51533c83faa899dc44b334e006033d4c20a0d00",
+      "component_id": "SSS_requirements",
+      "component_type": "markdown",
+      "match_keys": [
+        "sss_requirements"
+      ]
+    },
+    {
+      "path": "config/SSS_requirements_criticality.md",
+      "root_relative_path": "SSS_requirements_criticality.md",
+      "name": "SSS_requirements_criticality.md",
+      "stem": "SSS_requirements_criticality",
+      "size_bytes": 5984,
+      "sha256": "c7e78ee3bbef27b2fba0266f407d0abc19c9df6501b89e83929dcc7c38fd9ac2",
+      "component_id": "SSS_requirements_criticality",
+      "component_type": "markdown",
+      "match_keys": [
+        "sss_requirements_criticality"
+      ]
+    },
+    {
+      "path": "config/SSS_requirements_qualification.md",
+      "root_relative_path": "SSS_requirements_qualification.md",
+      "name": "SSS_requirements_qualification.md",
+      "stem": "SSS_requirements_qualification",
+      "size_bytes": 5522,
+      "sha256": "b7ecf5bd1bc9cb483000f8c35aa3517c8efd2ae90bdb74631a623b2747bfa5b7",
+      "component_id": "SSS_requirements_qualification",
+      "component_type": "markdown",
+      "match_keys": [
+        "sss_requirements_qualification"
+      ]
+    },
+    {
+      "path": "config/stages_work_arrange.docx",
+      "root_relative_path": "stages_work_arrange.docx",
+      "name": "stages_work_arrange.docx",
+      "stem": "stages_work_arrange",
+      "size_bytes": 16856,
+      "sha256": "269d389497168a3895d983f50feedcaeb57944e6c7bb8e6b2ad00ec3a5e5f3f3",
+      "component_id": "stages_work_arrange",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "stages_work_arrange"
+      ]
+    },
+    {
+      "path": "config/standard_docs_form.docx",
+      "root_relative_path": "standard_docs_form.docx",
+      "name": "standard_docs_form.docx",
+      "stem": "standard_docs_form",
+      "size_bytes": 20396,
+      "sha256": "ce556355e05b1ebcb6ce5131754019ecb126c76d99c55da80da7ac5f66f56e73",
+      "component_id": "standard_docs_form",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "standard_docs_form"
+      ]
+    },
+    {
+      "path": "config/system_components_OCD.md",
+      "root_relative_path": "system_components_OCD.md",
+      "name": "system_components_OCD.md",
+      "stem": "system_components_OCD",
+      "size_bytes": 25918,
+      "sha256": "0b9128fe4bad5c34d9a89f7a5d6a07f85bd8408e5f44fb67be1eb56a1c461438",
+      "component_id": "system_components_OCD",
+      "component_type": "markdown",
+      "match_keys": [
+        "system_components_ocd"
+      ]
+    },
+    {
+      "path": "config/system_components_SSDD.md",
+      "root_relative_path": "system_components_SSDD.md",
+      "name": "system_components_SSDD.md",
+      "stem": "system_components_SSDD",
+      "size_bytes": 29992,
+      "sha256": "473112d99dc3d97c789bfa9044c2f6130aa34d36f04f4907dc0d3423475ac417",
+      "component_id": "system_components_SSDD",
+      "component_type": "markdown",
+      "match_keys": [
+        "system_components_ssdd"
+      ]
+    },
+    {
+      "path": "config/system_test.md",
+      "root_relative_path": "system_test.md",
+      "name": "system_test.md",
+      "stem": "system_test",
+      "size_bytes": 14077,
+      "sha256": "eeb63f16c6a58144b28f68480e4212d69188cfae44a1500abbe454dd7ebdc205",
+      "component_id": "system_test",
+      "component_type": "markdown",
+      "match_keys": [
+        "system_test"
+      ]
+    },
+    {
+      "path": "config/system_test_report.md",
+      "root_relative_path": "system_test_report.md",
+      "name": "system_test_report.md",
+      "stem": "system_test_report",
+      "size_bytes": 16379,
+      "sha256": "426ec68d8b31d797064d1edbf904fa01d73c5bf2e30058961f64541e637585c5",
+      "component_id": "system_test_report",
+      "component_type": "markdown",
+      "match_keys": [
+        "system_test_report"
+      ]
+    },
+    {
+      "path": "config/technical_requirements.md",
+      "root_relative_path": "technical_requirements.md",
+      "name": "technical_requirements.md",
+      "stem": "technical_requirements",
+      "size_bytes": 8844,
+      "sha256": "1eb2394fb6c1173961ea05e6fc5db6a48675bc8e8336a11174f27edb2bf6ec97",
+      "component_id": "technical_requirements",
+      "component_type": "markdown",
+      "match_keys": [
+        "technical_requirements"
+      ]
+    },
+    {
+      "path": "config/technical_requirements_FB.md",
+      "root_relative_path": "technical_requirements_FB.md",
+      "name": "technical_requirements_FB.md",
+      "stem": "technical_requirements_FB",
+      "size_bytes": 7327,
+      "sha256": "e981b76255e37f76f78a03662186fa6cd9dff34d6f0b25ecaeef27ecc39dd098",
+      "component_id": "technical_requirements_FB",
+      "component_type": "markdown",
+      "match_keys": [
+        "technical_requirements_fb"
+      ]
+    },
+    {
+      "path": "config/technical_requirements_SDP.md",
+      "root_relative_path": "technical_requirements_SDP.md",
+      "name": "technical_requirements_SDP.md",
+      "stem": "technical_requirements_SDP",
+      "size_bytes": 7339,
+      "sha256": "8c9954b21b985e679294f13a16158b1d749e310dae65272672a03230a57bbecc",
+      "component_id": "technical_requirements_SDP",
+      "component_type": "markdown",
+      "match_keys": [
+        "technical_requirements_sdp"
+      ]
+    },
+    {
+      "path": "config/technical_requirements_YSDG.md",
+      "root_relative_path": "technical_requirements_YSDG.md",
+      "name": "technical_requirements_YSDG.md",
+      "stem": "technical_requirements_YSDG",
+      "size_bytes": 7218,
+      "sha256": "183193e7dfa526397df564542420804aaf20e6d5945ec7ef3821d00b79bc3601",
+      "component_id": "technical_requirements_YSDG",
+      "component_type": "markdown",
+      "match_keys": [
+        "technical_requirements_ysdg"
+      ]
+    },
+    {
+      "path": "config/test_records.md",
+      "root_relative_path": "test_records.md",
+      "name": "test_records.md",
+      "stem": "test_records",
+      "size_bytes": 10186,
+      "sha256": "cc3d96a0e9edd1392b11e7ec6dd6b790d69faa2ec61575d5642b95693b970f9e",
+      "component_id": "test_records",
+      "component_type": "markdown",
+      "match_keys": [
+        "test_records"
+      ]
+    },
+    {
+      "path": "config/test_resources_hardware.docx",
+      "root_relative_path": "test_resources_hardware.docx",
+      "name": "test_resources_hardware.docx",
+      "stem": "test_resources_hardware",
+      "size_bytes": 13642,
+      "sha256": "6198b0c4ee0dd86763e9ade2763649c24dc4c04cbe1322e74d50e75f28e08ec3",
+      "component_id": "test_resources_hardware",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "test_resources_hardware"
+      ]
+    },
+    {
+      "path": "config/test_resources_software.docx",
+      "root_relative_path": "test_resources_software.docx",
+      "name": "test_resources_software.docx",
+      "stem": "test_resources_software",
+      "size_bytes": 14297,
+      "sha256": "e503c491faaa097dcb3704fbdbb4557d61df3c6f7452195660cd2b86f1cdd1d0",
+      "component_id": "test_resources_software",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "test_resources_software"
+      ]
+    },
+    {
+      "path": "config/test_schedule.docx",
+      "root_relative_path": "test_schedule.docx",
+      "name": "test_schedule.docx",
+      "stem": "test_schedule",
+      "size_bytes": 14402,
+      "sha256": "2cdb5e732a7e1fc7edba879072d0a53721246dc72fdfc80332a8f8888b2d7b54",
+      "component_id": "test_schedule",
+      "component_type": "word_fragment",
+      "match_keys": [
+        "test_schedule"
+      ]
+    },
+    {
+      "path": "config/test_traceability.md",
+      "root_relative_path": "test_traceability.md",
+      "name": "test_traceability.md",
+      "stem": "test_traceability",
+      "size_bytes": 11180,
+      "sha256": "5a61b152ba795590830f31a8f1467bb285dc0fba1eef792cdbcca56d9e713962",
+      "component_id": "test_traceability",
+      "component_type": "markdown",
+      "match_keys": [
+        "test_traceability"
+      ]
+    }
+  ]
+}

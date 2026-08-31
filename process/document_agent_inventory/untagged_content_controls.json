@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-31T17:14:57.459507+00:00",
+  "count": 51,
+  "system_control_count": 51,
+  "items": [
+    {
+      "template_path": "output/10.RSC1.AIS.ZBG_AIS船舶自动识别系统_质量保证大纲.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/11.RSC1.AIS.ZBJ_AIS船舶自动识别系统_质量保证计划.docx",
+      "ordinal": 25,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/12.RSC1.AIS.BZG_AIS船舶自动识别系统_标准化大纲.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/13.RSC2.AIS.YZRW_AIS船舶自动识别系统_软件研制任务书.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/14.RSC2.AIS.SDP_AIS船舶自动识别系统_软件开发计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/15.RSC2.AIS.SIP_AIS船舶自动识别系统_软件安装计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/19.RSC1.AIS.SSS_AIS船舶自动识别系统_系统规格说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/20.RSC2.AIS.SRS_AIS船舶自动识别系统_软件需求规格说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/21.RSC2.AIS.IRS_AIS船舶自动识别系统_接口需求规格说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/22.RSC1.AIS.YSDG_AIS船舶自动识别系统_验收大纲.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/23.RSC2.AIS.STP_AIS船舶自动识别系统_软件测试计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/25.RSC1.AIS.SJ_AIS船舶自动识别系统_设计方案.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/26.RSC1.AIS.GYSJ_AIS船舶自动识别系统_系统概要设计.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/27.RSC1.AIS.LXSJ_AIS船舶自动识别系统_六性设计报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/28.RSC1.AIS.TXFB_AIS船舶自动识别系统_特性分析报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/29.RSC1.AIS.SSDD_AIS船舶自动识别系统_系统设计说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/3.RSC1.AIS.KX_AIS船舶自动识别系统_可行性分析报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/30.RSC2.AIS.OCD_AIS船舶自动识别系统_软件运行方案说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/32.RSC1.AIS.JG_AIS船舶自动识别系统_技术状态管理计划.docx",
+      "ordinal": 25,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/33.RSC1.AIS.XS_AIS船舶自动识别系统_系统详细设计.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/34.RSC2.AIS.SDD_AIS船舶自动识别系统_软件设计说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/35.RSC2.AIS.IDD_AIS船舶自动识别系统_软件接口设计说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/36.RSC2.AIS.DBDD_AIS船舶自动识别系统_数据库设计说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/4.RSC1.AIS.FB_AIS船舶自动识别系统_投标技术方案_.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/40.RSC1.AIS.GF_AIS船舶自动识别系统_工艺总方案.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/45.RSC1.AIS.TS-01_AIS船舶自动识别系统_调试大纲.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/46.RSC1.AIS.TS-02_AIS船舶自动识别系统_调试细则.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/47.RSC1.AIS.SY_AIS船舶自动识别系统_试验大纲.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/48.RSC2.AIS.STD_AIS船舶自动识别系统_软件测试说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/5.RSC1.AIS.CH_AIS船舶自动识别系统_项目策划报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/51.RSC1.AIS.SCZB_AIS船舶自动识别系统_生产前准备状态检查报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/57.RSC2.AIS.KP.ZSJ_AIS船舶自动识别系统软件刻盘生产计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/58.RSC2.AIS.KP.ZSY-01_AIS船舶自动识别系统_软件刻盘生产要求.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/59.RSC2.AIS.KP.ZSY-02_AIS船舶自动识别系统_软件刻盘生产报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/60.RSC1.AIS.YSXZ_AIS船舶自动识别系统_验收细则.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/64.RSC2.AIS.STR_AIS船舶自动识别系统_软件测试报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/65.RSC1.AIS.SG_AIS船舶自动识别_系统试验报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/67.RSC1.AIS.JYJL_AIS船舶自动识别系统_检验记录.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/7.RSC1.AIS.FX_AIS船舶自动识别系统_风险管理计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/70.RSC1.AIS.JQ_AIS船舶自动识别系统_技术状态确认报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/71.RSC1.AIS.PZB_AIS船舶自动识别系统_配置管理报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/77.RSC2.AIS.SVD_AIS船舶自动识别系统_软件版本说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/78.RSC2.AIS.SPS_AIS船舶自动识别系统_软件产品规格说明.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/79.RSC2.AIS.CPM_AIS船舶自动识别系统_计算机编程手册.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/8.RSC1.AIS.FXPG_AIS船舶自动识别系统_风险分析与评估报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/80.RSC1.AIS.FSM_AIS船舶自动识别系统_固件保障手册.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/86.RSC2.AIS.STrP_AIS船舶自动识别系统_软件移交计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/88.RSC1.AIS.PX_AIS船舶自动识别系统_培训记录.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/89.RSC1.AIS.SDSR_AIS船舶自动识别系统_研制总结报告.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/9.RSC1.AIS.PZ_AIS船舶自动识别系统_配置管理计划.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    },
+    {
+      "template_path": "output/template.docx",
+      "ordinal": 24,
+      "part": "word/document.xml",
+      "alias": null,
+      "control_type": "document_part",
+      "placement": "block",
+      "document_part_gallery": "Table of Contents",
+      "system_role": "table_of_contents"
+    }
+  ]
+}

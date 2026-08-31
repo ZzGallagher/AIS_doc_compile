@@ -374,14 +374,10 @@ V1 至少应证明：
 10. 输入未改变时不会重复调用模型；
 11. 最终发布清单能追溯全部输入、Prompt、模板和产物哈希。
 
-## 12. 当前已知状态和阻塞项
+## 12. 已修复的追踪来源问题
 
-截至 2026-08-09，只读检查结果：
-
-- 追踪库对象数：433；
-- 追踪关系数：596；
-- `python -m tools.traceability validate` 退出码为 2；
-- 失败原因是 6 个对象和 8 条关系引用不存在的 `config/six_dimension_requirements.md`。
+2026-08-31 已确认 `config/six_dimension_requirements.md` 曾被有意合并到人工维护的
+`config/six_dimension_requirements_LXSJ.md`。下列 6 个软件任务书六性需求对象及 8 条派生关系原先仍引用旧路径：
 
 对应对象：
 
@@ -407,19 +403,28 @@ REL-0381
 REL-0382
 ```
 
-在启动 Agent 编排实现前，应先确定这些记录应该恢复来源文件、修改为当前真实来源路径，还是通过正式追踪增量修复。不得直接猜测或批量改写正式追踪库。
+已通过
+`process/traceability_source_path_repair_20260831/intermediate/trace_delta.json`
+和 `python -m tools.traceability apply-delta` 将上述 14 条记录的 `source.path` 统一更新为
+`config/six_dimension_requirements_LXSJ.md`。`source.document_code` 保持软件任务书代码
+`RSC1.AIS.RW`，正文、定位符、哈希、编号和关系端点未改变。
+
+修复后状态：
+
+- `python -m tools.traceability validate` 通过；
+- 追踪库仍为 433 个对象、596 条关系；
+- 根目录新增 `pytest.ini`，将正式测试发现范围限定到 `tests/`，避免过程脚本和工具备份被误收集；
+- 标准命令 `python -m pytest -q` 通过：80 项测试、10 项子测试。
 
 ## 13. 下一位 Agent 最适合从哪里开始
 
 如果用户要求立即实现，建议严格按以下顺序：
 
-1. 先确认是否修复当前追踪库失效来源；
-2. 盘点实际模板目录、模板文件和全部 Tag；
-3. 根据用户人工指定的任务顺序起草三张 YAML 配置；
-4. 实现只读 `inventory` 和 `preflight`；
-5. 实现 `plan` 和 `run_state`，先跑通不调用模型的 Dry Run；
-6. 选择一个 Prompt、一个 Tag、一份 Word 做单任务端到端 PoC；
-7. PoC 通过后再实现系统设计主线和多 Agent 并行。
+1. 盘点实际模板目录、模板文件和全部 Tag；
+2. 根据用户人工指定的任务顺序起草三张 YAML 配置；
+3. 实现只读 `inventory` 和 `preflight`；
+4. 实现 `plan` 和 `run_state`，先跑通不调用模型的 Dry Run；
+5. 选择一个 Prompt、一个 Tag、一份 Word 做单任务端到端 PoC；
+6. PoC 通过后再实现系统设计主线和多 Agent 并行。
 
 不要一开始就批量调用所有 Prompt，也不要在运行状态、输入哈希、失败隔离和正式文件提交边界尚未完成时启动全量文档生成。
-
